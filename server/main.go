@@ -13,6 +13,8 @@ import (
 	"github.com/Lxy417165709/auto_sjz_site/server/internal/config"
 	"github.com/Lxy417165709/auto_sjz_site/server/internal/content"
 	"github.com/Lxy417165709/auto_sjz_site/server/internal/httpapi"
+	"github.com/Lxy417165709/auto_sjz_site/server/internal/register"
+	"github.com/Lxy417165709/auto_sjz_site/server/internal/version"
 )
 
 func main() {
@@ -50,6 +52,18 @@ func main() {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
+	register.Start(ctx, register.Service{
+		Name:        "site",
+		Endpoint:    "http://site:8080",
+		HealthPath:  "/api/health",
+		VersionPath: "/version",
+		ImageRepo:   "auto_sjz-site",
+		Repo:        "auto_sjz_site",
+		Branch:      "main_dev",
+		Version:     version.Version,
+		Commit:      version.Commit,
+	})
 
 	select {
 	case err := <-errCh:
