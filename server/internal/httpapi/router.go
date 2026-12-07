@@ -45,6 +45,7 @@ func New(cfg config.Config, store *content.Store, log *slog.Logger) (http.Handle
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", s.handleHealth)
+	mux.HandleFunc("GET /version", s.handleVersion)
 	mux.HandleFunc("GET /api/site", s.handleSiteAll)
 	mux.HandleFunc("GET /api/site/pricing", s.handlePricing)
 	mux.HandleFunc("GET /api/site/faq", s.handleFAQ)

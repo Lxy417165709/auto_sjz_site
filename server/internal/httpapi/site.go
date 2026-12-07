@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/Lxy417165709/auto_sjz_site/server/internal/content"
+	"github.com/Lxy417165709/auto_sjz_site/server/internal/version"
 )
 
 type sitePayload struct {
@@ -25,6 +26,15 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
 		"status": "ok",
 		"time":   time.Now().UTC().Format(time.RFC3339),
+	})
+}
+
+func (s *Server) handleVersion(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, map[string]any{
+		"service":    "site",
+		"version":    version.Version,
+		"commit":     version.Commit,
+		"build_time": version.BuildTime,
 	})
 }
 

@@ -16,11 +16,18 @@ RUN npm run build
 
 # ---- Go 构建 ----
 FROM ${GO_IMAGE} AS server
+ARG VERSION=""
+ARG GIT_COMMIT=""
+ARG BUILD_TIME=""
 WORKDIR /app/server
 COPY server/go.mod ./
 RUN go mod download
 COPY server/ ./
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/site .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w \
+  -X github.com/Lxy417165709/auto_sjz_site/server/internal/version.Version=${VERSION} \
+  -X github.com/Lxy417165709/auto_sjz_site/server/internal/version.Commit=${GIT_COMMIT} \
+  -X github.com/Lxy417165709/auto_sjz_site/server/internal/version.BuildTime=${BUILD_TIME}" \
+  -o /out/site .
 
 # ---- 运行 ----
 FROM ${RUNTIME_IMAGE}
