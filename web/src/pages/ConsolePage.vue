@@ -3,13 +3,13 @@
     <PageHero
       eyebrow="管理台演示"
       title="业务配置和业务状态，就长这样"
-      desc="配置页按「设备 → 账号 → 模块」组织，状态页按设备聚合账号数据。模块只展示信息、生产、出售、仓库四类，账号与数值均为示意数据。"
+      desc="配置页按「设备 → 账号 → 模块」组织，状态页按设备聚合账号数据。演示覆盖角色信息、特勤生产、出售、购买、库存与仓库六类业务模块，账号与数值均为示意数据。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">设备 → 账号 → 模块</span>
         <span class="tag">按设备聚合</span>
         <span class="tag">3 元 / 号 / 月</span>
-        <span class="tag">仅四类模块</span>
+        <span class="tag">六类业务模块</span>
         <span class="tag">可交互</span>
         <span class="tag">示意数据</span>
       </div>
@@ -19,13 +19,9 @@
       <div class="demo-shell">
         <div class="demo-topbar">
           <div class="flex min-w-0 items-center gap-3">
-            <span class="brand-mark">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3.5c.9 2.3-.1 3.7-1 4.7-.8 1-1.4 1.9-1.4 3a2.4 2.4 0 0 0 4.8 0c0-.8-.3-1.5-.9-2.1-.1.8-.5 1.4-1.1 1.8.6-2.4-.1-4.6-1-6.4z" fill="currentColor" />
-              </svg>
-            </span>
+            <span class="brand-mark text-[11px] font-bold tracking-[-0.04em]">AZ</span>
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold text-white">炎火 Manager</p>
+              <p class="truncate text-sm font-semibold text-white">AZ 管理台</p>
               <p class="truncate text-[10px] text-slate-400">演示环境 · 不写入真实管理台</p>
             </div>
           </div>
@@ -551,7 +547,7 @@
       </div>
 
       <p class="mt-4 text-[12px] leading-6 text-slate-400">
-        界面按 Manager 的业务配置与业务状态两屏还原，账号、角色与数值均为演示数据；点击操作只在本页生效，不会写入真实管理台。
+        界面按 AZ 管理台的业务配置与业务状态两屏还原，账号、角色与数值均为演示数据；点击操作只在本页生效，不会写入真实管理台。
       </p>
     </div>
 
@@ -641,7 +637,7 @@
             </button>
           </div>
           <p class="mt-3 text-[12px] text-slate-500">续费后到期：<b class="text-slate-800">{{ renewPreview }}</b></p>
-          <p class="mt-2 text-[11px] leading-5 text-slate-400">时效由 Auth 统一签发，设备按签名租约到期；离线设备同样按绝对时间失效。</p>
+          <p class="mt-2 text-[11px] leading-5 text-slate-400">授权有效期在开通时确定，设备离线同样按同一到期时间生效；续费后恢复执行。</p>
         </div>
         <div class="modal-foot"><button type="button" class="el-btn" @click="renewTarget = null">取消</button><button type="button" class="el-btn el-btn-primary" @click="confirmRenew">确认续费</button></div>
       </div>
@@ -831,8 +827,8 @@ const devices = reactive<Device[]>([
     id: 'd1', key: 'my_device1', name: 'my_device1', group: '门店 A', enabled: true, online: true, heartbeatSec: 8, approval: 'approved',
     meta: { os: 'Android 14', model: '小米 14', version: 'v1.0.0(3f8a21c)', battery: 86, charging: true, temp: 31, memory: 62, disk: 71 },
     accounts: [
-      makeAccount({ id: 'a1', deviceId: 'd1', type: 'QQ', account: '124578963', seq: 1, enabled: true, status: '运行中', charName: '林深', level: 62, rank: '钻石Ⅱ', havoc: 428.6, assets: 1286.3, ratio: 62, updated: '11-20 14:32', license: '有效', expire: '2026-12-05 18:00' }, ['profile', 'produce', 'sell', 'warehouse']),
-      makeAccount({ id: 'a2', deviceId: 'd1', type: '微信', account: 'wxid_lxy8821', seq: 2, enabled: true, status: '运行中', charName: '陈默', level: 58, rank: '铂金Ⅰ', havoc: 312.4, assets: 942.8, ratio: 48, updated: '11-20 14:28', license: '即将到期', expire: '2026-11-23 12:00' }, ['profile', 'produce', 'sell']),
+      makeAccount({ id: 'a1', deviceId: 'd1', type: 'QQ', account: '124578963', seq: 1, enabled: true, status: '运行中', charName: '林深', level: 62, rank: '钻石Ⅱ', havoc: 428.6, assets: 1286.3, ratio: 62, updated: '11-20 14:32', license: '有效', expire: '2026-12-05 18:00' }, ['profile', 'produce', 'sell', 'buy', 'stock', 'warehouse']),
+      makeAccount({ id: 'a2', deviceId: 'd1', type: '微信', account: 'wxid_lxy8821', seq: 2, enabled: true, status: '运行中', charName: '陈默', level: 58, rank: '铂金Ⅰ', havoc: 312.4, assets: 942.8, ratio: 48, updated: '11-20 14:28', license: '即将到期', expire: '2026-11-23 12:00' }, ['profile', 'produce', 'sell', 'buy']),
       makeAccount({ id: 'a3', deviceId: 'd1', type: 'QQ', account: '369258147', seq: 3, enabled: false, status: '已停用', charName: '周野', level: 41, rank: '黄金Ⅲ', havoc: 88.2, assets: 265.9, ratio: 31, updated: '11-19 22:10', license: '已到期', expire: '2026-11-18 09:00' }, ['profile']),
     ],
   },
@@ -840,7 +836,7 @@ const devices = reactive<Device[]>([
     id: 'd2', key: 'my_device2', name: 'my_device2', group: '门店 A', enabled: true, online: true, heartbeatSec: 34, approval: 'approved',
     meta: { os: 'Android 13', model: 'Redmi K70', version: 'v1.0.0(3f8a21c)', battery: 72, charging: false, temp: 34, memory: 71, disk: 64 },
     accounts: [
-      makeAccount({ id: 'b1', deviceId: 'd2', type: 'QQ', account: '741852963', seq: 1, enabled: true, status: '空闲', charName: '苏晚', level: 66, rank: '钻石Ⅰ', havoc: 501.2, assets: 1533.6, ratio: 70, updated: '11-20 14:31', license: '即将到期', expire: '2026-11-22 20:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'b1', deviceId: 'd2', type: 'QQ', account: '741852963', seq: 1, enabled: true, status: '空闲', charName: '苏晚', level: 66, rank: '钻石Ⅰ', havoc: 501.2, assets: 1533.6, ratio: 70, updated: '11-20 14:31', license: '即将到期', expire: '2026-11-22 20:00' }, ['profile', 'produce', 'sell', 'buy', 'stock', 'warehouse']),
       makeAccount({ id: 'b2', deviceId: 'd2', type: '微信', account: 'wxid_sjz_009', seq: 2, enabled: true, status: '运行中', charName: '陆行', level: 55, rank: '铂金Ⅱ', havoc: 288.3, assets: 864.2, ratio: 45, updated: '11-20 14:20', license: '有效', expire: '2026-12-11 10:00' }, ['profile', 'produce']),
       makeAccount({ id: 'b3', deviceId: 'd2', type: 'QQ', account: '159357486', seq: 3, enabled: true, status: '异常', charName: '江屿', level: 49, rank: '铂金Ⅲ', havoc: 196.7, assets: 602.5, ratio: 52, updated: '11-20 13:58', license: '有效', expire: '2026-12-18 15:00' }, ['profile', 'sell']),
     ],
@@ -854,7 +850,7 @@ const devices = reactive<Device[]>([
     id: 'd4', key: 'my_device4', name: 'my_device4', group: '门店 B', enabled: true, online: true, heartbeatSec: 12, approval: 'approved',
     meta: { os: 'Android 14', model: '小米 14 Pro', version: 'v1.0.0(9b2ce71)', battery: 94, charging: true, temp: 29, memory: 54, disk: 58 },
     accounts: [
-      makeAccount({ id: 'c1', deviceId: 'd4', type: 'QQ', account: '852741963', seq: 1, enabled: true, status: '运行中', charName: '顾北', level: 60, rank: '钻石Ⅲ', havoc: 402.1, assets: 1198.4, ratio: 58, updated: '11-20 14:33', license: '有效', expire: '2026-12-02 09:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'c1', deviceId: 'd4', type: 'QQ', account: '852741963', seq: 1, enabled: true, status: '运行中', charName: '顾北', level: 60, rank: '钻石Ⅲ', havoc: 402.1, assets: 1198.4, ratio: 58, updated: '11-20 14:33', license: '有效', expire: '2026-12-02 09:00' }, ['profile', 'produce', 'sell', 'buy', 'stock', 'warehouse']),
       makeAccount({ id: 'c2', deviceId: 'd4', type: '微信', account: 'wxid_blue77', seq: 2, enabled: true, status: '运行中', charName: '沈知', level: 57, rank: '铂金Ⅰ', havoc: 276.9, assets: 812.7, ratio: 41, updated: '11-20 14:27', license: '有效', expire: '2026-12-09 17:00' }, ['profile', 'produce']),
       makeAccount({ id: 'c3', deviceId: 'd4', type: 'QQ', account: '963852741', seq: 3, enabled: false, status: '已停用', charName: '韩川', level: 38, rank: '黄金Ⅱ', havoc: 61.5, assets: 188.3, ratio: 27, updated: '11-19 18:45', license: '已到期', expire: '2026-11-19 10:00' }, ['profile']),
     ],
@@ -863,9 +859,9 @@ const devices = reactive<Device[]>([
     id: 'd5', key: 'my_device5', name: 'my_device5', group: '测试组', enabled: true, online: false, heartbeatSec: 128, approval: 'approved',
     meta: { os: 'Android 13', model: '真我 GT5', version: 'v1.0.0(3f8a21c)', battery: 41, charging: false, temp: 36, memory: 78, disk: 83 },
     accounts: [
-      makeAccount({ id: 'e1', deviceId: 'd5', type: 'QQ', account: '321654987', seq: 1, enabled: true, status: '运行中', charName: '许星河', level: 64, rank: '钻石Ⅱ', havoc: 455.8, assets: 1362.9, ratio: 66, updated: '11-20 14:05', license: '有效', expire: '2026-12-15 12:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'e1', deviceId: 'd5', type: 'QQ', account: '321654987', seq: 1, enabled: true, status: '运行中', charName: '许星河', level: 64, rank: '钻石Ⅱ', havoc: 455.8, assets: 1362.9, ratio: 66, updated: '11-20 14:05', license: '有效', expire: '2026-12-15 12:00' }, ['profile', 'produce', 'sell', 'buy', 'stock', 'warehouse']),
       makeAccount({ id: 'e2', deviceId: 'd5', type: '微信', account: 'wxid_test01', seq: 2, enabled: true, status: '空闲', charName: '叶青', level: 52, rank: '铂金Ⅲ', havoc: 231.4, assets: 704.8, ratio: 39, updated: '11-20 14:02', license: '即将到期', expire: '2026-11-24 08:00' }, ['profile', 'produce']),
-      makeAccount({ id: 'e3', deviceId: 'd5', type: 'QQ', account: '654987321', seq: 3, enabled: true, status: '运行中', charName: '温言', level: 59, rank: '钻石Ⅳ', havoc: 366.2, assets: 1089.5, ratio: 54, updated: '11-20 14:12', license: '有效', expire: '2026-12-20 16:00' }, ['profile', 'produce', 'sell']),
+      makeAccount({ id: 'e3', deviceId: 'd5', type: 'QQ', account: '654987321', seq: 3, enabled: true, status: '运行中', charName: '温言', level: 59, rank: '钻石Ⅳ', havoc: 366.2, assets: 1089.5, ratio: 54, updated: '11-20 14:12', license: '有效', expire: '2026-12-20 16:00' }, ['profile', 'produce', 'sell', 'buy']),
     ],
   },
 ])
@@ -937,7 +933,7 @@ function toggleAccount(account: Account) {
   notify(`${displayAccount(account)} 已${account.enabled ? '启用' : '停用'}（演示）`)
 }
 
-function syncAccount() { notify('已从设备最近一次配置快照同步（演示）') }
+function syncAccount() { notify('已从设备最近一次配置同步（演示）') }
 function batchSync() { notify(`已按设备分组批量同步 ${currentDevice.value.accounts.length} 个账号（演示）`) }
 
 const showAddAccount = ref(false)
@@ -1010,9 +1006,11 @@ function confirmDeleteAccount() {
 const showAddModule = ref(false)
 const addModuleFor = ref<Account | null>(null)
 const moduleCatalog: { key: ModuleKey; label: string; desc: string }[] = [
-  { key: 'profile', label: '信息', desc: '采集角色名、等级、段位与资产' },
+  { key: 'profile', label: '信息', desc: '同步角色名、等级、段位与资产' },
   { key: 'produce', label: '生产', desc: '按特勤部门排产与制造' },
-  { key: 'sell', label: '出售', desc: '集市上架与最低价控制' },
+  { key: 'sell', label: '出售', desc: '集市上架、最低利润与行情参考' },
+  { key: 'buy', label: '购买', desc: '按目标库存补货，限制最高价' },
+  { key: 'stock', label: '库存', desc: '定时盘点指定物品数量' },
   { key: 'warehouse', label: '仓库', desc: '设备级仓库容量与占用' },
 ]
 const availableModules = computed(() => {
@@ -1163,7 +1161,7 @@ function confirmRenew() {
   const account = renewTarget.value
   if (!account) return
   if (availableTokens.value < renewDays.value) {
-    notify('可用令牌不足，无法完成续费（演示）')
+    notify('可用授权不足，无法完成续费（演示）')
     return
   }
   const base = Math.max(Date.now(), parseExpire(account.expire))

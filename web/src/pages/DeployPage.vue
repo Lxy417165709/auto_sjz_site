@@ -1,62 +1,50 @@
 <template>
   <div>
     <PageHero
-      eyebrow="部署接入"
-      title="Docker 起步，一台机器跑通 discovery 与 Manager"
-      desc="根节点与子节点分开编排，Manager 和 discovery 不要求同机。只要 Manager 能连 discovery、设备能连 Manager 注册出去的地址，链路就成立。"
+      eyebrow="部署方式"
+      title="独立部署，按规模扩展"
+      desc="单机起步，设备规模扩大后按节点扩展。管理台、设备与数据都在你的环境中；具体部署与上线由我方协助完成。"
     >
+      <div class="mb-5">
+        <TechTabs />
+      </div>
       <div class="flex flex-wrap gap-2">
-        <span class="tag font-mono">discovery :5003</span>
-        <span class="tag font-mono">Manager Root :5001</span>
-        <span class="tag font-mono">子节点 :5102 / :5202</span>
+        <span class="tag">单机起步</span>
+        <span class="tag">多节点扩展</span>
+        <span class="tag">数据自持</span>
+        <span class="tag">协助开通</span>
       </div>
     </PageHero>
 
     <div class="wrap">
       <section class="py-14 sm:py-16">
-        <p class="eyebrow">部署顺序</p>
-        <h2 class="h2 mt-2">四步完成一次接入</h2>
-        <div class="mt-8 space-y-4">
+        <p class="eyebrow">接入步骤</p>
+        <h2 class="h2 mt-2">四步完成一次上线</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
           <article v-for="(step, index) in steps" :key="step.title" class="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:pl-20">
             <span class="absolute left-6 top-6 hidden h-9 w-9 items-center justify-center rounded-full bg-ink-900 font-mono text-[12px] text-white sm:flex">
               {{ String(index + 1).padStart(2, '0') }}
             </span>
             <h3 class="text-sm font-semibold text-slate-900">{{ step.title }}</h3>
             <p class="mt-2 text-[13px] leading-6 text-slate-500">{{ step.desc }}</p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span v-for="tag in step.tags" :key="tag" class="tag font-mono">{{ tag }}</span>
-            </div>
           </article>
         </div>
       </section>
 
-      <section class="grid gap-4 lg:grid-cols-[1fr_1fr]">
-        <div class="rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] p-7">
-          <p class="eyebrow">端口规划</p>
-          <h2 class="mt-2 text-xl font-semibold text-slate-900">默认端口一览</h2>
-          <table class="mt-4 w-full text-left text-sm">
-            <thead>
-              <tr class="text-xs uppercase tracking-[0.12em] text-slate-500">
-                <th class="py-2 font-medium">组件</th>
-                <th class="py-2 font-medium">端口</th>
-                <th class="py-2 font-medium">说明</th>
-            </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in ports" :key="row.port" class="border-t border-slate-200">
-                <td class="py-3 font-medium text-slate-800">{{ row.component }}</td>
-                <td class="py-3 font-mono text-brand-700">{{ row.port }}</td>
-                <td class="py-3 text-[13px] text-slate-500">{{ row.note }}</td>
-              </tr>
-            </tbody>
-          </table>
+      <section class="grid gap-4 lg:grid-cols-3">
+        <div v-for="mode in modes" :key="mode.title" class="rounded-2xl border border-slate-200 bg-white p-6">
+          <span class="tag">{{ mode.badge }}</span>
+          <h3 class="mt-3 text-sm font-semibold text-slate-900">{{ mode.title }}</h3>
+          <p class="mt-2 text-[13px] leading-6 text-slate-500">{{ mode.desc }}</p>
         </div>
+      </section>
 
-        <div class="rounded-3xl border border-slate-200 p-7">
-          <p class="eyebrow">网络要求</p>
-          <h2 class="mt-2 text-xl font-semibold text-slate-900">三条链路必须通</h2>
+      <section class="mt-10 grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <div class="rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] p-7">
+          <p class="eyebrow">上线前确认</p>
+          <h2 class="mt-2 text-xl font-semibold text-slate-900">准备四件事，上线更顺</h2>
           <ul class="mt-5 space-y-4">
-            <li v-for="item in network" :key="item.title" class="flex gap-3">
+            <li v-for="item in checks" :key="item.title" class="flex gap-3">
               <span class="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-accent-500/10 text-accent-600">
                 <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                   <path d="M2 6.5l2.5 2.5 5.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -69,34 +57,26 @@
             </li>
           </ul>
         </div>
-      </section>
 
-      <section class="mt-4 grid gap-4 lg:grid-cols-3">
-        <div v-for="mode in modes" :key="mode.title" class="rounded-2xl border border-slate-200 p-6">
-          <span class="tag">{{ mode.badge }}</span>
-          <h3 class="mt-3 text-sm font-semibold text-slate-900">{{ mode.title }}</h3>
-          <p class="mt-2 text-[13px] leading-6 text-slate-500">{{ mode.desc }}</p>
-        </div>
-      </section>
-
-      <section class="mt-10 rounded-3xl border border-slate-200 bg-ink-900 p-7 text-slate-300 sm:p-9">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-400">上线前检查</p>
-        <h2 class="mt-2 text-xl font-semibold text-white">设备注册不上，先看这三处</h2>
-        <div class="mt-5 grid gap-4 sm:grid-cols-3">
-          <div v-for="check in checks" :key="check.title">
-            <p class="text-sm font-medium text-white">{{ check.title }}</p>
-            <p class="mt-1 text-[13px] leading-6 text-slate-400">{{ check.desc }}</p>
+        <div class="rounded-3xl border border-slate-200 bg-ink-900 p-7 text-slate-300 sm:p-9">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-400">上线后确认</p>
+          <h2 class="mt-2 text-xl font-semibold text-white">设备连不上，先看这三处</h2>
+          <div class="mt-5 space-y-4">
+            <div v-for="check in troubleshooting" :key="check.title">
+              <p class="text-sm font-medium text-white">{{ check.title }}</p>
+              <p class="mt-1 text-[13px] leading-6 text-slate-400">{{ check.desc }}</p>
+            </div>
           </div>
         </div>
       </section>
 
       <CtaBand
-        title="官网与业务系统分开部署，互不影响"
-        desc="官网是独立的 Go + Vue 静态站点，不接 Manager 数据库与订单；升级官网不会影响设备接入与业务执行。"
-        primary-label="查看部署文档"
-        primary-to="/docs"
-        secondary-label="联系技术支持"
-        secondary-to="/contact"
+        title="需要具体部署方案，直接聊"
+        desc="把设备规模、网络环境和上线时间发给我们，我们协助给出部署顺序与接入计划。"
+        primary-label="联系技术支持"
+        primary-to="/contact"
+        secondary-label="返回技术概览"
+        secondary-to="/tech"
       />
     </div>
   </div>
@@ -104,37 +84,32 @@
 
 <script setup lang="ts">
 import PageHero from '@/components/PageHero.vue'
+import TechTabs from '@/components/TechTabs.vue'
 import CtaBand from '@/components/CtaBand.vue'
 
 const steps = [
-  { title: '启动 discovery', desc: '先起地址解析服务，确认监听正常，再继续后续步骤。', tags: ['docker compose', ':5003'] },
-  { title: '启动 Manager 根节点', desc: '根节点负责配置、注册与快照下发，默认 5001；确认管理后台可访问。', tags: ['root', ':5001'] },
-  { title: '按规模加子节点', desc: '设备变多时增加子节点，各自独立编排，示例端口 5102、5202。', tags: ['child', ':5102', ':5202'] },
-  { title: '设备接入', desc: '设备只配置 discovery 地址，由 discovery 返回 Manager 地址，再注册拉快照。', tags: ['device', 'auto discover'] },
-]
-
-const ports = [
-  { component: 'Manager 根节点', port: '5001', note: '配置、注册、快照下发入口' },
-  { component: 'Manager 子节点', port: '5102 / 5202', note: '按节点规划递增，独立编排' },
-  { component: 'discovery', port: '5003', note: '只做 Manager 地址登记与解析' },
-  { component: '官网（本仓库）', port: '8080', note: '独立部署，不参与业务链路' },
-]
-
-const network = [
-  { title: 'Manager → discovery', desc: 'Manager 启动时向 discovery 登记对外地址，网络必须放通。' },
-  { title: '设备 → discovery', desc: '设备只保存 discovery 地址，变更 Manager 机房时无需逐台修改。' },
-  { title: '设备 → Manager 注册地址', desc: '注册与快照下发走这条链路，需保证设备侧可达登记出去的地址。' },
+  { title: '确认环境', desc: '确认设备数量与分布、设备到管理台的网络，以及账号和授权数量。' },
+  { title: '部署管理台', desc: '协助部署管理台与基础服务，开通登录地址并交付管理员账号。' },
+  { title: '接入设备', desc: '设备填写接入地址并启动，接入审核通过后自动同步配置与授权。' },
+  { title: '验证运行', desc: '确认设备在线、业务模块正常执行、状态可查看，随后按分组批量接入。' },
 ]
 
 const modes = [
-  { badge: '起步', title: '单机部署', desc: '一台机器同时跑 discovery 与 Manager 根节点，适合试点与小规模设备。' },
-  { badge: '拆分', title: 'Manager 与 discovery 分机', desc: '两者网络互通即可，便于按安全域或机房拆分。' },
-  { badge: '扩展', title: '根节点 + 多子节点', desc: '设备按子节点分流，配置与账号仍在 Manager 统一管理。' },
+  { badge: '起步', title: '单机部署', desc: '管理台与基础服务部署在一台机器，适合试点和小规模设备。' },
+  { badge: '扩展', title: '多节点拆分', desc: '设备规模扩大后按门店、批次或区域拆分节点，配置仍在管理台统一维护。' },
+  { badge: '自持', title: '独立数据环境', desc: '账号、设备与业务数据保存在自己的部署环境中，支持私有化部署。' },
 ]
 
 const checks = [
-  { title: 'discovery 解析结果', desc: '设备拿到的地址是否为设备侧可达的地址，而不是容器内网地址。' },
-  { title: '端口与安全组', desc: 'Manager 注册端口、discovery 端口是否对设备网段放行。' },
-  { title: '快照是否落盘', desc: '设备本地 JSON 是否写入成功，失败时是否保留上一份快照。' },
+  { title: '设备数量与分布', desc: '准备设备台数、每台账号数和分组方式，便于规划授权与节点。' },
+  { title: '网络连通', desc: '确认设备所在网络可以访问管理台接入地址。' },
+  { title: '配置负责人', desc: '明确谁负责在管理台维护设备、账号与业务规则。' },
+  { title: '告警接收人', desc: '提前确定在线异常、执行异常和授权临期通知的接收人。' },
+]
+
+const troubleshooting = [
+  { title: '设备是否在线', desc: '检查设备网络是否可达接入地址，设备是否完成接入审核。' },
+  { title: '账号与授权状态', desc: '确认账号已启用、授权未到期，并且所属分组配置正确。' },
+  { title: '同步是否成功', desc: '确认设备已同步最新配置；离线设备恢复连接后会自动对齐。' },
 ]
 </script>

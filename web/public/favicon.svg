@@ -1,10 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="40" y2="40">
-      <stop stop-color="#3763f5"/>
-      <stop offset="1" stop-color="#12b892"/>
+    <linearGradient id="bg" x1="8" y1="5" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#123a8a"/>
+      <stop offset=".46" stop-color="#0a2152"/>
+      <stop offset="1" stop-color="#040d20"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e5cff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#49a9ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b6f0ff" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9f5ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#173b87" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="17" y1="18" x2="37" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#afd8ff"/>
+    </linearGradient>
+    <linearGradient id="zink" x1="38" y1="18" x2="53" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7fd6ff"/>
+      <stop offset="1" stop-color="#eafaff"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#g)"/>
-  <path d="M9 21h5.5l3-8.5 4.5 16 3.5-9.5H31" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bg)"/>
+  <path d="M4 51 L49 4 H60 L4 62 Z" fill="url(#beam)" opacity=".7"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+  <g transform="translate(32 32) skewX(-6) scale(.92) translate(-32 -32)">
+    <path d="M9.8 46 L20.6 18.8 H26.4 L37.2 46 H30.8 L29.1 41 H17.9 L16.2 46 Z M19.5 35.6 H27.5 L23.5 25.4 Z" fill="url(#ink)" fill-rule="evenodd"/>
+    <path d="M38.2 18.8 H52.8 V23.1 L42.4 41.4 H53 V46 H37.5 V41.4 L48 23.1 H38.2 Z" fill="url(#zink)"/>
+  </g>
 </svg>

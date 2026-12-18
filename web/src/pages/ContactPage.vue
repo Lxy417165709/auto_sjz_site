@@ -3,7 +3,7 @@
     <PageHero
       eyebrow="联系与咨询"
       title="说说设备规模，我们给出接入方案"
-      desc="需要报价、接入方案或私有化部署，填一下基本信息即可。官网不保存账号与订单，登录和购买仍在 Manager 完成。"
+      desc="需要报价、接入方案或独立部署，填一下基本信息即可。官网不保存账号与订单，登录和购买仍在管理台完成。"
     />
 
     <div class="wrap grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -90,11 +90,11 @@
           <p class="eyebrow">提交前可以先准备</p>
           <ul class="mt-3 space-y-2 text-[13px] leading-6 text-slate-600">
             <li>设备大致台数与每台账号数</li>
-            <li>计划单机部署还是分开部署</li>
-            <li>设备所在网络是否能访问公网或指定内网地址</li>
+            <li>设备分布与网络情况</li>
+            <li>计划上线时间与告警接收人</li>
           </ul>
           <p class="mt-4 text-[12px] leading-5 text-slate-400">
-            官网不接入 Manager 登录与订单系统，正式开通与续费在 Manager 内完成。
+            官网不接入管理台登录与订单系统，正式开通与续费在管理台内完成。
           </p>
         </div>
       </aside>

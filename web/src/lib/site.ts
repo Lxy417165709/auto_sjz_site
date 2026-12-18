@@ -15,7 +15,7 @@ export const siteState = reactive<SiteState>({
 
 let pending: Promise<void> | null = null
 
-/** 站点文案由 Go 服务的 /api/site 一次返回，整站只请求一次。 */
+/** 站点内容由站点服务统一提供，整站只加载一次。 */
 export function loadSite(): Promise<void> {
   if (pending) return pending
   siteState.loading = true
@@ -35,7 +35,7 @@ export function loadSite(): Promise<void> {
   return pending
 }
 
-/** 登录与购买统一跳转 Manager；未配置时退回联系页。 */
+/** 登录与购买统一跳转管理台；未配置时退回联系页。 */
 export function managerEntry(): string {
   const fromMeta = siteState.data?.meta.managerUrl?.trim()
   if (fromMeta) return fromMeta

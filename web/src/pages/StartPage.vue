@@ -3,7 +3,7 @@
     <PageHero
       eyebrow="接入流程"
       title="五步接入，双方各做什么"
-      desc="接入方负责申请、配置和运行，我方负责部署和发放令牌。五步走完，设备开始执行；授权按账号计，3 元/号/月。"
+      desc="接入方负责申请、配置和运行，我方负责部署与开通授权。五步走完，设备开始执行；授权按账号计，3 元/号/月。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">5 步接入</span>
@@ -53,7 +53,7 @@
             <span>接入方：申请 → 配置 → 运行</span>
             <span class="foot-sep"></span>
             <span class="foot-dot is-ops"></span>
-            <span>我方：部署 → 发放令牌</span>
+            <span>我方：部署开通 → 开通授权</span>
           </div>
         </div>
       </section>
@@ -79,16 +79,16 @@
           </div>
         </div>
         <p class="mt-4 text-[12px] leading-6 text-slate-400">
-          流程为通用说明，管理台菜单名称以实际版本为准；部署方式、端口和授权验签见「技术架构」与「部署接入」。
+          流程为通用说明，管理台菜单名称以实际版本为准；部署方式、数据边界与监控能力见「技术接入」。
         </p>
       </section>
 
       <CtaBand
         title="先接通一台，再批量铺开"
-        desc="把设备台数、每台账号数和要跑的模块发给我们，我们按这个流程给出部署顺序、令牌数量和月费。"
+        desc="把设备台数、每台账号数和要跑的模块发给我们，我们按这个流程给出开通顺序、授权数量和月费。"
         primary-label="接入咨询"
         primary-to="/contact"
-        secondary-label="查看技术架构"
+        secondary-label="查看技术接入"
         secondary-to="/tech"
       />
     </div>
@@ -103,28 +103,28 @@ type Tone = 'client' | 'ops'
 
 const steps: { no: string; owner: string; tone: Tone; title: string; desc: string; outLabel: string; output: string }[] = [
   {
-    no: '01', owner: '接入方', tone: 'client', title: '申请管理中台',
-    desc: '提交设备台数、账号数量和使用场景，确认部署方式、接入顺序与月费。',
+    no: '01', owner: '接入方', tone: 'client', title: '申请开通',
+    desc: '提交设备台数、账号数量和使用场景，确认接入顺序与月费。',
     outLabel: '准备', output: '设备 / 账号清单',
   },
   {
-    no: '02', owner: '我方', tone: 'ops', title: '部署管理中台',
-    desc: '部署 Manager 与 discovery，开通登录地址，交付初始管理员账号。',
-    outLabel: '交付', output: '登录地址',
+    no: '02', owner: '我方', tone: 'ops', title: '部署开通',
+    desc: '开通独立管理台与登录地址，交付初始管理员账号。',
+    outLabel: '交付', output: '管理台地址',
   },
   {
     no: '03', owner: '接入方', tone: 'client', title: '登录配置并申请授权',
-    desc: '登录管理台，配置设备、账号、模块；确认配置无误后提交授权申请。',
+    desc: '登录管理台，配置设备、账号与业务模块；确认无误后提交授权申请。',
     outLabel: '提交', output: '授权申请',
   },
   {
-    no: '04', owner: '我方', tone: 'ops', title: '发放令牌',
-    desc: '按申请账号数量发放授权令牌；令牌决定账号有效期，设备按令牌执行。',
-    outLabel: '发放', output: '账号令牌',
+    no: '04', owner: '我方', tone: 'ops', title: '开通授权',
+    desc: '按申请账号数量开通授权，确认每个账号的有效期。',
+    outLabel: '开通', output: '账号授权',
   },
   {
     no: '05', owner: '接入方', tone: 'client', title: '设备运行',
-    desc: '设备拉取配置与令牌后开始执行；后续加减账号、调整模块仍在管理台完成。',
+    desc: '设备同步配置与授权后开始执行；后续增减账号、调整模块仍在管理台完成。',
     outLabel: '结果', output: '设备上线运行',
   },
 ]
@@ -133,21 +133,21 @@ const notes = [
   {
     no: 'A',
     title: '申请一次给全',
-    desc: '设备台数、每台账号数、要跑的模块一起给，部署和令牌数量一次算清，少来回。',
+    desc: '设备台数、每台账号数、要跑的模块一起给，开通顺序和授权数量一次算清，少来回。',
   },
   {
     no: 'B',
     title: '部署后先验通',
-    desc: '拿到登录地址先确认管理员能登录、设备网络能访问，再进入配置，避免后段卡住。',
+    desc: '拿到管理台地址先确认管理员能登录、设备网络能访问，再进入配置，避免后段卡住。',
   },
   {
     no: 'C',
-    title: '令牌按号发',
-    desc: '授权按账号计，3 元/号/月；设备台数不计费。加号补令牌，减号下个周期生效。',
+    title: '授权按号开通',
+    desc: '授权按账号计，3 元/号/月；设备台数不计费。加号补授权，减号下个周期生效。',
   },
 ]
 
-const prep = ['设备台数与分布', '每台账号数量', '可访问管理台的网络', '配置负责人']
+const prep = ['设备台数与分布', '每台账号数量', '设备可访问管理台', '配置负责人']
 </script>
 
 <style scoped>

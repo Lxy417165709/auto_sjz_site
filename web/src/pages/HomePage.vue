@@ -19,7 +19,7 @@
         </h1>
 
         <p class="mx-auto mt-6 max-w-[640px] text-[14px] leading-8 text-[#5f6c82] sm:text-[15px]">
-          炎火为三角洲业务提供一套管理中台，统一管住设备与账号：按账号结算、批量下发配置、异常自动通知。设备多少不额外收钱，账号增减才计费。
+          AZ 为三角洲业务提供一套统一管理台：集中管理设备与账号，自动完成角色信息、特勤生产、出售、购买、库存与仓库统计。按账号结算、配置统一同步、异常自动通知，设备多少不额外收费。
         </p>
 
         <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
@@ -46,7 +46,7 @@
                 <span class="h-2 w-2 rounded-full bg-[#cfd9eb]"></span>
                 <span class="h-2 w-2 rounded-full bg-[#e3e9f3]"></span>
               </div>
-              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8490a5]">Manager / 业务状态</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8490a5]">AZ 管理台 / 业务状态</p>
               <span class="inline-flex items-center gap-1.5 text-[10px] text-[#70809a]">
                 <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
                 演示数据
@@ -54,7 +54,7 @@
             </div>
             <img
               src="/console-preview-blue.png"
-              alt="炎火 Manager 业务状态界面，按设备聚合账号数据"
+              alt="AZ 管理台业务状态界面，按设备聚合账号数据"
               class="block w-full"
               width="2272"
               height="1120"
@@ -122,11 +122,11 @@
           <article class="rounded-[24px] border border-[#dfe6f3] bg-white p-7 lg:col-span-2">
             <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">统一配置</p>
             <h3 class="mt-3 text-[21px] font-semibold tracking-[-0.02em] text-[#07152e]">只维护一份配置</h3>
-            <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">变更在中台改一次，批量下发到设备。离线设备只读，恢复后自动对齐。</p>
-            <div class="mt-7 rounded-xl border border-[#e2e9f7] bg-[#f5f8ff] p-3 font-mono text-[11px]">
-              <div class="flex items-center justify-between border-b border-[#e2e9f7] pb-2"><span class="text-[#7b87a0]">采集频率</span><span class="text-[#15213a]">30s</span></div>
-              <div class="flex items-center justify-between border-b border-[#e2e9f7] py-2"><span class="text-[#7b87a0]">生产队列</span><span class="text-[#15213a]">3 / 3</span></div>
-              <div class="flex items-center justify-between pt-2"><span class="text-[#7b87a0]">同步状态</span><span class="text-brand-600">已下发</span></div>
+            <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">账号、业务规则与模块开关在中台改一次，自动同步到设备。离线设备保持最近一次配置，恢复后自动对齐。</p>
+            <div class="mt-7 rounded-xl border border-[#e2e9f7] bg-[#f5f8ff] p-3 text-[11px]">
+              <div class="flex items-center justify-between border-b border-[#e2e9f7] pb-2"><span class="text-[#7b87a0]">设备分组</span><span class="text-[#15213a]">已接入</span></div>
+              <div class="flex items-center justify-between border-b border-[#e2e9f7] py-2"><span class="text-[#7b87a0]">业务模块</span><span class="text-[#15213a]">6 类可按需启用</span></div>
+              <div class="flex items-center justify-between pt-2"><span class="text-[#7b87a0]">同步状态</span><span class="text-brand-600">已同步</span></div>
             </div>
           </article>
 
@@ -207,20 +207,20 @@
       <div class="wrap grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">For engineers</p>
-          <h2 class="mt-3 text-[22px] font-semibold tracking-[-0.025em] text-[#07152e]">架构、端口、授权链路、部署形态</h2>
+          <h2 class="mt-3 text-[22px] font-semibold tracking-[-0.025em] text-[#07152e]">业务与技术分开看，不堆实现细节</h2>
           <p class="mt-3 max-w-2xl text-[13px] leading-7 text-[#5f6c82]">
-            设备如何找到 Manager、快照怎么落盘、授权如何本地验签、根节点与子节点怎么拆，这些内容集中在技术架构与部署接入里，不和业务介绍混在一起。
+            业务页面只讲能解决什么问题；需要评估部署形态、数据归属、授权边界与监控能力时，再进入独立的技术接入专区。
           </p>
-          <div class="mt-5 flex flex-wrap gap-2 font-mono text-[10px] text-[#77839a]">
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">Manager</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">discovery</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">Docker</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">license</span>
+          <div class="mt-5 flex flex-wrap gap-2 text-[10px] text-[#77839a]">
+            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">独立部署</span>
+            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">多节点扩展</span>
+            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">数据自持</span>
+            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">离线可用</span>
           </div>
         </div>
         <div class="flex flex-wrap gap-3">
-          <router-link to="/tech" class="btn-primary">进入技术架构</router-link>
-          <router-link to="/deploy" class="btn-secondary">部署接入</router-link>
+          <router-link to="/tech" class="btn-primary">进入技术接入</router-link>
+          <router-link to="/deploy" class="btn-secondary">查看部署方式</router-link>
         </div>
       </div>
     </section>
@@ -228,7 +228,7 @@
     <div class="wrap">
       <CtaBand
         title="先按 3 元/号/月 算，再决定规模"
-        desc="告诉我们设备台数与每台账号数，我们给出对应的账号实例数、月费和部署建议。官网不承接下单，开通与续费在 Manager 完成。"
+        desc="告诉我们设备台数与每台账号数，我们给出对应的账号实例数、月费和接入建议。官网不承接下单，开通与续费在管理台完成。"
         primary-label="申请试用"
         primary-to="/contact"
         secondary-label="了解计费规则"
@@ -244,34 +244,34 @@ import CtaBand from '@/components/CtaBand.vue'
 const stats = [
   { value: '¥3', label: '每个账号 / 月' },
   { value: '¥0', label: '设备授权费' },
-  { value: '4 类', label: '业务模块' },
+  { value: '6 类', label: '自动化业务模块' },
   { value: '1 套', label: '管理中台' },
 ]
 
 const capabilities = [
   {
+    title: '自动生产与交易',
+    desc: '技术中心、工作台、制药台、防具台四部门自动排产；出售、购买支持定时、利润/价格阈值与行情参考，库存与仓库自动统计。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 15V9l3 2V9l3 2V7l3 2V5h3v10H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  },
+  {
     title: '异常先通知，不等你发现',
-    desc: '设备在线状态、执行异常、授权到期集中监控，触发后按配置的通知渠道提醒。',
+    desc: '设备在线状态、执行异常、账号异常与授权到期集中监控，触发后按配置的通知渠道提醒。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M6 8a4 4 0 0 1 8 0c0 3 1 4 1.5 4.5H4.5C5 12 6 11 6 8Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 15a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.5"/></svg>',
   },
   {
-    title: '到期不删号，也不登出',
-    desc: '授权到期只停执行，账号与设备配置原样保留。续费后接着跑，不用重建环境。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V6a3 3 0 1 1 6 0v2M10 12v2" stroke="currentColor" stroke-width="1.5"/></svg>',
-  },
-  {
-    title: '私有化部署，数据自持',
-    desc: 'Docker 私有化部署，Manager 与 discovery 可以分开，账号与业务数据留在自己的机器上。',
+    title: '独立部署，到期不删号',
+    desc: '支持单机起步与多节点扩展，数据留在自己的环境。授权到期只停执行，账号与配置保留，续费即恢复。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor"/><circle cx="6.5" cy="13.5" r="1" fill="currentColor"/></svg>',
   },
 ]
 
 const startSteps = [
-  { no: '01', owner: '接入方', title: '申请管理中台', desc: '提交设备台数、账号数量与使用场景。' },
-  { no: '02', owner: '我方', title: '部署管理中台', desc: '部署 Manager 与 discovery，交付登录地址。' },
-  { no: '03', owner: '接入方', title: '配置并申请授权', desc: '登录配置设备、账号、模块，提交授权申请。' },
-  { no: '04', owner: '我方', title: '发放令牌', desc: '按账号发放授权令牌，确定账号有效期。' },
-  { no: '05', owner: '接入方', title: '设备运行', desc: '设备拉取配置与令牌，开始执行。' },
+  { no: '01', owner: '接入方', title: '申请开通', desc: '提交设备台数、账号数量与业务场景。' },
+  { no: '02', owner: '我方', title: '部署开通', desc: '开通独立管理台与登录地址，交付管理员账号。' },
+  { no: '03', owner: '接入方', title: '配置并申请授权', desc: '登录配置设备、账号与业务模块，提交授权申请。' },
+  { no: '04', owner: '我方', title: '开通授权', desc: '按账号数量开通授权，确认账号有效期。' },
+  { no: '05', owner: '接入方', title: '设备运行', desc: '设备同步配置与授权，开始执行业务。' },
 ]
 
 const scenes = [

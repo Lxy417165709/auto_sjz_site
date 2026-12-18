@@ -1,14 +1,14 @@
 {
-  "name": "炎火",
+  "name": "AZ",
   "tagline": "三角洲业务自动化管理平台",
-  "description": "一个号 3 元/月，设备不按台收费。炎火为三角洲业务提供管理中台，批量管理设备与账号，配置统一、异常有通知，授权按账号实例结算。",
+  "description": "按账号计费，设备不按台收费。AZ 为三角洲业务提供设备、账号与自动化业务管理：统一配置、批量操作、实时监控与异常通知，让多设备多账号运营更省心。",
   "nav": [
     {
       "label": "业务能力",
       "href": "/features"
     },
     {
-      "label": "按号收费",
+      "label": "计费方案",
       "href": "/pricing"
     },
     {
@@ -16,15 +16,11 @@
       "href": "/start"
     },
     {
-      "label": "技术架构",
-      "href": "/tech"
+      "label": "管理台演示",
+      "href": "/console"
     },
     {
-      "label": "文档",
-      "href": "/docs"
-    },
-    {
-      "label": "FAQ",
+      "label": "常见问题",
       "href": "/faq"
     }
   ],
@@ -33,7 +29,7 @@
     "href": ""
   },
   "secondaryCta": {
-    "label": "界面演示",
+    "label": "管理台演示",
     "href": "/console"
   },
   "contact": {
@@ -43,14 +39,14 @@
   },
   "footer": [
     {
-      "title": "产品",
+      "title": "业务",
       "links": [
         {
           "label": "业务能力",
           "href": "/features"
         },
         {
-          "label": "按号收费",
+          "label": "计费方案",
           "href": "/pricing"
         },
         {
@@ -60,23 +56,23 @@
         {
           "label": "管理台演示",
           "href": "/console"
+        },
+        {
+          "label": "使用文档",
+          "href": "/docs"
         }
       ]
     },
     {
-      "title": "技术",
+      "title": "技术接入",
       "links": [
         {
-          "label": "技术架构",
+          "label": "技术概览",
           "href": "/tech"
         },
         {
-          "label": "部署接入",
+          "label": "部署方式",
           "href": "/deploy"
-        },
-        {
-          "label": "文档",
-          "href": "/docs"
         }
       ]
     },
@@ -95,5 +91,5 @@
     }
   ],
   "icp": "",
-  "copyright": "© 2026 炎火. All rights reserved."
+  "copyright": "© 2026 AZ. All rights reserved."
 }

@@ -1,8 +1,8 @@
 # auto_sjz_site
 
-auto_sjz 的独立介绍官网：**Go + Vue 3 静态站点**，负责产品介绍、按号收费说明、部署接入指引与试用申请。
+**AZ** 的介绍官网：**Go + Vue 3 静态站点**，负责产品介绍、按号收费说明、业务文档与联系咨询。业务内容与技术接入分区展示。
 
-- 不接 Manager 登录、数据库与订单；登录与购买统一跳转到 Manager。
+- 不接管理台登录、数据库与订单；登录与购买统一跳转到管理台。
 - 独立仓库、独立部署，升级官网不影响设备接入与业务执行。
 - 站点文案集中在 `server/content/*.json`，改文案不用改前端代码。
 
@@ -25,7 +25,7 @@ auto_sjz 的独立介绍官网：**Go + Vue 3 静态站点**，负责产品介�
 │   ├── internal/httpapi/   # 路由、API、表单、robots/sitemap
 │   └── content/            # 站点文案（site/pricing/faq/docs）
 ├── web/                    # Vue 前端
-│   ├── src/pages/          # 首页 / 业务能力 / 按号收费 / 技术架构 / 部署接入 / 文档 / FAQ / 联系
+│   ├── src/pages/          # 业务区（首页/能力/计费/流程/演示/文档/FAQ/联系）+ 技术区（技术接入/部署方式）
 │   ├── src/components/     # 导航、页脚、CTA、架构图等
 │   ├── src/lib/            # API 客户端、SEO、类型
 │   └── src/router/         # 路由与页面 meta
@@ -42,10 +42,10 @@ auto_sjz 的独立介绍官网：**Go + Vue 3 静态站点**，负责产品介�
 | `/features` | 业务能力 | 固定文案 + 按设备/按号对比 |
 | `/pricing` | 按号收费 | `/api/site` 的 pricing |
 | `/start` | 接入流程 | 固定文案：设备接入 / 添加账号 / 添加模块 |
-| `/tech` | 技术架构 | Manager 树形拓扑图 + 模块职责 + 授权链路 + 技术栈 |
+| `/tech` | 技术接入 | 简化系统组成 + 授权边界 + 数据边界 + 监控能力 |
 | `/console` | 管理台演示 | 可交互的业务配置 / 业务状态示意（纯前端演示数据） |
-| `/deploy` | 部署接入 | 固定文案 + 端口表 |
-| `/docs` | 文档（业务 / 开发分组） | `/api/site` 的 docs（`audience` 字段分组） |
+| `/deploy` | 部署方式 | 固定文案：部署步骤、部署形态、上线前后确认 |
+| `/docs` | 使用文档（仅业务） | `/api/site` 的 docs |
 | `/faq` | FAQ | `/api/site` 的 faq |
 | `/contact` | 联系 / 咨询 | 表单提交 `/api/lead` |
 

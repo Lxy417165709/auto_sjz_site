@@ -1,31 +1,32 @@
 <template>
   <section class="mt-2 rounded-3xl border border-slate-200 bg-white p-5 shadow-card sm:p-8">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <span class="eyebrow">部署拓扑</span>
+      <span class="eyebrow">系统组成</span>
       <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
-        <span class="inline-flex items-center gap-1.5"><span class="h-px w-4 bg-slate-300"></span>隶属 / 注册</span>
-        <span class="inline-flex items-center gap-1.5"><span class="h-px w-4 border-t border-dashed border-slate-300"></span>旁挂服务</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-px w-4 bg-slate-300"></span>管理关系</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-px w-4 border-t border-dashed border-slate-300"></span>支撑能力</span>
       </div>
     </div>
 
     <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-[12px] text-slate-600">
-      <span class="tag">旁挂服务</span>
-      <span><span class="font-medium text-slate-900">Auth</span> 签发授权租约</span>
+      <span class="tag">支撑能力</span>
+      <span><span class="font-medium text-slate-900">授权与计费</span>按账号实例开通授权</span>
       <span class="text-slate-300">·</span>
-      <span><span class="font-medium text-slate-900">discovery</span> 解析 Manager 地址 <span class="font-mono text-slate-500">5003</span></span>
-      <span class="text-[11px] text-slate-400">不承载配置与业务数据</span>
+      <span><span class="font-medium text-slate-900">行情与目录</span>提供物品与价格参考</span>
+      <span class="text-slate-300">·</span>
+      <span><span class="font-medium text-slate-900">监控与告警</span>状态汇总与异常提醒</span>
     </div>
 
     <div class="mt-6 flex justify-center">
       <div class="w-full max-w-md rounded-2xl bg-ink-900 px-5 py-4 text-white">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-400">根节点</p>
-            <h3 class="mt-1 text-sm font-semibold">Manager 根节点</h3>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-400">统一管理</p>
+            <h3 class="mt-1 text-sm font-semibold">AZ 管理台</h3>
           </div>
-          <span class="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[11px] text-slate-300">5001</span>
+          <span class="rounded-full border border-white/15 px-2 py-0.5 text-[10px] text-slate-300">配置中心</span>
         </div>
-        <p class="mt-2 text-[12px] leading-5 text-slate-400">配置唯一权威源：节点管理、设备注册、快照下发。</p>
+        <p class="mt-2 text-[12px] leading-5 text-slate-400">设备、账号与业务配置统一维护，变更按分组自动同步。</p>
       </div>
     </div>
 
@@ -42,10 +43,10 @@
         <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-[11px] font-semibold text-brand-600">子节点 {{ node.code }}</p>
-              <h3 class="mt-0.5 text-sm font-semibold text-slate-900">Manager 子节点</h3>
+              <p class="text-[11px] font-semibold text-brand-600">区域节点 {{ node.code }}</p>
+              <h3 class="mt-0.5 text-sm font-semibold text-slate-900">按规模扩展节点</h3>
             </div>
-            <span class="tag font-mono">{{ node.port }}</span>
+            <span class="tag">独立扩展</span>
           </div>
           <p class="mt-2 text-[12px] leading-5 text-slate-500">{{ node.group }}</p>
 
@@ -67,11 +68,11 @@
       <span class="font-medium text-slate-700">设备接入路径</span>
       <span>设备启动</span>
       <span class="text-slate-300">→</span>
-      <span>discovery 解析地址</span>
+      <span>自动接入</span>
       <span class="text-slate-300">→</span>
-      <span>向所属 Manager 节点注册</span>
+      <span>同步配置与授权</span>
       <span class="text-slate-300">→</span>
-      <span>拉取快照并执行</span>
+      <span>执行业务并上报状态</span>
     </div>
   </section>
 </template>
@@ -80,14 +81,12 @@
 const nodes = [
   {
     code: 'A',
-    port: '5102',
-    group: '门店 / 批次 A 的设备与账号，独立编排部署。',
+    group: '门店或批次 A 的设备与账号，可独立扩展。',
     devices: ['设备 01', '设备 02', '设备 03'],
   },
   {
     code: 'B',
-    port: '5202',
-    group: '门店 / 批次 B 的设备与账号，按规模继续加节点。',
+    group: '门店或批次 B 的设备与账号，按规模继续拆分。',
     devices: ['设备 04', '设备 05', '设备 06'],
   },
 ]

@@ -1,15 +1,18 @@
 <template>
   <div>
     <PageHero
-      eyebrow="技术架构"
-      title="设备、discovery、Manager、Auth，各管一段"
-      desc="技术细节集中在这里：链路、模块职责、授权验签、端口与部署形态。业务价值与计费规则在「业务能力」「按号收费」里，两边不混着讲。"
+      eyebrow="技术接入"
+      title="部署、数据与授权，边界一目了然"
+      desc="面向技术评估与部署负责人：这里只说明部署形态、系统组成、授权边界与监控能力，方便判断是否能接入，不展开内部实现细节。"
     >
+      <div class="mb-5">
+        <TechTabs />
+      </div>
       <div class="flex flex-wrap gap-2">
-        <span class="tag">Go + Vue</span>
-        <span class="tag">Docker</span>
-        <span class="tag">discovery</span>
-        <span class="tag">license lease</span>
+        <span class="tag">独立部署</span>
+        <span class="tag">多节点扩展</span>
+        <span class="tag">数据自持</span>
+        <span class="tag">离线可用</span>
       </div>
     </PageHero>
 
@@ -17,46 +20,31 @@
       <section class="py-14 sm:py-16">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="eyebrow">部署拓扑</p>
-            <h2 class="h2 mt-2">一棵 Manager 树，设备挂在节点下</h2>
+            <p class="eyebrow">系统组成</p>
+            <h2 class="h2 mt-2">一套管理台，按规模扩展节点</h2>
           </div>
-          <router-link to="/deploy" class="text-sm font-medium text-brand-600 hover:text-brand-700">看部署接入 →</router-link>
+          <router-link to="/deploy" class="text-sm font-medium text-brand-600 hover:text-brand-700">看部署方式 →</router-link>
         </div>
         <p class="lead mt-4 max-w-3xl">
-          根节点是配置唯一权威源，负责节点管理与快照下发；子节点按门店或设备规模拆分，设备只与所属节点注册、拉快照。设备不写死 IP，启动后先用 discovery 解析地址。
+          管理台统一维护设备、账号与业务配置；设备规模扩大时按区域或批次拆分节点。设备接入后自动同步配置与授权，并持续上报运行状态。
         </p>
         <ManagerTree class="mt-6" />
       </section>
 
-      <section class="rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] px-5 py-10 sm:px-9">
-        <p class="eyebrow">模块职责</p>
-        <h2 class="h2 mt-2">谁负责什么，排障时先定位环节</h2>
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[760px] border-separate border-spacing-y-2 text-left text-sm">
-            <thead>
-              <tr class="text-xs uppercase tracking-[0.12em] text-slate-500">
-                <th class="px-4 py-2 font-medium">模块</th>
-                <th class="px-4 py-2 font-medium">负责</th>
-                <th class="px-4 py-2 font-medium">不做</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in modules" :key="row.name" class="bg-white text-slate-700">
-                <td class="rounded-l-xl px-4 py-3 font-medium text-slate-900">{{ row.name }}</td>
-                <td class="px-4 py-3 text-slate-600">{{ row.owns }}</td>
-                <td class="rounded-r-xl px-4 py-3 text-slate-500">{{ row.avoids }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section class="grid gap-4 lg:grid-cols-3">
+        <article v-for="item in boundaries" :key="item.title" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-card">
+          <span class="tag">{{ item.tag }}</span>
+          <h3 class="mt-3 text-[15px] font-semibold text-slate-900">{{ item.title }}</h3>
+          <p class="mt-2 text-[13px] leading-6 text-slate-500">{{ item.desc }}</p>
+        </article>
       </section>
 
-      <section class="grid gap-4 py-14 sm:py-16 lg:grid-cols-[1fr_1fr]">
+      <section class="mt-4 grid gap-4 py-14 sm:py-16 lg:grid-cols-[1fr_1fr]">
         <div class="rounded-3xl border border-slate-200 p-7">
-          <p class="eyebrow">授权链路</p>
-          <h2 class="mt-2 text-xl font-semibold text-slate-900">Auth 签发，设备本地验签</h2>
+          <p class="eyebrow">授权边界</p>
+          <h2 class="mt-2 text-xl font-semibold text-slate-900">按账号生效，离线同样遵守到期时间</h2>
           <ol class="mt-5 space-y-4">
-            <li v-for="(step, i) in licenseFlow" :key="step.title" class="flex gap-3">
+            <li v-for="(step, i) in authFlow" :key="step.title" class="flex gap-3">
               <span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-brand-50 font-mono text-[11px] text-brand-600">{{ i + 1 }}</span>
               <div>
                 <p class="text-sm font-medium text-slate-900">{{ step.title }}</p>
@@ -67,54 +55,39 @@
         </div>
 
         <div class="rounded-3xl border border-slate-200 bg-ink-900 p-7 text-slate-200">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-400">端口</p>
-          <h2 class="mt-2 text-xl font-semibold text-white">默认端口规划</h2>
-          <dl class="mt-5 space-y-3 font-mono text-sm">
-            <div v-for="row in ports" :key="row.port" class="flex items-center justify-between border-b border-white/10 pb-3">
-              <dt class="text-slate-400">{{ row.component }}</dt>
-              <dd class="text-white">{{ row.port }}</dd>
-            </div>
-          </dl>
-          <p class="mt-4 text-[12px] leading-5 text-slate-400">
-            Manager 与 discovery 不要求同机，只要 Manager 能连 discovery、设备能连 Manager 注册出去的地址。
-          </p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-400">监控能力</p>
+          <h2 class="mt-2 text-xl font-semibold text-white">服务与业务状态集中可见</h2>
+          <ul class="mt-5 space-y-3 text-sm">
+            <li v-for="item in observability" :key="item.title" class="border-b border-white/10 pb-3 last:border-b-0 last:pb-0">
+              <p class="font-medium text-white">{{ item.title }}</p>
+              <p class="mt-1 text-[12px] leading-5 text-slate-400">{{ item.desc }}</p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section>
-        <p class="eyebrow">技术栈</p>
-        <h2 class="h2 mt-2">用的都是能自己维护的东西</h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <div v-for="stack in stacks" :key="stack.name" class="rounded-2xl border border-slate-200 bg-white p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-600">{{ stack.scope }}</p>
-            <h3 class="mt-1.5 text-sm font-semibold text-slate-900">{{ stack.name }}</h3>
-            <p class="mt-2 text-[12px] leading-5 text-slate-500">{{ stack.desc }}</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12 rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] p-7 sm:p-9">
+      <section class="rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] p-7 sm:p-9">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p class="eyebrow">继续往下看</p>
-            <h2 class="mt-2 text-xl font-semibold text-slate-900">部署步骤、端口与配置下发细节</h2>
+            <p class="eyebrow">下一步</p>
+            <h2 class="mt-2 text-xl font-semibold text-slate-900">了解部署方式，或直接沟通接入方案</h2>
             <p class="mt-2 max-w-2xl text-[13px] leading-6 text-slate-500">
-              具体编排、网络要求、上线检查项在部署接入；授权与快照的完整说明在文档。
+              部署由我方协助开通；如果已有服务器规划、网络限制或规模目标，可以直接发给我们评估。
             </p>
           </div>
           <div class="flex flex-wrap gap-3">
-            <router-link to="/deploy" class="btn-primary">部署接入</router-link>
-            <router-link to="/docs" class="btn-secondary">打开文档</router-link>
+            <router-link to="/deploy" class="btn-primary">部署方式</router-link>
+            <router-link to="/contact" class="btn-secondary">联系技术同学</router-link>
           </div>
         </div>
       </section>
 
       <CtaBand
         title="要私有化部署或接口对接，直接聊"
-        desc="可以把现有设备规模、网络形态和部署要求发给我们，技术同学直接对接。"
+        desc="把设备规模、网络形态和部署要求发给我们，技术同学直接对接。"
         primary-label="联系技术支持"
         primary-to="/contact"
-        secondary-label="了解按号收费"
+        secondary-label="查看计费方案"
         secondary-to="/pricing"
       />
     </div>
@@ -123,36 +96,38 @@
 
 <script setup lang="ts">
 import PageHero from '@/components/PageHero.vue'
+import TechTabs from '@/components/TechTabs.vue'
 import ManagerTree from '@/components/ManagerTree.vue'
 import CtaBand from '@/components/CtaBand.vue'
 
-const modules = [
-  { name: '设备端', owns: '执行业务、缓存快照、本地验签', avoids: '不维护全局配置、不改写他人配置' },
-  { name: 'Manager', owns: '配置权威源、设备注册、快照下发、节点管理', avoids: '不签发授权时效' },
-  { name: 'discovery', owns: 'Manager 地址登记与解析', avoids: '不承载配置与业务数据' },
-  { name: 'Auth', owns: '订单、token、账号实例授权与租约签发', avoids: '不管设备执行与配置内容' },
-  { name: '监控', owns: '设备在线、执行异常、授权到期的采集与告警触发', avoids: '不介入业务执行与授权判定' },
+const boundaries = [
+  {
+    tag: '配置边界',
+    title: '管理台是唯一配置来源',
+    desc: '设备、账号与业务规则都在管理台维护；设备离线期间保持最近一次同步配置，恢复后自动对齐，避免多点修改导致状态漂移。',
+  },
+  {
+    tag: '授权边界',
+    title: '授权跟着账号走',
+    desc: '每份授权绑定账号实例并有明确到期时间；到期只停业务执行，不删除账号、不改动配置，续费后即可恢复。',
+  },
+  {
+    tag: '数据边界',
+    title: '数据留在自己的部署环境',
+    desc: '支持独立部署，账号、设备与业务数据保存在你的环境中，不依赖公共云服务；可按规模拆分节点扩展。',
+  },
 ]
 
-const licenseFlow = [
-  { title: 'Auth 签发租约', desc: '按账号实例签发，写入绝对到期时间，作为唯一时效依据。' },
-  { title: 'Manager 下发', desc: '设备注册后随快照拿到属于自己的租约，不需要自己拼装。' },
-  { title: '设备本地验签', desc: '设备校验签名后缓存，离线也按同一份租约执行。' },
-  { title: '按绝对时间失效', desc: '在线、离线、关机都用同一个到期点，不因离线顺延。' },
+const authFlow = [
+  { title: '按账号开通授权', desc: '授权数量按账号实例计算，设备台数不参与计费，开通后绑定到具体账号。' },
+  { title: '配置与授权随设备同步', desc: '设备接入后自动获取该账号对应的配置与授权信息，不需要逐台配置。' },
+  { title: '离线仍按到期时间执行', desc: '到期时间在开通时确定，设备在线、离线或关机都按同一时间点生效。' },
+  { title: '到期只停执行', desc: '账号与业务配置保留；续费后恢复执行，无需重建环境或重新登录。' },
 ]
 
-const ports = [
-  { component: 'Manager 根节点', port: '5001' },
-  { component: 'Manager 子节点', port: '5102 / 5202' },
-  { component: 'discovery', port: '5003' },
-  { component: '官网（本仓库）', port: '8080' },
-]
-
-const stacks = [
-  { scope: '设备端', name: 'Python / AirScript', desc: '设备侧执行脚本，快照落 JSON，本地验签。' },
-  { scope: '管理后台', name: 'Go + Vue', desc: 'Manager 后端与管理界面，配置与设备集中管理。' },
-  { scope: '部署', name: 'Docker Compose', desc: '根节点、子节点分开编排，按规模拆分。' },
-  { scope: '监控', name: 'metrics_infra', desc: '采集设备在线与执行指标，为通知提供数据源。' },
-  { scope: '官网', name: 'Go + Vue', desc: '本仓库：静态产物 + 内容 API，独立部署。' },
+const observability = [
+  { title: '业务状态', desc: '设备在线/离线、账号状态、执行结果与仓库占用集中展示。' },
+  { title: '异常通知', desc: '执行异常、账号异常与授权临期按配置渠道提醒，便于及时处理。' },
+  { title: '服务运行监控', desc: '管理台运行状态、请求量与响应耗时可视化，支持接入告警。' },
 ]
 </script>
