@@ -2,15 +2,15 @@
   <div>
     <PageHero
       eyebrow="设备接入流程"
-      title="扫码接入中台，五步跑起来"
-      desc="网页端生成二维码 → 设备端扫码提交 → 网页端审核放行 → 配置账号与业务模块 → 设备自动同步并运行。下面用图解把网页端与设备端的配合讲清楚。"
+      title="扫码接入中台，六步跑起来"
+      desc="网页端生成二维码 → 设备端扫码提交 → 网页端审核放行 → 配置账号与业务模块 → 为账号授权令牌 → 设备自动同步并运行。下面用图解把网页端与设备端的配合讲清楚。"
     >
       <div class="flex flex-wrap gap-2">
-        <span class="tag">5 步接入</span>
+        <span class="tag">6 步接入</span>
         <span class="tag">扫码接入</span>
         <span class="tag">网页端放行</span>
         <span class="tag">配置自动同步</span>
-        <span class="tag">按号授权</span>
+        <span class="tag">令牌授权</span>
       </div>
     </PageHero>
 
@@ -53,7 +53,7 @@
 
       <CtaBand
         title="先接通一台，再批量铺开"
-        desc="把设备台数、每台账号数和要跑的模块发给我们，我们按这个流程给出开通顺序、授权数量和月费。"
+        desc="把设备台数、每台账号数和要跑的模块发给我们，我们按这个流程给出接入顺序、令牌数量和配置建议。"
         primary-label="接入咨询"
         primary-to="/contact"
         secondary-label="查看使用文档"
@@ -81,12 +81,12 @@ const notes = [
   },
   {
     no: 'C',
-    title: '配置只在管理台维护',
-    desc: '账号、业务模块与规则都在管理台配置并同步，设备端不提供本地改配置入口；离线恢复后自动对齐。',
+    title: '账号需要授权令牌',
+    desc: '账号与模块配置完成后，还需要给账号授权令牌；令牌到期只停执行，保留账号与配置，续期后恢复。',
   },
 ]
 
-const prep = ['设备台数与分布', '每台账号数量', '6 位接入密码', '配置负责人']
+const prep = ['设备台数与分布', '每台账号数量', '6 位接入密码', '可用授权令牌']
 </script>
 
 <style scoped>
