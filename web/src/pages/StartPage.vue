@@ -1,26 +1,30 @@
 <template>
   <div>
     <PageHero
-      eyebrow="设备接入流程"
-      title="扫码接入中台，六步跑起来"
-      desc="网页端生成二维码 → 设备端扫码提交 → 网页端审核放行 → 配置账号与业务模块 → 为账号授权令牌 → 设备自动同步并运行。下面用图解把网页端与设备端的配合讲清楚。"
+      eyebrow="整体接入流程"
+      title="三步接入，让脚本自动跑起来"
+      desc="从设备环境准备，到接入管理中台，再到脚本自动运行——先看整体三步流程，具体操作放在下方中台接入详细图解中。"
     >
       <div class="flex flex-wrap gap-2">
-        <span class="tag">6 步接入</span>
-        <span class="tag">扫码接入</span>
-        <span class="tag">网页端放行</span>
+        <span class="tag">3 步总览</span>
+        <span class="tag">环境配置</span>
+        <span class="tag">中台接入</span>
+        <span class="tag">脚本运行</span>
         <span class="tag">配置自动同步</span>
-        <span class="tag">令牌授权</span>
       </div>
     </PageHero>
 
     <div class="wrap py-12 sm:py-14">
-      <OnboardingFlow />
+      <BigFlow />
+      <div class="mt-12 sm:mt-16">
+        <OnboardingFlow />
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import BigFlow from '@/components/BigFlow.vue'
 import PageHero from '@/components/PageHero.vue'
 import OnboardingFlow from '@/components/OnboardingFlow.vue'
 </script>

@@ -1,10 +1,10 @@
 <template>
-  <section class="flow-shell">
+  <section id="middle-platform-flow" class="flow-shell">
     <div class="flow-intro">
       <div>
-        <p class="flow-eyebrow">图解流程</p>
-        <h2 class="flow-title">网页端与设备端，六步完成接入</h2>
-        <p class="flow-sub">从管理台生成二维码，到设备端扫码、网页端放行、配置账号与模块、授权账号令牌，最后设备自动同步并运行。</p>
+        <p class="flow-eyebrow">中台接入 · 详细流程</p>
+        <h2 class="flow-title">中台接入：从扫码到运行，六步完成</h2>
+        <p class="flow-sub">从管理台生成二维码，到设备端扫码、网页端放行、配置账号与模块、授权账号令牌，最后设备同步配置并运行脚本。</p>
       </div>
       <div class="flow-legend" aria-label="图例">
         <span class="legend-chip is-web"><i></i>网页端操作</span>
@@ -385,7 +385,7 @@
         <span class="summary-arrow">→</span>
         <span class="summary-node is-device">设备自动同步</span>
         <span class="summary-arrow">→</span>
-        <span class="summary-node is-auto">业务执行与状态回传</span>
+        <span class="summary-node is-auto">脚本运行与状态回传</span>
       </div>
       <p>备用方式：设备端也可以选择「密码接入」，填写管理中台 ID、账号和 6 位接入密码；提交后同样进入网页端放行、配置与令牌授权流程。</p>
     </div>
@@ -474,10 +474,10 @@ const steps = [
     short: '设备运行',
     owner: '设备端',
     tone: 'device',
-    title: '设备同步配置，开始运行',
-    desc: '设备收到配置与账号授权令牌后自动应用，按模块启动业务执行；在线状态、执行结果与异常会持续回传管理台。',
+    title: '设备同步配置，脚本开始运行',
+    desc: '设备收到配置与账号授权令牌后自动应用，按模块启动脚本执行；在线状态、执行结果与异常会持续回传管理台。',
     points: [
-      '令牌生效后，按账号启用模块开始执行',
+      '令牌生效后，按账号启用模块开始运行脚本',
       '离线恢复后自动对齐配置，无需逐台修改',
       '到期只停执行，不删号、不登出，续期后恢复',
     ],
@@ -512,6 +512,7 @@ const qrCells = (() => {
 
 <style scoped>
 .flow-shell {
+  scroll-margin-top: 96px;
   overflow: hidden;
   border: 1px solid #d9e5f6;
   border-radius: 28px;
