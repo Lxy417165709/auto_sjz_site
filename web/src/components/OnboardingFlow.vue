@@ -1,5 +1,5 @@
 <template>
-  <section id="middle-platform-flow" class="flow-shell">
+  <section class="flow-shell">
     <div class="flow-intro">
       <div>
         <p class="flow-eyebrow">中台接入 · 详细流程</p>
@@ -512,7 +512,6 @@ const qrCells = (() => {
 
 <style scoped>
 .flow-shell {
-  scroll-margin-top: 96px;
   overflow: hidden;
   border: 1px solid #d9e5f6;
   border-radius: 28px;
