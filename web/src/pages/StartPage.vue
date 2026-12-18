@@ -1,65 +1,33 @@
 <template>
   <div>
     <PageHero
-      eyebrow="接入流程"
-      title="五步接入，双方各做什么"
-      desc="接入方负责申请、配置和运行，我方负责部署与开通授权。五步走完，设备开始执行；授权按账号计，3 元/号/月。"
+      eyebrow="设备接入流程"
+      title="扫码接入中台，五步跑起来"
+      desc="网页端生成二维码 → 设备端扫码提交 → 网页端审核放行 → 配置账号与业务模块 → 设备自动同步并运行。下面用图解把网页端与设备端的配合讲清楚。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">5 步接入</span>
-        <span class="tag">接入方 3 步</span>
-        <span class="tag">我方 2 步</span>
+        <span class="tag">扫码接入</span>
+        <span class="tag">网页端放行</span>
+        <span class="tag">配置自动同步</span>
         <span class="tag">按号授权</span>
       </div>
     </PageHero>
 
+    <div class="wrap py-12 sm:py-14">
+      <OnboardingFlow />
+    </div>
+
     <div class="wrap">
-      <section class="py-12 sm:py-16">
-        <div class="flow-board">
-          <header class="flow-head">
-            <div>
-              <p class="eyebrow">流程总览</p>
-              <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">从申请到设备运行，一条线走完</h2>
-            </div>
-            <div class="owner-legend">
-              <span class="legend-pill is-client">接入方</span>
-              <span class="legend-pill is-ops">我方</span>
-            </div>
-          </header>
-
-          <div class="flow-track">
-            <template v-for="(step, i) in steps" :key="step.no">
-              <article class="flow-card" :class="`is-${step.tone}`">
-                <span class="flow-ghost" aria-hidden="true">{{ step.no }}</span>
-                <div class="flow-top">
-                  <span class="flow-no">{{ step.no }}</span>
-                  <span class="owner-pill">{{ step.owner }}</span>
-                </div>
-                <h3 class="flow-title">{{ step.title }}</h3>
-                <p class="flow-desc">{{ step.desc }}</p>
-                <div class="flow-output">
-                  <span>{{ step.outLabel }}</span>
-                  <b>{{ step.output }}</b>
-                </div>
-              </article>
-              <div v-if="i < steps.length - 1" class="flow-arrow" aria-hidden="true">
-                <span>→</span>
-              </div>
-            </template>
-          </div>
-
-          <div class="flow-foot">
-            <span class="foot-dot"></span>
-            <span>接入方：申请 → 配置 → 运行</span>
-            <span class="foot-sep"></span>
-            <span class="foot-dot is-ops"></span>
-            <span>我方：部署开通 → 开通授权</span>
-          </div>
-        </div>
-      </section>
-
       <section class="border-t border-slate-200 py-12 sm:py-14">
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="eyebrow">容易卡住的地方</p>
+            <h2 class="mt-2 text-xl font-semibold tracking-tight text-slate-900">提前确认三件事，接入更顺</h2>
+          </div>
+          <router-link to="/docs#business-quickstart" class="text-sm font-medium text-brand-600 hover:text-brand-700">看图文使用文档 →</router-link>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
           <article v-for="item in notes" :key="item.no" class="note-card">
             <span class="note-no">{{ item.no }}</span>
             <h3>{{ item.title }}</h3>
@@ -79,7 +47,7 @@
           </div>
         </div>
         <p class="mt-4 text-[12px] leading-6 text-slate-400">
-          流程为通用说明，管理台菜单名称以实际版本为准；部署方式、数据边界与监控能力见「技术接入」。
+          流程为通用说明，管理台菜单名称以实际版本为准；设备侧需要先完成运行准备，详见使用文档。
         </p>
       </section>
 
@@ -88,8 +56,8 @@
         desc="把设备台数、每台账号数和要跑的模块发给我们，我们按这个流程给出开通顺序、授权数量和月费。"
         primary-label="接入咨询"
         primary-to="/contact"
-        secondary-label="查看技术接入"
-        secondary-to="/tech"
+        secondary-label="查看使用文档"
+        secondary-to="/docs"
       />
     </div>
   </div>
@@ -98,331 +66,93 @@
 <script setup lang="ts">
 import CtaBand from '@/components/CtaBand.vue'
 import PageHero from '@/components/PageHero.vue'
-
-type Tone = 'client' | 'ops'
-
-const steps: { no: string; owner: string; tone: Tone; title: string; desc: string; outLabel: string; output: string }[] = [
-  {
-    no: '01', owner: '接入方', tone: 'client', title: '申请开通',
-    desc: '提交设备台数、账号数量和使用场景，确认接入顺序与月费。',
-    outLabel: '准备', output: '设备 / 账号清单',
-  },
-  {
-    no: '02', owner: '我方', tone: 'ops', title: '部署开通',
-    desc: '开通独立管理台与登录地址，交付初始管理员账号。',
-    outLabel: '交付', output: '管理台地址',
-  },
-  {
-    no: '03', owner: '接入方', tone: 'client', title: '登录配置并申请授权',
-    desc: '登录管理台，配置设备、账号与业务模块；确认无误后提交授权申请。',
-    outLabel: '提交', output: '授权申请',
-  },
-  {
-    no: '04', owner: '我方', tone: 'ops', title: '开通授权',
-    desc: '按申请账号数量开通授权，确认每个账号的有效期。',
-    outLabel: '开通', output: '账号授权',
-  },
-  {
-    no: '05', owner: '接入方', tone: 'client', title: '设备运行',
-    desc: '设备同步配置与授权后开始执行；后续增减账号、调整模块仍在管理台完成。',
-    outLabel: '结果', output: '设备上线运行',
-  },
-]
+import OnboardingFlow from '@/components/OnboardingFlow.vue'
 
 const notes = [
   {
     no: 'A',
-    title: '申请一次给全',
-    desc: '设备台数、每台账号数、要跑的模块一起给，开通顺序和授权数量一次算清，少来回。',
+    title: '首次先设接入密码',
+    desc: '管理台第一次生成二维码前，需要先设置 6 位接入密码。二维码包含接入信息，请不要公开转发。',
   },
   {
     no: 'B',
-    title: '部署后先验通',
-    desc: '拿到管理台地址先确认管理员能登录、设备网络能访问，再进入配置，避免后段卡住。',
+    title: '放行后不用重新扫码',
+    desc: '设备提交申请后会持续等待审核；网页端放行后设备自动继续接入。开启平台审核时，还需平台终审。',
   },
   {
     no: 'C',
-    title: '授权按号开通',
-    desc: '授权按账号计，3 元/号/月；设备台数不计费。加号补授权，减号下个周期生效。',
+    title: '配置只在管理台维护',
+    desc: '账号、业务模块与规则都在管理台配置并同步，设备端不提供本地改配置入口；离线恢复后自动对齐。',
   },
 ]
 
-const prep = ['设备台数与分布', '每台账号数量', '设备可访问管理台', '配置负责人']
+const prep = ['设备台数与分布', '每台账号数量', '6 位接入密码', '配置负责人']
 </script>
 
 <style scoped>
-.flow-board {
-  overflow: hidden;
-  border: 1px solid #e7e5e2;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 30px 80px -60px rgba(10, 10, 12, 0.35);
-}
-.flow-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 26px 20px;
-  border-bottom: 1px solid #e7e5e2;
-}
-.owner-legend {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-}
-.legend-pill,
-.owner-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-}
-.legend-pill {
-  padding: 7px 12px;
-}
-.legend-pill.is-client {
-  border: 1px solid #bccfff;
-  background: #eef3ff;
-  color: #1d38a8;
-}
-.legend-pill.is-ops {
-  border: 1px solid #9fe3d2;
-  background: #ecfbf7;
-  color: #0d9477;
-}
-.flow-track {
-  display: flex;
-  align-items: stretch;
-  padding: 24px 26px 26px;
-}
-.flow-card {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e7e5e2;
-  border-top-width: 2px;
-  border-radius: 12px;
-  background: #fff;
-  padding: 18px 16px 16px;
-}
-.flow-card.is-client {
-  border-top-color: #3763f5;
-}
-.flow-card.is-ops {
-  border-top-color: #12b892;
-}
-.flow-ghost {
-  position: absolute;
-  top: 4px;
-  right: 10px;
-  color: rgba(10, 10, 12, 0.04);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 1;
-  pointer-events: none;
-}
-.flow-top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.flow-no {
-  color: #77839a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-.owner-pill {
-  padding: 5px 8px;
-}
-.flow-card.is-client .owner-pill {
-  border: 1px solid #bccfff;
-  background: #eef3ff;
-  color: #1d38a8;
-}
-.flow-card.is-ops .owner-pill {
-  border: 1px solid #9fe3d2;
-  background: #ecfbf7;
-  color: #0d9477;
-}
-.flow-title {
-  margin-top: 18px;
-  color: #07152e;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-}
-.flow-desc {
-  margin-top: 7px;
-  color: #5f6c82;
-  font-size: 12px;
-  line-height: 1.75;
-}
-.flow-output {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 14px;
-  border-top: 1px dashed #eedfd4;
-  padding-top: 10px;
-  font-size: 11px;
-  line-height: 1.4;
-}
-.flow-output span {
-  flex: none;
-  color: #77839a;
-}
-.flow-output b {
-  overflow: hidden;
-  color: #26262c;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.flow-arrow {
-  display: flex;
-  flex: 0 0 30px;
-  align-items: center;
-  justify-content: center;
-  color: #c4c2bd;
-  font-size: 17px;
-}
-.flow-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  border-top: 1px solid #e7e5e2;
-  padding: 14px 26px;
-  color: #5f6c82;
-  font-size: 11px;
-}
-.foot-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #3763f5;
-}
-.foot-dot.is-ops {
-  margin-left: 8px;
-  background: #12b892;
-}
-.foot-sep {
-  width: 1px;
-  height: 12px;
-  margin: 0 8px;
-  background: #e7e5e2;
-}
 .note-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid #e7e5e2;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
-  padding: 18px 18px 16px;
+  padding: 22px 22px 20px;
 }
 .note-no {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   align-items: center;
   justify-content: center;
-  border-radius: 7px;
-  background: #eef3ff;
-  color: #1d38a8;
+  border-radius: 9px;
+  background: #07152e;
+  color: #fff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 700;
 }
 .note-card h3 {
-  margin-top: 10px;
+  margin-top: 14px;
   color: #07152e;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 650;
+  letter-spacing: -0.01em;
 }
 .note-card p {
-  margin-top: 6px;
+  margin-top: 8px;
   color: #5f6c82;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.75;
 }
 .prep-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  border: 1px solid #e7e5e2;
-  border-radius: 14px;
-  background: #fff;
+  gap: 18px;
+  border: 1px solid #dfe6f3;
+  border-radius: 18px;
+  background: #f7f9fe;
   padding: 20px 22px;
 }
 .prep-items {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: flex-end;
 }
 .prep-item {
-  border: 1px solid #e7e5e2;
+  border: 1px solid #d5e1f4;
   border-radius: 999px;
-  background: #fafaf9;
-  padding: 7px 11px;
-  color: #5c5c63;
+  background: #fff;
+  padding: 7px 12px;
+  color: #52617a;
   font-size: 12px;
-  white-space: nowrap;
+  font-weight: 500;
 }
-@media (max-width: 1023px) {
-  .flow-track {
-    flex-direction: column;
-    padding: 20px;
-  }
-  .flow-card {
-    flex: none;
-  }
-  .flow-arrow {
-    flex: 0 0 28px;
-    transform: rotate(90deg);
-  }
-  .flow-ghost {
-    font-size: 52px;
-  }
-  .prep-strip {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-  .prep-items {
-    justify-content: flex-start;
-  }
-}
-@media (max-width: 639px) {
-  .flow-head {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px 18px 16px;
-  }
-  .flow-track {
-    padding: 16px 18px;
-  }
-  .flow-foot {
-    padding: 12px 18px;
-  }
-  .foot-sep {
-    display: none;
-  }
-  .foot-dot.is-ops {
-    margin-left: 0;
-  }
+.prep-item::before {
+  content: '✓';
+  margin-right: 5px;
+  color: #18a88f;
+  font-weight: 700;
 }
 </style>

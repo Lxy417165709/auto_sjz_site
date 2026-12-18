@@ -1,6 +1,6 @@
 <template>
   <router-link to="/" class="inline-flex items-center gap-2.5" aria-label="AZ 首页">
-    <svg class="h-9 w-9 flex-none" viewBox="0 0 64 64" role="img" aria-label="AZ" aria-hidden="true">
+    <svg class="h-10 w-10 flex-none" viewBox="0 0 64 64" role="img" aria-label="AZ" aria-hidden="true">
       <defs>
         <linearGradient :id="`${uid}-bg`" x1="8" y1="5" x2="56" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#123a8a" />
@@ -47,7 +47,6 @@
       </g>
       <path d="M12.5 13.5 L18.8 9.9" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round" />
     </svg>
-    <span class="text-[18px] font-bold tracking-[-0.04em]" :class="light ? 'text-white' : 'text-[#07152e]'">AZ</span>
   </router-link>
 </template>
 
@@ -55,6 +54,4 @@
 import { useId } from 'vue'
 
 const uid = useId()
-
-withDefaults(defineProps<{ light?: boolean }>(), { light: false })
 </script>

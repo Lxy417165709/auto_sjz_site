@@ -149,7 +149,7 @@
             <p class="eyebrow">接入流程</p>
             <h2 class="mt-3 text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#07152e] sm:text-[42px]">从申请到运行，五步走完</h2>
           </div>
-          <router-link to="/start" class="text-sm font-medium text-brand-600 transition hover:text-brand-700">看完整接力图 →</router-link>
+          <router-link to="/start" class="text-sm font-medium text-brand-600 transition hover:text-brand-700">查看扫码接入图解 →</router-link>
         </div>
 
         <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">

@@ -23,7 +23,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/start',
     name: 'start',
     component: () => import('@/pages/StartPage.vue'),
-    meta: { title: '接入流程 - AZ', description: '从申请开通到设备运行：接入方与我方的五步接入流程，以及每步交付物与开始前准备。' },
+    meta: { title: '设备接入流程 - AZ', description: '图解设备扫码接入中台：网页端生成二维码、设备端扫码、网页端放行、配置账号与模块、设备自动同步运行。' },
   },
   {
     path: '/tech',
