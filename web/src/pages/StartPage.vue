@@ -23,11 +23,12 @@
             :key="item.id"
             :href="`#${item.id}`"
             class="flow-nav-link"
-            :class="[`is-${item.tone}`, { 'is-active': activeId === item.id }]"
+            :class="[`is-${item.tone}`, { 'is-active': isNavActive(item), 'is-child': item.child }]"
             :aria-current="activeId === item.id ? 'location' : undefined"
-            @click="activeId = item.id"
+            @click="selectNav(item)"
           >
-            <span class="flow-nav-mark">{{ item.no }}</span>
+            <span v-if="item.child" class="flow-nav-bullet" aria-hidden="true"></span>
+            <span v-else class="flow-nav-mark">{{ item.no }}</span>
             <span class="flow-nav-copy">
               <span class="flow-nav-label">{{ item.label }}</span>
               <span class="flow-nav-sub">{{ item.sub }}</span>
@@ -75,25 +76,45 @@ import SubFlowStrip from '@/components/SubFlowStrip.vue'
 
 const navItems = [
   { id: 'overall-flow', no: '总', label: '整体流程', sub: '三步总览', tone: 'all' },
-  { id: 'env-flow', no: '01', label: '环境配置', sub: '7 步环境准备', tone: 'env' },
+  { id: 'env-flow', no: '01', label: '环境配置', sub: '手机与脚本平台', tone: 'env' },
+  { id: 'phone-setup', no: '', label: '手机配置', sub: '2 步准备', tone: 'env', child: true },
+  { id: 'script-platform-setup', no: '', label: '脚本平台配置', sub: '5 步配置', tone: 'env', child: true },
   { id: 'middle-platform-flow', no: '02', label: '中台接入', sub: '六步详细流程', tone: 'hub' },
   { id: 'script-flow', no: '03', label: '脚本运行', sub: '执行与状态回传', tone: 'run' },
 ]
 
 const activeId = ref('overall-flow')
+const envChildId = ref('')
+
+const isNavActive = (item: (typeof navItems)[number]) => {
+  if (item.id === 'env-flow') {
+    return ['env-flow', 'phone-setup', 'script-platform-setup'].includes(activeId.value)
+  }
+  return activeId.value === item.id
+}
+
+const selectNav = (item: (typeof navItems)[number]) => {
+  if (item.child) {
+    envChildId.value = item.id
+  } else {
+    envChildId.value = ''
+  }
+  activeId.value = item.id
+}
 
 onMounted(() => {
-  const sections = navItems
-    .map((item) => document.getElementById(item.id))
+  const topLevelIds = ['overall-flow', 'env-flow', 'middle-platform-flow', 'script-flow']
+  const sections = topLevelIds
+    .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el))
 
   const updateActive = () => {
     const offset = window.innerWidth <= 1120 ? 140 : 105
-    let current = navItems[0].id
+    let current = topLevelIds[0]
     for (const section of sections) {
       if (section.getBoundingClientRect().top <= offset) current = section.id
     }
-    activeId.value = current
+    activeId.value = current === 'env-flow' && envChildId.value ? envChildId.value : current
   }
 
   updateActive()
@@ -173,6 +194,33 @@ onMounted(() => {
   border-color: color-mix(in srgb, var(--nav-accent) 24%, #ffffff);
   background: var(--nav-soft);
   color: color-mix(in srgb, var(--nav-accent) 78%, #07152e);
+}
+.flow-nav-link.is-child {
+  padding: 6px 8px 6px 26px;
+  border-radius: 10px;
+}
+.flow-nav-link.is-child .flow-nav-label {
+  font-size: 12px;
+  font-weight: 650;
+}
+.flow-nav-link.is-child .flow-nav-sub {
+  display: none;
+}
+.flow-nav-link.is-child.is-active {
+  background: #f4f8ff;
+  border-color: #dae7fb;
+  color: #1c63a8;
+}
+.flow-nav-bullet {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #b3c1d6;
+}
+.flow-nav-link.is-child.is-active .flow-nav-bullet {
+  background: var(--nav-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-accent) 16%, transparent);
 }
 .flow-nav-mark {
   display: inline-flex;
@@ -261,6 +309,12 @@ onMounted(() => {
     gap: 6px;
     padding: 6px 9px 6px 6px;
     white-space: nowrap;
+  }
+  .flow-nav-link.is-child {
+    padding: 6px 10px;
+  }
+  .flow-nav-bullet {
+    display: none;
   }
   .flow-nav-mark {
     width: 24px;
