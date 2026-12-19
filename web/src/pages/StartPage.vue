@@ -25,7 +25,7 @@
             class="flow-nav-link"
             :class="[`is-${item.tone}`, { 'is-active': isNavActive(item), 'is-child': item.child }]"
             :aria-current="activeId === item.id ? 'location' : undefined"
-            @click="selectNav(item)"
+            @click="selectNav(item, $event)"
           >
             <span v-if="item.child" class="flow-nav-bullet" aria-hidden="true"></span>
             <span v-else class="flow-nav-mark">{{ item.no }}</span>
@@ -93,13 +93,41 @@ const isNavActive = (item: (typeof navItems)[number]) => {
   return activeId.value === item.id
 }
 
-const selectNav = (item: (typeof navItems)[number]) => {
+let navLocked = false
+let unlockNav: (() => void) | undefined
+let lockTimer: number | undefined
+
+const getScrollOffset = () => (window.innerWidth <= 1120 ? 132 : 92)
+
+const selectNav = (item: (typeof navItems)[number], event: MouseEvent) => {
+  event.preventDefault()
+  const target = document.getElementById(item.id)
+  if (!target) return
+
   if (item.child) {
     envChildId.value = item.id
   } else {
     envChildId.value = ''
   }
   activeId.value = item.id
+
+  unlockNav?.()
+  navLocked = true
+  const unlock = () => {
+    navLocked = false
+    unlockNav = undefined
+    window.clearTimeout(lockTimer)
+    lockTimer = undefined
+    window.removeEventListener('scrollend', unlock)
+  }
+  unlockNav = unlock
+  window.addEventListener('scrollend', unlock)
+  lockTimer = window.setTimeout(unlock, 1000)
+
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - getScrollOffset())
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' })
+  history.replaceState(null, '', `#${item.id}`)
 }
 
 onMounted(() => {
@@ -109,6 +137,12 @@ onMounted(() => {
     .filter((el): el is HTMLElement => Boolean(el))
 
   const updateActive = () => {
+    if (navLocked) return
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+    if (atBottom) {
+      activeId.value = topLevelIds[topLevelIds.length - 1]
+      return
+    }
     const offset = window.innerWidth <= 1120 ? 140 : 105
     let current = topLevelIds[0]
     for (const section of sections) {
@@ -121,6 +155,8 @@ onMounted(() => {
   window.addEventListener('scroll', updateActive, { passive: true })
   window.addEventListener('resize', updateActive)
   onBeforeUnmount(() => {
+    unlockNav?.()
+    window.clearTimeout(lockTimer)
     window.removeEventListener('scroll', updateActive)
     window.removeEventListener('resize', updateActive)
   })
