@@ -43,14 +43,7 @@
         </section>
 
         <section id="env-flow" class="start-section">
-          <SubFlowStrip
-            no="01"
-            name="环境配置"
-            title="先把设备环境准备好"
-            desc="先在设备上完成基础环境准备，让设备具备运行脚本的条件。"
-            :steps="['关闭防护模式', '三角洲放到桌面', '运行环境就绪']"
-            tone="env"
-          />
+          <EnvSetupFlow />
         </section>
 
         <section id="middle-platform-flow" class="start-section">
@@ -75,13 +68,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import BigFlow from '@/components/BigFlow.vue'
+import EnvSetupFlow from '@/components/EnvSetupFlow.vue'
 import OnboardingFlow from '@/components/OnboardingFlow.vue'
 import PageHero from '@/components/PageHero.vue'
 import SubFlowStrip from '@/components/SubFlowStrip.vue'
 
 const navItems = [
   { id: 'overall-flow', no: '总', label: '整体流程', sub: '三步总览', tone: 'all' },
-  { id: 'env-flow', no: '01', label: '环境配置', sub: '设备运行准备', tone: 'env' },
+  { id: 'env-flow', no: '01', label: '环境配置', sub: '7 步环境准备', tone: 'env' },
   { id: 'middle-platform-flow', no: '02', label: '中台接入', sub: '六步详细流程', tone: 'hub' },
   { id: 'script-flow', no: '03', label: '脚本运行', sub: '执行与状态回传', tone: 'run' },
 ]
