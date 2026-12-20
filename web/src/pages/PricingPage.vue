@@ -122,14 +122,6 @@
           </div>
         </section>
 
-        <CtaBand
-          title="算清授权数量，再决定规模"
-          desc="告诉我们设备台数与每台账号数，我们按 3 元/号/月 给出月费，再给部署建议。"
-          primary-label="申请报价"
-          primary-to="/contact"
-          secondary-label="查看常见问题"
-          secondary-to="/faq"
-        />
       </template>
     </div>
   </div>
@@ -138,7 +130,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import PageHero from '@/components/PageHero.vue'
-import CtaBand from '@/components/CtaBand.vue'
 import { loadSite, siteState } from '@/lib/site'
 
 const pricing = computed(() => siteState.data?.pricing ?? null)
