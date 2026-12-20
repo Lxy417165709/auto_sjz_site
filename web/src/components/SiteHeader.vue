@@ -1,9 +1,9 @@
 <template>
   <header class="sticky top-0 z-40 border-b border-[#dfe6f3] bg-white/90 backdrop-blur-xl">
-    <div class="wrap flex h-16 items-center justify-between gap-4">
+    <div class="wrap relative flex h-16 items-center justify-between gap-4">
       <BrandMark />
 
-      <nav class="hidden items-center gap-0.5 lg:flex" aria-label="业务导航">
+      <nav class="hidden items-center gap-0.5 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="业务导航">
         <router-link
           v-for="item in nav"
           :key="item.href"
@@ -14,25 +14,6 @@
           {{ item.label }}
         </router-link>
       </nav>
-
-      <div class="hidden items-center gap-2 lg:flex">
-        <router-link
-          to="/tech"
-          class="inline-flex items-center gap-1.5 rounded-full border border-[#d7e2f5] px-3.5 py-1.5 text-sm font-medium text-[#46597c] transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-          :class="isTech ? 'border-brand-300 bg-brand-50 text-brand-700' : ''"
-        >
-          <span>技术接入</span>
-          <svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M2.5 6h7M6.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </router-link>
-        <a :href="managerLink" class="btn-primary" rel="noopener">
-          {{ cta.label }}
-          <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
 
       <button
         class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cfd9eb] text-[#4c5d78] lg:hidden"
@@ -101,7 +82,6 @@ const nav = computed<NavItem[]>(() => siteState.data?.site.nav ?? fallbackNav)
 const cta = computed<LinkItem>(() => siteState.data?.site.cta ?? { label: '登录 / 购买', href: '' })
 const secondary = computed<LinkItem>(() => siteState.data?.site.secondaryCta ?? { label: '管理台演示', href: '/console' })
 const managerLink = computed(() => managerEntry())
-const isTech = computed(() => route.path === '/tech' || route.path === '/deploy')
 
 watch(() => route.fullPath, () => { open.value = false })
 void loadSite()
