@@ -7,6 +7,7 @@
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">整体大流程</span>
+        <span class="tag">运行流程</span>
         <span class="tag">小米 · 分型号</span>
         <span class="tag">华为 · 分型号</span>
         <span class="tag">其他机型默认</span>
@@ -16,6 +17,10 @@
     <div class="guide-wrap">
       <section id="guide-flow" class="guide-section">
         <BigFlow detail-link="/start#middle-platform-flow" />
+      </section>
+
+      <section id="run-flow" class="guide-section">
+        <RunFlowDiagram />
       </section>
 
       <section id="model-guide" class="guide-section">
@@ -38,6 +43,7 @@
 <script setup lang="ts">
 import PageHero from '@/components/PageHero.vue'
 import BigFlow from '@/components/BigFlow.vue'
+import RunFlowDiagram from '@/components/RunFlowDiagram.vue'
 import ScriptGuide from '@/components/ScriptGuide.vue'
 import CtaBand from '@/components/CtaBand.vue'
 </script>
