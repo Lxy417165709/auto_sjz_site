@@ -9,105 +9,119 @@
       <span class="sg-count">2 个系统 · {{ totalModels }} 个型号分组</span>
     </header>
 
-    <div class="sg-system-tabs" role="tablist" aria-label="手机系统">
-      <button
-        v-for="sys in systems"
-        :key="sys.key"
-        type="button"
-        role="tab"
-        class="sg-system-tab"
-        :class="[`is-${sys.key}`, { 'is-active': systemKey === sys.key }]"
-        :aria-selected="systemKey === sys.key"
-        @click="selectSystem(sys.key)"
-      >
-        <span class="sg-system-mark" aria-hidden="true">{{ sys.mark }}</span>
-        <span class="sg-system-copy">
-          <span class="sg-system-name">{{ sys.label }}</span>
-          <span class="sg-system-hint">{{ sys.hint }}</span>
-        </span>
-        <span class="sg-system-count">{{ sys.models.length }} 个型号</span>
-      </button>
-    </div>
-
-    <div class="sg-model-tabs" role="tablist" :aria-label="`${activeSystem.label}型号`">
-      <button
-        v-for="model in activeSystem.models"
-        :key="model.key"
-        type="button"
-        role="tab"
-        class="sg-model-tab"
-        :class="{ 'is-active': activeModel.key === model.key, 'is-default': model.isDefault }"
-        :aria-selected="activeModel.key === model.key"
-        @click="modelKey = model.key"
-      >
-        <span>{{ model.label }}</span>
-        <span v-if="model.isDefault" class="sg-model-tag">默认</span>
-      </button>
-    </div>
-
-    <article class="sg-panel" role="tabpanel" :aria-label="`${activeSystem.label} ${activeModel.label}`">
-      <header class="sg-panel-head">
-        <div class="sg-panel-id">
-          <div class="sg-badges">
-            <span class="sg-badge is-system" :class="`is-${activeSystem.key}`">{{ activeSystem.label }}</span>
-            <span class="sg-badge" :class="activeModel.isDefault ? 'is-default' : 'is-ready'">
-              {{ activeModel.isDefault ? '默认步骤' : '已适配' }}
+    <div class="sg-body">
+      <aside class="sg-side" aria-label="手机品牌">
+        <p class="sg-side-label">手机品牌</p>
+        <div class="sg-system-tabs" role="tablist" aria-label="手机系统" aria-orientation="vertical">
+          <button
+            v-for="sys in systems"
+            :key="sys.key"
+            type="button"
+            role="tab"
+            class="sg-system-tab"
+            :class="[`is-${sys.key}`, { 'is-active': systemKey === sys.key }]"
+            :aria-selected="systemKey === sys.key"
+            @click="selectSystem(sys.key)"
+          >
+            <span class="sg-system-mark" aria-hidden="true">{{ sys.mark }}</span>
+            <span class="sg-system-copy">
+              <span class="sg-system-name">{{ sys.label }}</span>
+              <span class="sg-system-hint">{{ sys.hint }} · {{ sys.models.length }} 个型号</span>
             </span>
-          </div>
-          <h3 class="sg-model-title">{{ activeModel.label }}</h3>
-          <p class="sg-model-desc">{{ activeModel.summary }}</p>
+            <span class="sg-system-arrow" aria-hidden="true">›</span>
+          </button>
         </div>
-      </header>
+        <p class="sg-side-note">选好品牌后，在右侧再选具体型号。</p>
+      </aside>
 
-      <div class="sg-grid">
-        <section class="sg-card is-phone">
-          <div class="sg-card-head">
-            <span class="sg-card-no">01</span>
-            <div class="sg-card-heading">
-              <h4 class="sg-card-title">手机配置</h4>
-              <p class="sg-card-desc">先把系统开关和桌面准备好。</p>
-            </div>
-            <span class="sg-card-count">{{ activeModel.phoneSteps.length }} 步</span>
-          </div>
-          <ol class="sg-steps">
-            <li v-for="(step, index) in activeModel.phoneSteps" :key="step.title" class="sg-step">
-              <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
-              <div class="sg-step-body">
-                <p class="sg-step-title">{{ step.title }}</p>
-                <p class="sg-step-detail">{{ step.detail }}</p>
+      <div class="sg-main">
+        <div class="sg-model-tabs" role="tablist" :aria-label="`${activeSystem.label}型号`">
+          <button
+            v-for="model in activeSystem.models"
+            :key="model.key"
+            type="button"
+            role="tab"
+            class="sg-model-tab"
+            :class="{ 'is-active': activeModel.key === model.key, 'is-default': model.isDefault }"
+            :aria-selected="activeModel.key === model.key"
+            @click="modelKey = model.key"
+          >
+            <span>{{ model.label }}</span>
+            <span v-if="model.isDefault" class="sg-model-tag">默认</span>
+          </button>
+        </div>
+
+        <article class="sg-panel" role="tabpanel" :aria-label="`${activeSystem.label} ${activeModel.label}`">
+          <header class="sg-panel-head">
+            <div class="sg-panel-id">
+              <div class="sg-badges">
+                <span class="sg-badge is-system" :class="`is-${activeSystem.key}`">{{ activeSystem.label }}</span>
+                <span class="sg-badge" :class="activeModel.isDefault ? 'is-default' : 'is-ready'">
+                  {{ activeModel.isDefault ? '默认步骤' : '已适配' }}
+                </span>
               </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="sg-card is-platform">
-          <div class="sg-card-head">
-            <span class="sg-card-no">02</span>
-            <div class="sg-card-heading">
-              <h4 class="sg-card-title">脚本平台配置</h4>
-              <p class="sg-card-desc">装好脚本平台，完成保活与权限，再输入小程序码运行。</p>
+              <h3 class="sg-model-title">{{ activeModel.label }}</h3>
+              <p class="sg-model-desc">{{ activeModel.summary }}</p>
             </div>
-            <span class="sg-card-count">{{ activeModel.platformSteps.length }} 步</span>
-          </div>
-          <ol class="sg-steps">
-            <li v-for="(step, index) in activeModel.platformSteps" :key="step.title" class="sg-step">
-              <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
-              <div class="sg-step-body">
-                <p class="sg-step-title">{{ step.title }}</p>
-                <p class="sg-step-detail">{{ step.detail }}</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-      </div>
+          </header>
 
-      <div v-if="activeModel.notes.length" class="sg-notes">
-        <p class="sg-notes-title">注意事项</p>
-        <ul class="sg-notes-list">
-          <li v-for="note in activeModel.notes" :key="note">{{ note }}</li>
-        </ul>
+          <div class="sg-grid">
+            <section class="sg-card is-phone">
+              <div class="sg-card-head">
+                <span class="sg-card-no">01</span>
+                <div class="sg-card-heading">
+                  <h4 class="sg-card-title">手机配置</h4>
+                  <p class="sg-card-desc">先把系统开关和桌面准备好。</p>
+                </div>
+                <span class="sg-card-count">{{ activeModel.phoneSteps.length }} 步</span>
+              </div>
+              <ol class="sg-steps">
+                <li v-for="(step, index) in activeModel.phoneSteps" :key="step.title" class="sg-step">
+                  <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
+                  <div class="sg-step-body">
+                    <p class="sg-step-title">{{ step.title }}</p>
+                    <p class="sg-step-detail">
+                      {{ step.detail }}
+                      <a v-if="step.href" class="sg-step-link" :href="step.href" target="_blank" rel="noopener">{{ step.linkLabel || '打开链接' }} ↗</a>
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="sg-card is-platform">
+              <div class="sg-card-head">
+                <span class="sg-card-no">02</span>
+                <div class="sg-card-heading">
+                  <h4 class="sg-card-title">脚本平台配置</h4>
+                  <p class="sg-card-desc">装好脚本平台，完成保活与权限，再输入小程序码运行。</p>
+                </div>
+                <span class="sg-card-count">{{ activeModel.platformSteps.length }} 步</span>
+              </div>
+              <ol class="sg-steps">
+                <li v-for="(step, index) in activeModel.platformSteps" :key="step.title" class="sg-step">
+                  <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
+                  <div class="sg-step-body">
+                    <p class="sg-step-title">{{ step.title }}</p>
+                    <p class="sg-step-detail">
+                      {{ step.detail }}
+                      <a v-if="step.href" class="sg-step-link" :href="step.href" target="_blank" rel="noopener">{{ step.linkLabel || '打开链接' }} ↗</a>
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </div>
+
+          <div v-if="activeModel.notes.length" class="sg-notes">
+            <p class="sg-notes-title">注意事项</p>
+            <ul class="sg-notes-list">
+              <li v-for="note in activeModel.notes" :key="note">{{ note }}</li>
+            </ul>
+          </div>
+        </article>
       </div>
-    </article>
+    </div>
 
     <p class="sg-foot">同系统内没有单独列出的型号统一走「默认」步骤；后续新增适配机型会在这里补充对应说明。</p>
   </section>
@@ -119,6 +133,8 @@ import { computed, ref } from 'vue'
 interface GuideStep {
   title: string
   detail: string
+  href?: string
+  linkLabel?: string
 }
 
 interface GuideModel {
@@ -140,10 +156,15 @@ interface GuideSystem {
 }
 
 const platformCommonSteps = (keepAlive: string): GuideStep[] => [
-  { title: '下载脚本平台', detail: '使用管理员提供的安装包，把脚本平台安装到这台手机。' },
+  {
+    title: '下载脚本平台',
+    detail: '使用管理员提供的安装包，把脚本平台安装到这台手机。',
+    href: 'https://www.ascript.cn/docs/android/download/',
+    linkLabel: '打开下载页',
+  },
   { title: '保活设置', detail: keepAlive },
   { title: '开启无障碍权限', detail: '打开脚本平台，按提示开启无障碍权限，确认状态显示「已开启」。' },
-  { title: '开启截屏权限', detail: '打开脚本平台，按提示开启截屏（图色）权限，确认状态显示「已开启」。' },
+  { title: '开启图色权限', detail: '打开脚本平台，按提示开启图色权限，确认状态显示「已开启」。' },
   { title: '输入小程序码运行程序', detail: '启动脚本平台，输入管理员提供的小程序码，脚本即开始运行。' },
 ]
 
@@ -151,10 +172,6 @@ const xiaomiPhoneSteps: GuideStep[] = [
   {
     title: '关闭防护模式',
     detail: '打开「设置」，在顶部搜索「电诈防护」→ 进入「屏幕共享防护」，保持总开关关闭；搜不到这一项时直接跳过。',
-  },
-  {
-    title: '整理游戏侧边工具箱',
-    detail: '搜索「全局侧边栏」→「侧边工具箱」→「游戏场景应用管理」，不要把「三角洲行动」加入游戏工具箱，避免悬浮按钮遮挡画面。',
   },
   {
     title: '三角洲放到桌面',
@@ -177,7 +194,7 @@ const huaweiPhoneSteps: GuideStep[] = [
   },
   {
     title: '三角洲放到桌面',
-    detail: '把「三角洲行动」图标放到桌面第一页可见位置，不要放进文件夹，也不要放到第二页及以后。华为系统没有小米的「电诈防护」「全局侧边栏」，无需处理。',
+    detail: '把「三角洲行动」图标放到桌面第一页可见位置，不要放进文件夹，也不要放到第二页及以后。华为系统没有小米的「电诈防护」，无需处理。',
   },
 ]
 
@@ -198,7 +215,7 @@ const systems: GuideSystem[] = [
         summary: '较早的 MIUI 机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['MIUI 旧版本可能没有「电诈防护」「全局侧边栏」入口，搜不到直接跳过，不影响脚本运行。'],
+        notes: ['MIUI 旧版本可能没有「电诈防护」入口，搜不到直接跳过，不影响脚本运行。'],
       },
       {
         key: 'mi11',
@@ -336,27 +353,70 @@ const selectSystem = (key: GuideSystem['key']) => {
   font-weight: 650;
 }
 
-/* 系统 tab */
-.sg-system-tabs {
+/* 布局：左侧纵向品牌 tab + 右侧内容 */
+.sg-body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 236px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
   margin-top: 22px;
+}
+.sg-side {
+  position: sticky;
+  top: 92px;
+  min-width: 0;
+}
+.sg-side-label {
+  margin: 0 0 8px 4px;
+  color: #7b89a1;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.sg-side-note {
+  margin: 10px 4px 0;
+  color: #8b97aa;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.sg-main {
+  min-width: 0;
+}
+
+/* 系统 tab（纵向） */
+.sg-system-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .sg-system-tab {
   --sys-accent: #2447d6;
   --sys-soft: #eef3ff;
   --sys-border: #d5e0f8;
+  position: relative;
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 12px;
   border: 1px solid #dfe6f3;
   border-radius: 18px;
   background: #fbfdff;
-  padding: 13px 16px;
+  padding: 13px 12px 13px 14px;
   text-align: left;
   transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
   cursor: pointer;
+}
+.sg-system-tab::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: -1px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--sys-accent);
+  opacity: 0;
+  transition: opacity 0.16s ease;
 }
 .sg-system-tab.is-xiaomi {
   --sys-accent: #e0661c;
@@ -376,6 +436,9 @@ const selectSystem = (key: GuideSystem['key']) => {
   border-color: var(--sys-border);
   background: var(--sys-soft);
   box-shadow: 0 16px 36px -30px color-mix(in srgb, var(--sys-accent) 50%, transparent);
+}
+.sg-system-tab.is-active::before {
+  opacity: 1;
 }
 .sg-system-mark {
   display: inline-flex;
@@ -400,6 +463,7 @@ const selectSystem = (key: GuideSystem['key']) => {
 .sg-system-copy {
   display: flex;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
   gap: 3px;
 }
@@ -417,21 +481,17 @@ const selectSystem = (key: GuideSystem['key']) => {
   font-size: 11px;
   line-height: 1.35;
 }
-.sg-system-count {
-  margin-left: auto;
+.sg-system-arrow {
   flex: none;
-  border: 1px solid #e2e9f5;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #7a89a2;
-  padding: 4px 9px;
-  font-size: 10px;
-  font-weight: 650;
-  white-space: nowrap;
+  color: #a6b3c9;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.16s ease, color 0.16s ease;
 }
-.sg-system-tab.is-active .sg-system-count {
-  border-color: var(--sys-border);
-  color: color-mix(in srgb, var(--sys-accent) 78%, #07152e);
+.sg-system-tab.is-active .sg-system-arrow {
+  color: var(--sys-accent);
+  transform: translateX(2px);
 }
 
 /* 型号 tab */
@@ -439,7 +499,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
 }
 .sg-model-tab {
   display: inline-flex;
@@ -487,7 +546,7 @@ const selectSystem = (key: GuideSystem['key']) => {
 
 /* 面板 */
 .sg-panel {
-  margin-top: 16px;
+  margin-top: 12px;
   border: 1px solid #dfe7f4;
   border-radius: 22px;
   background: #ffffff;
@@ -670,6 +729,15 @@ const selectSystem = (key: GuideSystem['key']) => {
   line-height: 1.7;
 }
 
+.sg-step-link {
+  color: #2447d6;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sg-step-link:hover {
+  text-decoration: underline;
+}
 .sg-notes {
   margin-top: 16px;
   border: 1px solid #f0e2c8;
@@ -701,6 +769,19 @@ const selectSystem = (key: GuideSystem['key']) => {
 }
 
 @media (max-width: 900px) {
+  .sg-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sg-side {
+    position: static;
+  }
+  .sg-system-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sg-side-note {
+    display: none;
+  }
   .sg-grid {
     grid-template-columns: minmax(0, 1fr);
   }
