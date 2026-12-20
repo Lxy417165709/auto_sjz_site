@@ -13,7 +13,7 @@
       <!-- 桌面端：横向流程图 -->
       <svg
         class="rf-svg rf-desktop"
-        viewBox="0 0 1240 620"
+        viewBox="0 0 1240 580"
         role="img"
         ariaLabel="脚本整体运行流程图：开启脚本后判断还有可用账号，有号则开屏、登录账号、执行模块，还有号就切号回到判断，没有号就熄屏等待下一轮"
       >
@@ -52,12 +52,12 @@
         <path class="rf-line" d="M696 164 H722" marker-end="url(#rfD-arrow)" />
         <path class="rf-line" d="M898 164 H928" marker-end="url(#rfD-arrow)" />
 
-        <!-- 判断：没有号 → 熄屏 -->
-        <path class="rf-line rf-corner" d="M372 222 V392 H892" marker-end="url(#rfD-arrow)" />
-        <text class="rf-edge rf-edge-muted" x="384" y="248">没有号</text>
+        <!-- 判断：没有号 → 熄屏（直接向下） -->
+        <path class="rf-line" d="M372 222 V276" marker-end="url(#rfD-arrow)" />
+        <text class="rf-edge rf-edge-muted" x="386" y="252">没有号</text>
 
         <!-- 熄屏 → 等待下一轮 -->
-        <path class="rf-line" d="M988 434 V464" marker-end="url(#rfD-arrow)" />
+        <path class="rf-line" d="M372 360 V404" marker-end="url(#rfD-arrow)" />
 
         <!-- 切号回路：执行模块 → 还有号就切号 → 回到判断 -->
         <path class="rf-loop rf-loop-orange" d="M1044 120 V56 H372 V98" marker-end="url(#rfD-arrow-orange)" />
@@ -68,11 +68,11 @@
         <path d="M698 60 H680 M686 55 L680 60 L686 65" fill="none" stroke="#d97a1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         <text class="rf-pill-text is-orange" x="708" y="61.5" text-anchor="start">切号 · 还有号</text>
 
-        <!-- 下一轮回路：等待下一轮 → 回到判断 -->
-        <path class="rf-loop rf-loop-blue" d="M988 552 V598 H238 V164" />
-        <circle cx="238" cy="164" r="4.5" fill="#2447d6" />
-        <rect x="526" y="584" width="148" height="28" rx="14" fill="#eef4ff" stroke="#c9dbf7" />
-        <text class="rf-chip-text" x="600" y="602">开始下一轮</text>
+        <!-- 下一轮回路：等待下一轮 → 紧贴左侧回到判断 -->
+        <path class="rf-loop rf-loop-blue" d="M372 484 V540 H226 V164" />
+        <circle cx="226" cy="164" r="4.5" fill="#2447d6" />
+        <rect x="240" y="526" width="128" height="28" rx="14" fill="#eef4ff" stroke="#c9dbf7" />
+        <text class="rf-chip-text" x="304" y="544">开始下一轮</text>
 
         <!-- N1 开启脚本 -->
         <g filter="url(#rfD-shadow)">
@@ -124,25 +124,22 @@
 
         <!-- N5 熄屏 -->
         <g filter="url(#rfD-shadow)">
-          <rect x="900" y="350" width="176" height="84" rx="20" fill="url(#rfD-night)" />
+          <rect x="268" y="276" width="208" height="84" rx="20" fill="url(#rfD-night)" />
         </g>
-        <g transform="translate(-84 52)">
-          <path d="M1017 330 A14 14 0 1 0 1031 350 A11 11 0 1 1 1017 330 Z" fill="#ffd88a" />
-        </g>
-        <text class="rf-node-title is-light" x="964" y="388" text-anchor="start">熄屏</text>
-        <text class="rf-node-sub is-light" x="964" y="408" text-anchor="start">锁屏，不点亮</text>
+        <circle cx="304" cy="318" r="17" fill="rgba(255,255,255,0.08)" />
+        <path d="M309 305 A14 14 0 1 0 322 326 A11 11 0 1 1 309 305 Z" fill="#ffd88a" />
+        <text class="rf-node-title is-light" x="334" y="314" text-anchor="start">熄屏</text>
+        <text class="rf-node-sub is-light" x="334" y="334" text-anchor="start">锁屏，不点亮</text>
 
         <!-- N6 等待下一轮 -->
         <g filter="url(#rfD-shadow)">
-          <rect x="874" y="472" width="228" height="80" rx="20" fill="#ffffff" stroke="#c9d6ee" stroke-width="1.5" />
+          <rect x="256" y="404" width="232" height="80" rx="20" fill="#ffffff" stroke="#c9d6ee" stroke-width="1.5" />
         </g>
-        <g transform="translate(-84 44)">
-          <circle cx="1000" cy="468" r="16" fill="#eef3ff" />
-          <circle cx="1000" cy="468" r="9" fill="none" stroke="#2447d6" stroke-width="2" />
-          <path d="M1000 462 V468 L1004.5 471" fill="none" stroke="#2447d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        </g>
-        <text class="rf-node-title" x="944" y="507" text-anchor="start">等待下一轮</text>
-        <text class="rf-node-sub" x="944" y="527" text-anchor="start">到点自动开始</text>
+        <circle cx="292" cy="444" r="16" fill="#eef3ff" />
+        <circle cx="292" cy="444" r="9" fill="none" stroke="#2447d6" stroke-width="2" />
+        <path d="M292 438 V444 L296.5 447" fill="none" stroke="#2447d6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text class="rf-node-title" x="316" y="440" text-anchor="start">等待下一轮</text>
+        <text class="rf-node-sub" x="316" y="460" text-anchor="start">到点自动开始</text>
       </svg>
 
       <!-- 移动端：纵向流程图 -->
