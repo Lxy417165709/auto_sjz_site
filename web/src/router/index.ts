@@ -26,6 +26,12 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: '设备接入流程 - AZ', description: '图解设备扫码接入中台：网页端生成二维码、设备端扫码、网页端放行、配置账号与模块、设备自动同步运行。' },
   },
   {
+    path: '/guide',
+    name: 'guide',
+    component: () => import('@/pages/GuidePage.vue'),
+    meta: { title: '脚本使用说明 - AZ', description: '按手机系统和型号查看脚本使用说明：顶部是整体使用大流程，下方按小米、华为及具体型号拆开说明，其他机型使用默认步骤。' },
+  },
+  {
     path: '/tech',
     name: 'tech',
     component: () => import('@/pages/TechPage.vue'),

@@ -14,7 +14,7 @@
         <div class="panel-head">
           <div>
             <h3 class="panel-title">手机配置</h3>
-            <p class="panel-desc">先关闭防护模式，把三角洲放到桌面。</p>
+            <p class="panel-desc">先关闭防护模式，把三角洲放到桌面；不同系统与型号的差异见「脚本使用说明」。</p>
           </div>
           <span class="panel-count">2 步</span>
         </div>
@@ -93,6 +93,7 @@
             <span v-else class="panel-step-done">就绪</span>
           </li>
         </ol>
+        <router-link to="/guide" class="panel-more">按小米 / 华为机型查看详细步骤 →</router-link>
       </article>
 
       <article id="script-platform-setup" class="env-panel is-platform">
@@ -346,6 +347,17 @@ const platformSteps = [
 .env-panel.is-platform .panel-step {
   border-color: #e1e2f6;
   background: #fdfdff;
+}
+.panel-more {
+  display: inline-flex;
+  margin-top: 12px;
+  color: #168fc4;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.panel-more:hover {
+  text-decoration: underline;
 }
 .panel-step-no {
   display: inline-flex;

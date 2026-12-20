@@ -156,7 +156,7 @@
             <span v-for="item in stages[1].items" :key="item">{{ item }}</span>
           </div>
           <div class="stage-foot">
-            <a href="#middle-platform-flow">查看中台接入详细流程 ↓</a>
+            <a :href="detailLink">查看中台接入详细流程 ↓</a>
           </div>
         </div>
       </article>
@@ -240,6 +240,10 @@
 </template>
 
 <script setup lang="ts">
+withDefaults(defineProps<{ detailLink?: string }>(), {
+  detailLink: '#middle-platform-flow',
+})
+
 const stages = [
   {
     title: '准备好设备环境',

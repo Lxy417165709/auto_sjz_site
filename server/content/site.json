@@ -16,6 +16,10 @@
       "href": "/start"
     },
     {
+      "label": "使用说明",
+      "href": "/guide"
+    },
+    {
       "label": "管理台演示",
       "href": "/console"
     },
@@ -56,6 +60,10 @@
         {
           "label": "管理台演示",
           "href": "/console"
+        },
+        {
+          "label": "脚本使用说明",
+          "href": "/guide"
         },
         {
           "label": "使用文档",
