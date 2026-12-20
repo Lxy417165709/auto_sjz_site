@@ -91,8 +91,8 @@ const open = ref(false)
 
 const fallbackNav: NavItem[] = [
   { label: '业务能力', href: '/features' },
+  { label: '开始使用', href: '/guide' },
   { label: '计费方案', href: '/pricing' },
-  { label: '使用说明', href: '/guide' },
   { label: '管理台演示', href: '/console' },
   { label: '常见问题', href: '/faq' },
 ]
