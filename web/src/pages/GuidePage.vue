@@ -15,6 +15,25 @@
     </PageHero>
 
     <div class="guide-wrap">
+      <nav class="guide-toc" aria-label="本页目录">
+        <div class="guide-toc-head">
+          <p class="guide-toc-eyebrow">本页目录</p>
+          <p class="guide-toc-hint">按顺序往下看，也可以直接点对应部分跳转</p>
+        </div>
+        <ol class="guide-toc-list">
+          <li v-for="item in toc" :key="item.href" class="guide-toc-item">
+            <a :href="item.href" class="guide-toc-link" :class="`is-${item.tone}`">
+              <span class="guide-toc-no">{{ item.no }}</span>
+              <span class="guide-toc-copy">
+                <span class="guide-toc-title">{{ item.title }}</span>
+                <span class="guide-toc-desc">{{ item.desc }}</span>
+              </span>
+              <span class="guide-toc-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
       <section id="guide-flow" class="guide-section">
         <BigFlow detail-link="/start#middle-platform-flow" />
       </section>
@@ -46,6 +65,30 @@ import BigFlow from '@/components/BigFlow.vue'
 import RunFlowDiagram from '@/components/RunFlowDiagram.vue'
 import ScriptGuide from '@/components/ScriptGuide.vue'
 import CtaBand from '@/components/CtaBand.vue'
+
+const toc = [
+  {
+    no: '01',
+    tone: 'blue',
+    href: '#guide-flow',
+    title: '整体大流程',
+    desc: '环境配置 → 中台接入 → 脚本运行，三步看懂',
+  },
+  {
+    no: '02',
+    tone: 'cyan',
+    href: '#run-flow',
+    title: '脚本运行流程',
+    desc: '有号开屏干活，没号熄屏等下一轮',
+  },
+  {
+    no: '03',
+    tone: 'violet',
+    href: '#model-guide',
+    title: '分机型配置',
+    desc: '小米、华为各型号的手机配置与脚本平台配置步骤',
+  },
+]
 </script>
 
 <style scoped>
@@ -54,6 +97,120 @@ import CtaBand from '@/components/CtaBand.vue'
   max-width: 1480px;
   margin: 0 auto;
   padding: 40px 24px 56px;
+}
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-bottom: 24px;
+  border: 1px solid #dfe7f4;
+  border-radius: 24px;
+  background: #ffffff;
+  padding: 16px 18px;
+  box-shadow: 0 24px 60px -56px rgba(22, 50, 110, 0.5);
+}
+.guide-toc-head {
+  flex: 0 0 auto;
+  padding: 2px 10px 2px 4px;
+}
+.guide-toc-eyebrow {
+  color: #2447d6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.guide-toc-hint {
+  margin-top: 5px;
+  max-width: 150px;
+  color: #7a89a2;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.guide-toc-list {
+  display: grid;
+  flex: 1 1 560px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-toc-item {
+  min-width: 0;
+}
+.guide-toc-link {
+  --toc-accent: #2447d6;
+  --toc-soft: #eef3ff;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e2e9f5;
+  border-radius: 16px;
+  background: #fbfdff;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.guide-toc-link.is-cyan {
+  --toc-accent: #168fc4;
+  --toc-soft: #e8f7fd;
+}
+.guide-toc-link.is-violet {
+  --toc-accent: #4f57d9;
+  --toc-soft: #eeefff;
+}
+.guide-toc-link:hover {
+  border-color: color-mix(in srgb, var(--toc-accent) 35%, #ffffff);
+  background: var(--toc-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -24px color-mix(in srgb, var(--toc-accent) 70%, transparent);
+}
+.guide-toc-no {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--toc-accent);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.guide-toc-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+.guide-toc-title {
+  color: #0b1b38;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.guide-toc-desc {
+  color: #6f7d94;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.guide-toc-arrow {
+  flex: none;
+  color: color-mix(in srgb, var(--toc-accent) 70%, #ffffff);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.16s ease;
+}
+.guide-toc-link:hover .guide-toc-arrow {
+  transform: translateY(2px);
 }
 .guide-section {
   scroll-margin-top: 92px;
@@ -67,6 +224,23 @@ import CtaBand from '@/components/CtaBand.vue'
   }
   .guide-section {
     scroll-margin-top: 76px;
+  }
+  .guide-toc {
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .guide-toc-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .guide-toc-hint {
+    max-width: none;
+  }
+  .guide-toc-list {
+    flex-basis: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

@@ -371,30 +371,32 @@ const stages = [
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  gap: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  color: #1b2d4f;
-  padding: 4px 10px 4px 5px;
-  font-size: 11px;
+  background: rgba(255, 255, 255, 0.93);
+  color: #122340;
+  padding: 5px 16px 5px 5px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: 0.01em;
   backdrop-filter: blur(8px);
-  box-shadow: 0 6px 18px -12px rgba(20, 42, 86, 0.5);
+  box-shadow: 0 10px 24px -14px rgba(20, 42, 86, 0.55);
 }
 .stage-badge b {
   display: inline-flex;
-  width: 22px;
-  height: 22px;
+  width: 34px;
+  height: 34px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: var(--stage-accent);
   color: #ffffff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 .stage-card.is-run .stage-badge {
   border-color: rgba(255, 255, 255, 0.16);
