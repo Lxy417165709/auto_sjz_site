@@ -206,6 +206,9 @@ const huaweiPhoneSteps: GuideStep[] = [
 
 const huaweiPlatformSteps = platformCommonSteps()
 
+const newAccountNote =
+  '脚本暂未兼容新号首次进游戏时可能出现的回归页面，遇到时需要人为手动操作；操作完成后，后续再进游戏就不会再弹出。'
+
 const systems: GuideSystem[] = [
   {
     key: 'xiaomi',
@@ -219,7 +222,7 @@ const systems: GuideSystem[] = [
         summary: '较早的 MIUI 机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['MIUI 旧版本可能没有「电诈防护」入口，搜不到直接跳过，不影响脚本运行。'],
+        notes: ['MIUI 旧版本可能没有「电诈防护」入口，搜不到直接跳过，不影响脚本运行。', newAccountNote],
       },
       {
         key: 'mi11',
@@ -227,7 +230,7 @@ const systems: GuideSystem[] = [
         summary: '主流小米机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['系统升级到 HyperOS 后，应用管理入口仍在「设置 → 应用设置 → 应用管理」。'],
+        notes: ['系统升级到 HyperOS 后，应用管理入口仍在「设置 → 应用设置 → 应用管理」。', newAccountNote],
       },
       {
         key: 'note11tpro',
@@ -235,7 +238,7 @@ const systems: GuideSystem[] = [
         summary: '已完成完整适配的机型，按下面步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['该机型已完成完整适配，按下方手机配置与脚本平台配置步骤操作即可。'],
+        notes: ['该机型已完成完整适配，按下方手机配置与脚本平台配置步骤操作即可。', newAccountNote],
       },
       {
         key: 'xiaomi-default',
@@ -244,7 +247,7 @@ const systems: GuideSystem[] = [
         summary: '没有单独列出的小米机型，按默认步骤操作即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['其他未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。'],
+        notes: ['其他未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。', newAccountNote],
       },
     ],
   },
@@ -262,7 +265,7 @@ const systems: GuideSystem[] = [
         platformSteps: huaweiPlatformSteps,
         notes: [
           '息屏会断网：务必打开「休眠时始终保持网络连接」，并把应用启动管理改为「手动管理」。',
-          '华为新账号首次进入游戏会多出现一次过渡页面，脚本已兼容，属正常现象。',
+          newAccountNote,
         ],
       },
       {
@@ -273,7 +276,7 @@ const systems: GuideSystem[] = [
         platformSteps: huaweiPlatformSteps,
         notes: [
           '息屏会断网：务必打开「休眠时始终保持网络连接」，并把应用启动管理改为「手动管理」。',
-          '华为新账号首次进入游戏会多出现一次过渡页面，脚本已兼容，属正常现象。',
+          newAccountNote,
         ],
       },
       {
@@ -283,7 +286,7 @@ const systems: GuideSystem[] = [
         summary: '其他未列出的华为机型，按默认步骤操作即可。',
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
-        notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤照做。'],
+        notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤照做。', newAccountNote],
       },
     ],
   },
