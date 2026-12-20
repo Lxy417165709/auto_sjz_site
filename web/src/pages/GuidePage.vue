@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="guide-page">
     <PageHero
       eyebrow="脚本使用说明"
       title="按系统和型号，照着步骤跑起来"
@@ -22,7 +22,12 @@
         </div>
         <ol class="guide-toc-list">
           <li v-for="item in toc" :key="item.href" class="guide-toc-item">
-            <a :href="item.href" class="guide-toc-link" :class="`is-${item.tone}`">
+            <a
+              :href="item.href"
+              class="guide-toc-link"
+              :class="[`is-${item.tone}`, { 'is-active': activeHref === item.href }]"
+              :aria-current="activeHref === item.href ? 'location' : undefined"
+            >
               <span class="guide-toc-no">{{ item.no }}</span>
               <span class="guide-toc-copy">
                 <span class="guide-toc-title">{{ item.title }}</span>
@@ -60,6 +65,7 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 import BigFlow from '@/components/BigFlow.vue'
 import RunFlowDiagram from '@/components/RunFlowDiagram.vue'
@@ -89,6 +95,39 @@ const toc = [
     desc: '小米、华为各型号的手机配置与脚本平台配置步骤',
   },
 ]
+
+const activeHref = ref(toc[0].href)
+let ticking = false
+
+const updateActive = () => {
+  const offset = 140
+  let current = toc[0].href
+  for (const item of toc) {
+    const el = document.querySelector(item.href)
+    if (el && el.getBoundingClientRect().top <= offset) current = item.href
+  }
+  activeHref.value = current
+}
+
+const onScroll = () => {
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(() => {
+    updateActive()
+    ticking = false
+  })
+}
+
+onMounted(() => {
+  updateActive()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+})
 </script>
 
 <style scoped>
@@ -218,6 +257,77 @@ const toc = [
 .guide-section + .guide-section {
   margin-top: 24px;
 }
+
+/* 宽屏：目录固定在浏览器左侧悬浮，正文右侧留出位置 */
+@media (min-width: 1200px) {
+  .guide-wrap {
+    padding-left: 232px;
+  }
+  /* 顶部 Hero 与正文左边线对齐，给左侧悬浮目录让出位置 */
+  .guide-page :deep(.wrap) {
+    max-width: none;
+    margin-left: 232px;
+    margin-right: 24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+  .guide-toc {
+    position: fixed;
+    top: 50%;
+    left: 18px;
+    z-index: 20;
+    display: block;
+    width: 194px;
+    margin: 0;
+    padding: 14px 12px;
+    border-radius: 20px;
+    transform: translateY(-50%);
+    box-shadow: 0 26px 60px -30px rgba(22, 50, 110, 0.45);
+  }
+  .guide-toc-head {
+    padding: 2px 4px 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #edf1f9;
+  }
+  .guide-toc-hint {
+    max-width: none;
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .guide-toc-list {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .guide-toc-link {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+  .guide-toc-link.is-active {
+    border-color: color-mix(in srgb, var(--toc-accent) 40%, #ffffff);
+    background: var(--toc-soft);
+    box-shadow: 0 12px 26px -22px color-mix(in srgb, var(--toc-accent) 70%, transparent);
+  }
+  .guide-toc-no {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .guide-toc-title {
+    font-size: 13.5px;
+  }
+  .guide-toc-desc {
+    font-size: 11px;
+  }
+  .guide-toc-arrow {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .guide-wrap {
     padding: 22px 16px 44px;
