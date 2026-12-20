@@ -29,6 +29,7 @@
         v-for="step in steps"
         :key="step.no"
         class="story-card"
+        :class="`is-${step.tone}`"
       >
         <div class="story-visual" :class="`visual-${step.no}`">
           <svg v-if="step.no === '01'" viewBox="0 0 560 320" role="img" aria-label="网页端打开设备接入并展示二维码">
@@ -377,18 +378,6 @@
       </article>
     </div>
 
-    <div class="flow-summary">
-      <div class="summary-flow">
-        <span class="summary-node is-web">管理台配置账号与模块</span>
-        <span class="summary-arrow">→</span>
-        <span class="summary-node is-auto">账号授权令牌</span>
-        <span class="summary-arrow">→</span>
-        <span class="summary-node is-device">设备自动同步</span>
-        <span class="summary-arrow">→</span>
-        <span class="summary-node is-auto">脚本运行与状态回传</span>
-      </div>
-      <p>备用方式：设备端也可以选择「密码接入」，填写管理中台 ID、账号和 6 位接入密码；提交后同样进入网页端放行、配置与令牌授权流程。</p>
-    </div>
   </section>
 </template>
 
@@ -596,6 +585,10 @@ const qrCells = (() => {
 }
 .rail-item.is-web { border-top: 2px solid #4d72e8; }
 .rail-item.is-device { border-top: 2px solid #23bfa5; }
+.rail-item.is-web .rail-no { background: #2450d6; }
+.rail-item.is-device .rail-no { background: #0f9d82; }
+.rail-item.is-web .rail-owner { color: #2450d6; }
+.rail-item.is-device .rail-owner { color: #0f9d82; }
 .rail-no {
   display: inline-flex;
   width: 28px;
@@ -647,20 +640,31 @@ const qrCells = (() => {
   margin-top: 16px;
 }
 .story-card {
+  --card-accent: #2450d6;
+  --card-border: #c9daf9;
+  --card-bg: #f5f9ff;
+  --card-visual: #e8f1ff;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid #d9e5f6;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--card-accent);
   border-radius: 20px;
-  background: #fff;
+  background: var(--card-bg);
   box-shadow: 0 22px 60px -52px rgba(24, 54, 128, 0.55);
+}
+.story-card.is-device {
+  --card-accent: #0f9d82;
+  --card-border: #b7e7dc;
+  --card-bg: #f3fcf9;
+  --card-visual: #e3f8f2;
 }
 .story-visual {
   display: flex;
   align-items: center;
   padding: 12px;
-  background: #eef5ff;
+  background: var(--card-visual);
 }
 .story-visual svg {
   display: block;
@@ -680,20 +684,23 @@ const qrCells = (() => {
   gap: 10px;
 }
 .story-no {
-  color: #7e8da5;
+  color: var(--card-accent);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
 .story-owner {
   border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 10px;
+  padding: 5px 12px;
+  color: #fff;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.2;
 }
-.story-owner.is-web { background: #edf3ff; color: #2148c7; }
-.story-owner.is-device { background: #e7faf5; color: #0c8f79; }
+.story-owner.is-web { background: #2450d6; }
+.story-owner.is-device { background: #0f9d82; }
 .story-title {
   margin-top: 11px;
   color: #07152e;
@@ -751,39 +758,6 @@ const qrCells = (() => {
   color: #203866;
   font-size: 11.5px;
   font-weight: 650;
-}
-
-.flow-summary {
-  margin-top: 16px;
-  border: 1px solid #d7e3f5;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.78);
-  padding: 14px 16px;
-}
-.summary-flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.summary-node {
-  border-radius: 999px;
-  padding: 6px 11px;
-  font-size: 11px;
-  font-weight: 650;
-}
-.summary-node.is-web { background: #edf3ff; color: #2148c7; }
-.summary-node.is-device { background: #e7faf5; color: #0c8f79; }
-.summary-node.is-auto { background: #fff5df; color: #976916; }
-.summary-arrow {
-  color: #9aa9be;
-  font-size: 12px;
-}
-.flow-summary p {
-  margin-top: 9px;
-  color: #8794a8;
-  font-size: 11px;
-  line-height: 1.65;
 }
 
 @media (max-width: 980px) {
