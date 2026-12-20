@@ -274,46 +274,11 @@
       </svg>
     </div>
 
-    <ul class="rf-points">
-      <li v-for="point in points" :key="point.title" class="rf-point">
-        <span class="rf-point-dot" :class="point.tone" aria-hidden="true"></span>
-        <div>
-          <p class="rf-point-title">{{ point.title }}</p>
-          <p class="rf-point-desc">{{ point.desc }}</p>
-        </div>
-      </li>
-    </ul>
   </section>
 </template>
 
 <script setup lang="ts">
-const points = [
-  {
-    tone: 'is-blue',
-    title: '先看还有没有号',
-    desc: '开启脚本和每轮开始时只判断一次：当前没有可用账号就不点亮屏幕，直接熄屏等下一轮。',
-  },
-  {
-    tone: 'is-gold',
-    title: '有号先开屏再登录',
-    desc: '只有选中了账号才点亮并解锁屏幕，进入游戏登录页登录该账号。',
-  },
-  {
-    tone: 'is-cyan',
-    title: '执行模块',
-    desc: '依次执行该账号已启用的业务模块：生产、统计、出售、购买等。',
-  },
-  {
-    tone: 'is-orange',
-    title: '还有号就切号',
-    desc: '一个号跑完回到同一个判断：本轮还有号就切到下一个账号继续，期间保持亮屏。',
-  },
-  {
-    tone: 'is-navy',
-    title: '没号就熄屏等下一轮',
-    desc: '所有账号都跑完（或当前没号）后延迟熄屏，按调度间隔自动开始下一轮。',
-  },
-]
+// 纯展示组件：流程图内容全部在模板的 SVG 中维护。
 </script>
 
 <style scoped>
@@ -459,63 +424,7 @@ const points = [
   fill: #a85a12;
   font-size: 10.5px;
 }
-.rf-points {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
-.rf-point {
-  display: flex;
-  gap: 10px;
-  border: 1px solid #e2e9f5;
-  border-radius: 14px;
-  background: #ffffff;
-  padding: 11px 12px;
-}
-.rf-point-dot {
-  width: 9px;
-  height: 9px;
-  flex: none;
-  margin-top: 4px;
-  border-radius: 999px;
-  background: #2447d6;
-}
-.rf-point-dot.is-gold {
-  background: #d9a520;
-}
-.rf-point-dot.is-cyan {
-  background: #168fc4;
-}
-.rf-point-dot.is-orange {
-  background: #e08326;
-}
-.rf-point-dot.is-navy {
-  background: #172b58;
-}
-.rf-point-title {
-  color: #173154;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-.rf-point-desc {
-  margin-top: 3px;
-  color: #6a7890;
-  font-size: 11.5px;
-  line-height: 1.6;
-}
 
-@media (max-width: 1180px) {
-  .rf-points {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 900px) {
-  .rf-points {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 680px) {
   .rf {
     padding: 20px 14px 18px;
