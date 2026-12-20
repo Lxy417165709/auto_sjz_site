@@ -155,18 +155,24 @@ interface GuideSystem {
   models: GuideModel[]
 }
 
-const platformCommonSteps = (keepAlive: string): GuideStep[] => [
+const platformCommonSteps = (): GuideStep[] => [
   {
     title: '下载脚本平台',
-    detail: '使用管理员提供的安装包，把脚本平台安装到这台手机。',
+    detail: '使用管理员提供的安装包，安装到这台手机。',
     href: 'https://www.ascript.cn/docs/android/download/',
     linkLabel: '打开下载页',
   },
-  { title: '保活设置', detail: keepAlive },
-  { title: '开启无障碍权限', detail: '打开脚本平台，按提示开启无障碍权限，确认状态显示「已开启」。' },
-  { title: '开启图色权限', detail: '打开脚本平台，按提示开启图色权限，确认状态显示「已开启」。' },
-  { title: '输入小程序码运行程序', detail: '启动脚本平台，输入管理员提供的小程序码，脚本即开始运行。' },
+  { title: '开启悬浮窗口权限', detail: '按提示开启悬浮窗口权限，确认状态显示「已开启」。' },
+  { title: '保活设置', detail: '依照平台提示完成保活设置。' },
+  { title: '开启无障碍权限', detail: '按提示开启无障碍权限，确认状态显示「已开启」。' },
+  { title: '开启图色权限', detail: '按提示开启图色权限，确认状态显示「已开启」。' },
+  { title: '输入小程序码运行程序', detail: '输入管理员提供的小程序码，脚本即开始运行。' },
 ]
+
+const chargeStep: GuideStep = {
+  title: '保持充电',
+  detail: '运行期间保持手机连接电源充电，避免熄屏后因低电量被系统限制运行。',
+}
 
 const xiaomiPhoneSteps: GuideStep[] = [
   {
@@ -177,11 +183,10 @@ const xiaomiPhoneSteps: GuideStep[] = [
     title: '三角洲放到桌面',
     detail: '把「三角洲行动」图标放到桌面第一页可见位置，不要放进文件夹，也不要放到第二页及以后。',
   },
+  chargeStep,
 ]
 
-const xiaomiPlatformSteps = platformCommonSteps(
-  '设置 → 应用设置 → 应用管理 → 脚本平台：省电策略选「无限制」并允许自启动；在最近任务界面下拉锁定后台，运行期间保持充电。',
-)
+const xiaomiPlatformSteps = platformCommonSteps()
 
 const huaweiPhoneSteps: GuideStep[] = [
   {
@@ -196,11 +201,10 @@ const huaweiPhoneSteps: GuideStep[] = [
     title: '三角洲放到桌面',
     detail: '把「三角洲行动」图标放到桌面第一页可见位置，不要放进文件夹，也不要放到第二页及以后。华为系统没有小米的「电诈防护」，无需处理。',
   },
+  chargeStep,
 ]
 
-const huaweiPlatformSteps = platformCommonSteps(
-  '按手机配置第 1 步把脚本平台设为「手动管理」并全部允许，同时打开「休眠时始终保持网络连接」；在最近任务界面下拉锁定后台，运行期间保持充电。',
-)
+const huaweiPlatformSteps = platformCommonSteps()
 
 const systems: GuideSystem[] = [
   {
