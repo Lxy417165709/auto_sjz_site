@@ -90,7 +90,7 @@ import CtaBand from '@/components/CtaBand.vue'
 
 const stats = [
   { value: '¥3', label: '单个账号月费', desc: '按账号实例结算，设备台数不额外收费。' },
-  { value: '6 类', label: '自动化业务模块', desc: '角色信息、生产、出售、购买、库存与仓库，按账号启用。' },
+  { value: '4 类', label: '自动化业务模块', desc: '角色信息、生产、出售与仓库，按账号启用。' },
   { value: '1 个中台', label: '设备与账号集中管理', desc: '批量同步配置、集中查看状态，不用逐台登录。' },
 ]
 
