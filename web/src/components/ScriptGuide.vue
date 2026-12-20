@@ -57,12 +57,6 @@
           <h3 class="sg-model-title">{{ activeModel.label }}</h3>
           <p class="sg-model-desc">{{ activeModel.summary }}</p>
         </div>
-        <div class="sg-caps">
-          <p class="sg-caps-title">当前可用功能</p>
-          <div class="sg-caps-list">
-            <span v-for="cap in activeModel.caps" :key="cap">{{ cap }}</span>
-          </div>
-        </div>
       </header>
 
       <div class="sg-grid">
@@ -132,7 +126,6 @@ interface GuideModel {
   label: string
   isDefault?: boolean
   summary: string
-  caps: string[]
   phoneSteps: GuideStep[]
   platformSteps: GuideStep[]
   notes: string[]
@@ -145,10 +138,6 @@ interface GuideSystem {
   hint: string
   models: GuideModel[]
 }
-
-const xiaomiBaseCaps = ['角色信息', '特勤生产', '出售', '仓库容量', '清理最近任务']
-const xiaomiFullCaps = [...xiaomiBaseCaps, '购买', '库存统计', 'Wi-Fi 断网重连', '密码解锁']
-const huaweiBaseCaps = ['角色信息', '特勤生产', '出售', '仓库容量', '清理最近任务']
 
 const platformCommonSteps = (keepAlive: string): GuideStep[] => [
   { title: '下载脚本平台', detail: '使用管理员提供的安装包，把脚本平台安装到这台手机。' },
@@ -207,7 +196,6 @@ const systems: GuideSystem[] = [
         key: 'mi8',
         label: '小米8',
         summary: '较早的 MIUI 机型，按小米默认步骤配置即可。',
-        caps: xiaomiBaseCaps,
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['MIUI 旧版本可能没有「电诈防护」「全局侧边栏」入口，搜不到直接跳过，不影响脚本运行。'],
@@ -216,7 +204,6 @@ const systems: GuideSystem[] = [
         key: 'mi11',
         label: '小米11',
         summary: '主流小米机型，按小米默认步骤配置即可。',
-        caps: xiaomiBaseCaps,
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['系统升级到 HyperOS 后，应用管理入口仍在「设置 → 应用设置 → 应用管理」。'],
@@ -224,18 +211,16 @@ const systems: GuideSystem[] = [
       {
         key: 'note11tpro',
         label: '红米Note11TPro',
-        summary: '完整适配机型，除通用模块外还支持购买、库存统计等能力。',
-        caps: xiaomiFullCaps,
+        summary: '已完成完整适配的机型，按下面步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['该机型已完成完整适配：支持购买、库存统计，并可用 Wi-Fi 断网重连与密码解锁。'],
+        notes: ['该机型已完成完整适配，按下方手机配置与脚本平台配置步骤操作即可。'],
       },
       {
         key: 'xiaomi-default',
         label: '其他小米机型',
         isDefault: true,
         summary: '没有单独列出的小米机型，按默认步骤操作即可。',
-        caps: xiaomiBaseCaps,
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['其他未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。'],
@@ -252,7 +237,6 @@ const systems: GuideSystem[] = [
         key: 'mate20',
         label: 'Mate20',
         summary: '华为 Mate20 已适配，重点是应用启动管理与熄屏网络。',
-        caps: huaweiBaseCaps,
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: [
@@ -264,7 +248,6 @@ const systems: GuideSystem[] = [
         key: 'nova6',
         label: 'nova 6',
         summary: '华为 nova 6 已适配，按华为默认步骤配置即可，重点是应用启动管理与熄屏网络。',
-        caps: huaweiBaseCaps,
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: [
@@ -277,7 +260,6 @@ const systems: GuideSystem[] = [
         label: '其他华为机型',
         isDefault: true,
         summary: '其他未列出的华为机型，按默认步骤操作即可。',
-        caps: huaweiBaseCaps,
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤照做。'],
@@ -567,37 +549,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   font-size: 13px;
   line-height: 1.7;
 }
-.sg-caps {
-  flex: 1 1 300px;
-  min-width: 0;
-  border: 1px solid #e4ebf6;
-  border-radius: 16px;
-  background: #f8fbff;
-  padding: 12px 14px;
-}
-.sg-caps-title {
-  color: #7b89a1;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.sg-caps-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-.sg-caps-list span {
-  border: 1px solid #d6e3f7;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #28457f;
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
 .sg-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -769,9 +720,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   }
   .sg-model-title {
     font-size: 19px;
-  }
-  .sg-caps {
-    flex-basis: 100%;
   }
 }
 </style>
