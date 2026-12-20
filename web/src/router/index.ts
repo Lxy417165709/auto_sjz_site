@@ -21,9 +21,7 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: '/start',
-    name: 'start',
-    component: () => import('@/pages/StartPage.vue'),
-    meta: { title: '设备接入流程 - AZ', description: '图解设备扫码接入中台：网页端生成二维码、设备端扫码、网页端放行、配置账号与模块、设备自动同步运行。' },
+    redirect: () => ({ path: '/guide', hash: '#middle-platform-flow' }),
   },
   {
     path: '/guide',

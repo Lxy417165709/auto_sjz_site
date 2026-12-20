@@ -12,10 +12,6 @@
       "href": "/pricing"
     },
     {
-      "label": "接入流程",
-      "href": "/start"
-    },
-    {
       "label": "使用说明",
       "href": "/guide"
     },
@@ -54,8 +50,8 @@
           "href": "/pricing"
         },
         {
-          "label": "接入流程",
-          "href": "/start"
+          "label": "中台接入流程",
+          "href": "/guide#middle-platform-flow"
         },
         {
           "label": "管理台演示",

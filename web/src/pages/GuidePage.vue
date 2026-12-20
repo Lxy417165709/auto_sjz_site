@@ -3,22 +3,20 @@
     <PageHero
       eyebrow="脚本使用说明"
       title="按系统和型号，照着步骤跑起来"
-      desc="顶部是整条使用流程的大图，下方按小米、华为以及具体型号拆开说明。找到自己的手机型号照着做即可，没有列出的型号使用同系统的默认步骤。"
+      desc="从整体操作流程、脚本运行流程，到分机型脚本配置流程与中台接入流程，按顺序照着做即可。"
     >
       <div class="flex flex-wrap gap-2">
-        <span class="tag">整体大流程</span>
-        <span class="tag">运行流程</span>
-        <span class="tag">小米 · 分型号</span>
-        <span class="tag">华为 · 分型号</span>
-        <span class="tag">其他机型默认</span>
+        <span class="tag">整体操作流程</span>
+        <span class="tag">脚本运行流程</span>
+        <span class="tag">脚本配置流程</span>
+        <span class="tag">中台接入流程</span>
       </div>
     </PageHero>
 
     <div class="guide-wrap">
       <nav class="guide-toc" aria-label="本页目录">
         <div class="guide-toc-head">
-          <p class="guide-toc-eyebrow">本页目录</p>
-          <p class="guide-toc-hint">按顺序往下看，也可以直接点对应部分跳转</p>
+          <p class="guide-toc-eyebrow">目录</p>
         </div>
         <ol class="guide-toc-list">
           <li v-for="item in toc" :key="item.href" class="guide-toc-item">
@@ -31,7 +29,6 @@
               <span class="guide-toc-no">{{ item.no }}</span>
               <span class="guide-toc-copy">
                 <span class="guide-toc-title">{{ item.title }}</span>
-                <span class="guide-toc-desc">{{ item.desc }}</span>
               </span>
               <span class="guide-toc-arrow" aria-hidden="true">↓</span>
             </a>
@@ -40,7 +37,7 @@
       </nav>
 
       <section id="guide-flow" class="guide-section">
-        <BigFlow detail-link="/start#middle-platform-flow" />
+        <BigFlow detail-link="#middle-platform-flow" />
       </section>
 
       <section id="run-flow" class="guide-section">
@@ -51,15 +48,9 @@
         <ScriptGuide />
       </section>
 
-      <CtaBand
-        eyebrow="下一步"
-        title="环境准备好后，接着把设备接入中台"
-        desc="扫码接入、网页端放行、添加账号与模块、授权令牌；完整步骤在「接入流程」里。"
-        primary-label="查看接入流程"
-        primary-to="/start"
-        secondary-label="查看常见问题"
-        secondary-to="/faq"
-      />
+      <section id="middle-platform-flow" class="guide-section">
+        <OnboardingFlow />
+      </section>
     </div>
   </div>
 </template>
@@ -70,30 +61,13 @@ import PageHero from '@/components/PageHero.vue'
 import BigFlow from '@/components/BigFlow.vue'
 import RunFlowDiagram from '@/components/RunFlowDiagram.vue'
 import ScriptGuide from '@/components/ScriptGuide.vue'
-import CtaBand from '@/components/CtaBand.vue'
+import OnboardingFlow from '@/components/OnboardingFlow.vue'
 
 const toc = [
-  {
-    no: '01',
-    tone: 'blue',
-    href: '#guide-flow',
-    title: '整体大流程',
-    desc: '环境配置 → 中台接入 → 脚本运行，三步看懂',
-  },
-  {
-    no: '02',
-    tone: 'cyan',
-    href: '#run-flow',
-    title: '脚本运行流程',
-    desc: '有号开屏干活，没号熄屏等下一轮',
-  },
-  {
-    no: '03',
-    tone: 'violet',
-    href: '#model-guide',
-    title: '分机型配置',
-    desc: '小米、华为各型号的手机配置与脚本平台配置步骤',
-  },
+  { no: '01', tone: 'blue', href: '#guide-flow', title: '整体操作流程' },
+  { no: '02', tone: 'cyan', href: '#run-flow', title: '脚本运行流程' },
+  { no: '03', tone: 'violet', href: '#model-guide', title: '脚本配置流程' },
+  { no: '04', tone: 'green', href: '#middle-platform-flow', title: '中台接入流程' },
 ]
 
 const activeHref = ref(toc[0].href)
@@ -122,6 +96,11 @@ onMounted(() => {
   updateActive()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
+  if (window.location.hash) {
+    requestAnimationFrame(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
 })
 
 onBeforeUnmount(() => {
@@ -161,17 +140,10 @@ onBeforeUnmount(() => {
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.guide-toc-hint {
-  margin-top: 5px;
-  max-width: 150px;
-  color: #7a89a2;
-  font-size: 11.5px;
-  line-height: 1.5;
-}
 .guide-toc-list {
   display: grid;
   flex: 1 1 560px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -201,6 +173,10 @@ onBeforeUnmount(() => {
 .guide-toc-link.is-violet {
   --toc-accent: #4f57d9;
   --toc-soft: #eeefff;
+}
+.guide-toc-link.is-green {
+  --toc-accent: #0d8d68;
+  --toc-soft: #e8f8f1;
 }
 .guide-toc-link:hover {
   border-color: color-mix(in srgb, var(--toc-accent) 35%, #ffffff);
@@ -236,11 +212,6 @@ onBeforeUnmount(() => {
   font-weight: 700;
   line-height: 1.3;
 }
-.guide-toc-desc {
-  color: #6f7d94;
-  font-size: 11.5px;
-  line-height: 1.5;
-}
 .guide-toc-arrow {
   flex: none;
   color: color-mix(in srgb, var(--toc-accent) 70%, #ffffff);
@@ -273,7 +244,7 @@ onBeforeUnmount(() => {
   }
   .guide-toc {
     position: fixed;
-    top: 50%;
+    top: 96px;
     left: 18px;
     z-index: 20;
     display: block;
@@ -281,18 +252,12 @@ onBeforeUnmount(() => {
     margin: 0;
     padding: 14px 12px;
     border-radius: 20px;
-    transform: translateY(-50%);
     box-shadow: 0 26px 60px -30px rgba(22, 50, 110, 0.45);
   }
   .guide-toc-head {
     padding: 2px 4px 10px;
     margin-bottom: 10px;
     border-bottom: 1px solid #edf1f9;
-  }
-  .guide-toc-hint {
-    max-width: none;
-    margin-top: 4px;
-    font-size: 11px;
   }
   .guide-toc-list {
     display: flex;
@@ -301,7 +266,7 @@ onBeforeUnmount(() => {
     gap: 8px;
   }
   .guide-toc-link {
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     padding: 9px 10px;
     border-radius: 14px;
@@ -319,9 +284,6 @@ onBeforeUnmount(() => {
   }
   .guide-toc-title {
     font-size: 13.5px;
-  }
-  .guide-toc-desc {
-    font-size: 11px;
   }
   .guide-toc-arrow {
     display: none;
@@ -344,9 +306,6 @@ onBeforeUnmount(() => {
     align-items: baseline;
     gap: 10px;
     padding: 0 2px;
-  }
-  .guide-toc-hint {
-    max-width: none;
   }
   .guide-toc-list {
     flex-basis: 100%;
