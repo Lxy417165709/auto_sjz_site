@@ -12,12 +12,12 @@
       "href": "/guide"
     },
     {
-      "label": "计费方案",
-      "href": "/pricing"
+      "label": "中台演示",
+      "href": "/console"
     },
     {
-      "label": "管理台演示",
-      "href": "/console"
+      "label": "计费方案",
+      "href": "/pricing"
     },
     {
       "label": "常见问题",
