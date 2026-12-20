@@ -5,169 +5,388 @@
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-beam hero-beam-a" aria-hidden="true"></div>
       <div class="hero-beam hero-beam-b" aria-hidden="true"></div>
-      <div class="hero-flare" aria-hidden="true"></div>
 
-      <div class="wrap relative pt-16 text-center sm:pt-20 lg:pt-24">
-        <div class="mx-auto inline-flex items-center gap-2 rounded-full border border-[#c9d8ff] bg-white/80 px-3.5 py-1.5 text-[11px] tracking-[0.14em] text-brand-700 shadow-[0_8px_24px_-18px_rgba(36,71,214,0.45)] backdrop-blur">
-          <span class="h-1.5 w-1.5 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(55,99,245,0.65)]"></span>
-          三角洲业务自动化 · 按号收费
-        </div>
-
-        <h1 class="mx-auto mt-7 max-w-5xl text-[38px] font-semibold leading-[1.04] tracking-[-0.045em] text-[#07152e] sm:text-[54px] lg:text-[68px]">
-          设备不再按台收费<br />
-          <span class="hero-title-fire">一个号 3 元 / 月</span>
-        </h1>
-
-        <p class="mx-auto mt-6 max-w-[640px] text-[14px] leading-8 text-[#5f6c82] sm:text-[15px]">
-          AZ 为三角洲业务提供一套统一管理台：集中管理设备与账号，自动完成角色信息、特勤生产、出售、购买、库存与仓库统计。按账号结算、配置统一同步、异常自动通知，设备多少不额外收费。
-        </p>
-
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <router-link to="/start" class="btn-primary h-11 px-6 text-[15px]">查看接入流程</router-link>
-          <router-link to="/console" class="btn-secondary h-11 px-5 text-[15px]">打开管理台演示 →</router-link>
-        </div>
-
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-wide text-[#8490a5]">
-          <span>¥3 / 号 / 月</span>
-          <span class="hidden h-px w-4 bg-[#cfd9eb] sm:block"></span>
-          <span>设备费 ¥0</span>
-          <span class="hidden h-px w-4 bg-[#cfd9eb] sm:block"></span>
-          <span>私有化部署</span>
-        </div>
-      </div>
-
-      <div class="wrap relative pb-2 pt-12 sm:pt-16">
-        <div class="relative mx-auto max-w-[1040px]">
-          <div class="pointer-events-none absolute inset-x-16 -bottom-6 h-20 rounded-full bg-[#5c86ff]/30 blur-3xl" aria-hidden="true"></div>
-          <div class="relative overflow-hidden rounded-[18px] border border-[#d7e2f5] bg-white shadow-[0_44px_100px_-46px_rgba(36,71,214,0.38)]">
-            <div class="flex h-10 items-center justify-between border-b border-[#e7edf8] bg-[#fbfcff] px-4">
-              <div class="flex items-center gap-1.5" aria-hidden="true">
-                <span class="h-2 w-2 rounded-full bg-[#c8d4e7]"></span>
-                <span class="h-2 w-2 rounded-full bg-[#cfd9eb]"></span>
-                <span class="h-2 w-2 rounded-full bg-[#e3e9f3]"></span>
-              </div>
-              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8490a5]">AZ 管理台 / 业务状态</p>
-              <span class="inline-flex items-center gap-1.5 text-[10px] text-[#70809a]">
-                <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
-                演示数据
-              </span>
+      <div class="wrap relative pb-16 pt-14 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+        <div class="grid items-center gap-12 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
+          <div class="text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 rounded-full border border-[#c9d8ff] bg-white/85 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.1em] text-brand-700 shadow-[0_8px_24px_-18px_rgba(36,71,214,0.45)] backdrop-blur">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(55,99,245,0.65)]"></span>
+              三角洲业务自动化 · 工程化中台
             </div>
-            <img
-              src="/console-preview-blue.png"
-              alt="AZ 管理台业务状态界面，按设备聚合账号数据"
-              class="block w-full"
-              width="2272"
-              height="1120"
-            />
+
+            <h1 class="mx-auto mt-6 max-w-[600px] text-[38px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#07152e] sm:text-[52px] lg:mx-0 lg:text-[56px]">
+              多设备多账号<br />
+              <span class="hero-title-fire">一个中台管住</span>
+            </h1>
+
+            <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
+              AZ 把设备、账号与业务规则收进同一套中台，自动完成角色信息、特勤生产、出售与仓库统计。按号计费、断连仍可运行，续费无需激活码。
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <router-link :to="{ path: '/guide' }" class="btn-primary h-11 px-6 text-[15px]">查看接入流程</router-link>
+              <router-link to="/console" class="btn-secondary h-11 px-5 text-[15px]">打开中台演示 →</router-link>
+            </div>
+
+            <div class="mx-auto mt-7 grid max-w-[500px] grid-cols-1 gap-x-5 gap-y-2.5 text-left text-[12px] text-[#5f6c82] sm:grid-cols-2 lg:mx-0">
+              <p v-for="item in heroPoints" :key="item" class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-accent-500" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.12" />
+                  <path d="m5 8.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>{{ item }}</span>
+              </p>
+            </div>
           </div>
-          <div class="mt-5 flex flex-col items-center justify-between gap-2 text-[11px] text-[#8490a5] sm:flex-row">
-            <p>真实管理台界面，账号与数值为演示数据</p>
-            <router-link to="/console" class="text-brand-600 transition hover:text-brand-700">打开可交互演示 →</router-link>
+
+          <div class="relative mx-auto w-full max-w-[600px]">
+            <div class="pointer-events-none absolute inset-x-10 -bottom-8 h-24 rounded-full bg-[#5c86ff]/25 blur-3xl" aria-hidden="true"></div>
+            <div class="relative overflow-hidden rounded-[20px] border border-[#d7e2f5] bg-white shadow-[0_40px_90px_-42px_rgba(36,71,214,0.42)]">
+              <div class="flex h-10 items-center justify-between border-b border-[#e7edf8] bg-[#fbfcff] px-4">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="h-2 w-2 rounded-full bg-[#c8d4e7]"></span>
+                  <span class="h-2 w-2 rounded-full bg-[#cfd9eb]"></span>
+                  <span class="h-2 w-2 rounded-full bg-[#e3e9f3]"></span>
+                </div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8490a5]">AZ 中台 / 业务状态</p>
+                <span class="inline-flex items-center gap-1.5 text-[10px] text-[#70809a]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
+                  演示数据
+                </span>
+              </div>
+              <img
+                src="/console-preview-blue.png"
+                alt="AZ 中台业务状态界面，按设备聚合账号数据"
+                class="block w-full"
+                width="2272"
+                height="1120"
+              />
+            </div>
+
+            <div class="absolute -left-3 top-16 hidden items-start gap-2.5 rounded-2xl border border-white/70 bg-white/95 px-3.5 py-3 shadow-[0_20px_45px_-24px_rgba(15,23,42,0.4)] backdrop-blur sm:flex">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-600">
+                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.2 6.5a3.8 3.8 0 0 1 7.3-1.2A2.8 2.8 0 0 1 11 10.6H5.1a2.1 2.1 0 0 1-.9-4.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="m6.2 12.6 3.6-3.6m0 0H7.1m2.7 0v2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[12px] font-semibold text-[#07152e]">断连仍执行</p>
+                <p class="mt-0.5 text-[10px] text-[#77839a]">本地配置持续运行</p>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-5 right-2 hidden items-center gap-2 rounded-full border border-white/70 bg-white/95 px-4 py-2.5 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.38)] backdrop-blur sm:flex">
+              <span class="h-2 w-2 rounded-full bg-accent-500/100 shadow-[0_0_8px_rgba(18,184,146,0.8)]"></span>
+              <span class="text-[11px] font-medium text-[#15213a]">配置已同步</span>
+              <span class="text-[10px] text-[#8490a5]">一次修改 · 全设备生效</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Stats -->
-    <section class="border-b border-[#dfe6f3] bg-white">
+    <section class="border-y border-[#dfe6f3] bg-white">
       <div class="wrap grid grid-cols-2 sm:grid-cols-4">
         <div
           v-for="(stat, index) in stats"
           :key="stat.label"
-          class="py-8 sm:py-9"
+          class="py-7 sm:py-8"
           :class="[
             index > 0 ? 'sm:border-l sm:border-[#dfe6f3] sm:pl-8' : '',
             index % 2 === 1 ? 'border-l border-[#dfe6f3] pl-5 sm:pl-8' : '',
           ]"
         >
-          <p class="text-[28px] font-semibold leading-none tracking-[-0.04em] text-[#07152e] sm:text-[34px]">{{ stat.value }}</p>
+          <p class="text-[27px] font-semibold leading-none tracking-[-0.04em] text-[#07152e] sm:text-[32px]">{{ stat.value }}</p>
           <p class="mt-2 text-[12px] text-[#77839a]">{{ stat.label }}</p>
         </div>
       </div>
     </section>
 
-    <!-- Capabilities -->
-    <section class="bg-[#f8faff] py-20 sm:py-28">
+    <!-- Core advantages -->
+    <section class="bg-white py-20 sm:py-24">
       <div class="wrap">
         <div class="max-w-3xl">
-          <p class="eyebrow">业务能力</p>
-          <h2 class="mt-3 text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#07152e] sm:text-[44px]">
-            管设备只是手段，<br class="hidden sm:block" />
-            <span class="text-brand-600">管住号才是目的</span>
+          <p class="eyebrow">核心优势</p>
+          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
+            不是单机脚本，<br class="sm:hidden" /><span class="text-brand-600">是一套稳定中台</span>
           </h2>
-          <p class="mt-5 max-w-xl text-[15px] leading-7 text-[#5f6c82]">
-            计费、配置、授权都围绕账号展开。设备只是执行载体，不再决定你每个月付多少钱。
+          <p class="mt-4 max-w-2xl text-[15px] leading-7 text-[#5f6c82]">
+            计费围绕账号，配置集中管理，执行留在设备端。规模变大，管理方式不变。
           </p>
         </div>
 
-        <div class="mt-12 grid gap-4 lg:grid-cols-6">
-          <article class="relative overflow-hidden rounded-[24px] bg-[#2447d6] p-8 text-white lg:col-span-4 sm:p-10">
-            <div class="pointer-events-none absolute -right-24 -top-32 h-[360px] w-[360px] rounded-full bg-[#5c86ff]/30 blur-3xl" aria-hidden="true"></div>
-            <div class="relative">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#bfd0ff]">按号计费</p>
-              <h3 class="mt-4 max-w-xl text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] sm:text-[34px]">设备不收费，账号才计费</h3>
-              <p class="mt-4 max-w-lg text-[14px] leading-7 text-white/70">一台设备挂 5 个号，就是 5 份授权。加设备不加钱，账号加一个算一个，减一个省一个。</p>
-              <div class="mt-9 flex items-end gap-2">
-                <span class="font-mono text-[54px] font-medium leading-none tracking-[-0.06em]">¥3</span>
-                <span class="mb-1 text-[13px] text-white/60">/ 号 / 月</span>
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
+          <article
+            v-for="item in advantages"
+            :key="item.title"
+            class="group relative overflow-hidden rounded-[22px] border border-[#dfe6f3] bg-[#fbfcff] p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-7"
+          >
+            <div class="flex items-start gap-4">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
               </div>
-              <div class="mt-8 grid grid-cols-1 gap-2 border-t border-white/15 pt-5 text-[11px] text-white/55 sm:grid-cols-3">
-                <div class="flex items-center justify-between gap-2 sm:block"><span>设备 10 台</span><span class="ml-2 font-mono text-white sm:ml-0 sm:mt-1 sm:block">¥0</span></div>
-                <div class="flex items-center justify-between gap-2 sm:block"><span>账号 50 个</span><span class="ml-2 font-mono text-white sm:ml-0 sm:mt-1 sm:block">¥150</span></div>
-                <div class="flex items-center justify-between gap-2 sm:block"><span>月费合计</span><span class="ml-2 font-mono text-accent-300 sm:ml-0 sm:mt-1 sm:block">¥150</span></div>
+              <div>
+                <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
+                <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
               </div>
             </div>
-          </article>
-
-          <article class="rounded-[24px] border border-[#dfe6f3] bg-white p-7 lg:col-span-2">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">统一配置</p>
-            <h3 class="mt-3 text-[21px] font-semibold tracking-[-0.02em] text-[#07152e]">只维护一份配置</h3>
-            <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">账号、业务规则与模块开关在中台改一次，自动同步到设备。离线设备保持最近一次配置，恢复后自动对齐。</p>
-            <div class="mt-7 rounded-xl border border-[#e2e9f7] bg-[#f5f8ff] p-3 text-[11px]">
-              <div class="flex items-center justify-between border-b border-[#e2e9f7] pb-2"><span class="text-[#7b87a0]">设备分组</span><span class="text-[#15213a]">已接入</span></div>
-              <div class="flex items-center justify-between border-b border-[#e2e9f7] py-2"><span class="text-[#7b87a0]">业务模块</span><span class="text-[#15213a]">6 类可按需启用</span></div>
-              <div class="flex items-center justify-between pt-2"><span class="text-[#7b87a0]">同步状态</span><span class="text-brand-600">已同步</span></div>
-            </div>
-          </article>
-
-          <article v-for="item in capabilities" :key="item.title" class="rounded-[24px] border border-[#dfe6f3] bg-white p-7 lg:col-span-2">
-            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-              <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
-            </div>
-            <h3 class="mt-5 text-[17px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
-            <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Steps -->
+    <!-- How it works -->
     <section class="border-y border-[#dfe6f3] bg-[#f3f7ff] py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="eyebrow">接入流程</p>
-            <h2 class="mt-3 text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] text-[#07152e] sm:text-[42px]">从申请到运行，五步走完</h2>
+          <div class="max-w-2xl">
+            <p class="eyebrow">运行机制</p>
+            <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
+              配置在中台，<span class="text-brand-600">执行在设备</span>
+            </h2>
+            <p class="mt-4 text-[15px] leading-7 text-[#5f6c82]">
+              中台负责管理与同步，设备端负责持续执行。不依赖某台电脑或某个脚本文件在线。
+            </p>
           </div>
-          <router-link to="/start" class="text-sm font-medium text-brand-600 transition hover:text-brand-700">查看扫码接入图解 →</router-link>
+          <router-link to="/guide" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">查看完整接入流程 →</router-link>
         </div>
 
-        <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-          <router-link v-for="step in startSteps" :key="step.no" to="/start" class="group relative border-t border-[#c9d7eb] pt-6">
-            <span class="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full" :class="step.owner === '我方' ? 'bg-accent-500' : 'bg-brand-500'"></span>
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-[11px] text-[#77839a]">{{ step.no }}</span>
-              <span class="text-[10px] tracking-wide" :class="step.owner === '我方' ? 'text-accent-600' : 'text-brand-600'">{{ step.owner }}</span>
+        <div class="relative mt-11">
+          <div class="pointer-events-none absolute left-[12%] right-[12%] top-[25px] hidden h-px bg-gradient-to-r from-transparent via-[#b9cdf1] to-transparent lg:block" aria-hidden="true"></div>
+          <div class="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+              v-for="step in flowSteps"
+              :key="step.no"
+              class="rounded-[20px] border border-[#dbe5f5] bg-white p-6 shadow-[0_16px_36px_-30px_rgba(36,71,214,0.35)]"
+            >
+              <div class="flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 bg-brand-50 font-mono text-[12px] font-semibold text-brand-700">{{ step.no }}</span>
+                <span v-html="step.icon" class="text-[#9aa8bf] [&>svg]:h-5 [&>svg]:w-5"></span>
+              </div>
+              <h3 class="mt-5 text-[16px] font-semibold tracking-[-0.01em] text-[#15213a]">{{ step.title }}</h3>
+              <p class="mt-2 text-[12px] leading-6 text-[#6f7d94]">{{ step.desc }}</p>
             </div>
-            <h3 class="mt-5 text-[16px] font-semibold tracking-[-0.01em] text-[#15213a] group-hover:text-brand-600">{{ step.title }}</h3>
-            <p class="mt-2 text-[12px] leading-6 text-[#77839a]">{{ step.desc }}</p>
-          </router-link>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 rounded-[20px] border border-accent-500/20 bg-white/85 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-500/100/10 text-accent-600">
+              <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.8 13 3.7v3.6c0 3-1.9 5.3-5 6.9-3.1-1.6-5-3.9-5-6.9V3.7L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="m5.7 8 1.5 1.5 3.1-3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="max-w-3xl">
+              <p class="text-[13px] font-semibold text-[#15213a]">断连容错：中控不可达，也不影响已下发的任务</p>
+              <p class="mt-1 text-[12px] leading-6 text-[#6f7d94]">设备按本地缓存的配置继续执行；恢复联网后自动同步最新配置与运行状态。</p>
+            </div>
+          </div>
+          <span class="shrink-0 self-start rounded-full bg-accent-500/100/10 px-3 py-1 text-[11px] font-medium text-accent-600 sm:self-center">本地执行</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="bg-white py-20 sm:py-24">
+      <div class="wrap">
+        <div class="max-w-3xl">
+          <p class="eyebrow">技术架构</p>
+          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
+            成熟技术栈，<span class="text-brand-600">工程化交付</span>
+          </h2>
+          <p class="mt-4 max-w-2xl text-[15px] leading-7 text-[#5f6c82]">
+            不是一次性脚本拼凑。中台、服务、数据与设备执行层清晰分层，由成熟技术栈保障稳定性和扩展性。
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
+          <div class="relative flex flex-col overflow-hidden rounded-[24px] border border-[#dbe5f5] bg-[#f8faff] p-5 sm:p-7">
+            <div class="flex items-center justify-between">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#77839a]">AZ Architecture</p>
+              <span class="inline-flex items-center gap-1.5 text-[10px] text-[#77839a]">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent-500/100"></span>
+                清晰分层
+              </span>
+            </div>
+
+            <div class="mt-5">
+              <div class="arch-node">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#42b883]/10 text-[#2d8f67]">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 4h15L10 16 2.5 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><path d="M6.2 4 10 10.4 13.8 4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+                  </span>
+                  <div>
+                    <p class="text-[13px] font-semibold text-[#07152e]">Vue 3 管理台</p>
+                    <p class="text-[11px] text-[#77839a]">设备 · 账号 · 业务规则 · 授权管理</p>
+                  </div>
+                </div>
+                <span class="rounded-full border border-[#dfe6f3] bg-white px-2 py-0.5 font-mono text-[9px] text-[#8490a5]">WEB</span>
+              </div>
+
+              <div class="arch-link"><span>配置下发 / 状态查看</span></div>
+
+              <div class="arch-node border-brand-200 bg-white shadow-[0_16px_35px_-26px_rgba(36,71,214,0.45)]">
+                <div class="flex items-center gap-3">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6.5h10.5M11.5 3.5l3 3-3 3M16 13.5H5.5M8.5 10.5l-3 3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </span>
+                  <div>
+                    <p class="text-[13px] font-semibold text-[#07152e]">Go 中控与接入服务</p>
+                    <p class="text-[11px] text-[#77839a]">账号管理 · 配置同步 · 状态采集 · 异常通知</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-brand-50 px-2 py-0.5 font-mono text-[9px] text-brand-600">CORE</span>
+              </div>
+
+              <div class="grid gap-3 pt-3 sm:grid-cols-2">
+                <div class="arch-leaf">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f1f5fb] text-[#5b6f91]">
+                      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="5" rx="6" ry="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5" stroke="currentColor" stroke-width="1.4"/><path d="M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5" stroke="currentColor" stroke-width="1.4"/></svg>
+                    </span>
+                    <div>
+                      <p class="text-[12px] font-semibold text-[#15213a]">MySQL</p>
+                      <p class="text-[10px] text-[#77839a]">账号 / 配置 / 授权数据</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="arch-leaf">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-500/100/10 text-accent-600">
+                      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 16h6M10 13v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="m8 8-1.5 1.5L8 11m4-3 1.5 1.5L12 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <div>
+                      <p class="text-[12px] font-semibold text-[#15213a]">Python 执行节点</p>
+                      <p class="text-[10px] text-[#77839a]">设备端自动执行 · 本地缓存</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 grid gap-2 border-t border-[#dbe5f5] pt-4 sm:grid-cols-3 lg:mt-auto">
+              <div v-for="note in architectureNotes" :key="note.title" class="rounded-xl bg-white/75 px-3 py-2.5">
+                <p class="text-[11px] font-semibold text-[#15213a]">{{ note.title }}</p>
+                <p class="mt-0.5 text-[10px] text-[#77839a]">{{ note.desc }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="grid grid-cols-2 gap-3">
+              <div v-for="tech in stack" :key="tech.name" class="rounded-[18px] border border-[#dfe6f3] bg-white p-4 sm:p-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[16px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ tech.name }}</span>
+                  <span class="h-1.5 w-1.5 rounded-full" :class="tech.dot"></span>
+                </div>
+                <p class="mt-2 text-[12px] font-medium text-[#3e4d66]">{{ tech.role }}</p>
+                <p class="mt-1 text-[11px] leading-5 text-[#8490a5]">{{ tech.desc }}</p>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-[18px] border border-[#dfe6f3] bg-[#fbfcff] p-5">
+              <p class="text-[12px] font-semibold text-[#15213a]">工程化能力</p>
+              <ul class="mt-3 space-y-2.5">
+                <li v-for="point in engineeringPoints" :key="point" class="flex items-center gap-2 text-[12px] text-[#5f6c82]">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500"></span>
+                  {{ point }}
+                </li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-4 border-t border-[#e7edf8] pt-4 text-[12px] font-medium">
+                <router-link to="/tech" class="text-brand-600 transition hover:text-brand-700">了解技术接入 →</router-link>
+                <router-link to="/deploy" class="text-brand-600 transition hover:text-brand-700">查看部署方式 →</router-link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Licensing & renewal -->
+    <section class="relative overflow-hidden bg-[#07152e] py-20 text-white sm:py-24">
+      <div class="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[520px] rounded-full bg-accent-500/100/10 blur-3xl" aria-hidden="true"></div>
+      <div class="wrap relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-300">授权与续费</p>
+          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[40px]">
+            续费不用激活码，<br /><span class="text-accent-300">全程在中台完成</span>
+          </h2>
+          <p class="mt-4 max-w-xl text-[15px] leading-7 text-white/65">
+            授权按账号和时长管理，到期只停业务执行，不删号、不登出。续费后自动恢复，无需重新接入。
+          </p>
+
+          <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+            <li v-for="item in renewalPoints" :key="item" class="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent-300" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14" />
+                <path d="m5 8.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="text-[12px] leading-5 text-white/80">{{ item }}</span>
+            </li>
+          </ul>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <router-link to="/pricing" class="btn-light">查看计费规则</router-link>
+            <router-link to="/console" class="btn-dark">打开中台演示 →</router-link>
+          </div>
+        </div>
+
+        <div class="rounded-[24px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur sm:p-7">
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Authorization lifecycle</p>
+            <span class="rounded-full border border-accent-300/25 bg-accent-300/10 px-2.5 py-0.5 text-[10px] text-accent-300">中台统一管理</span>
+          </div>
+
+          <div class="mt-5 space-y-0">
+            <div v-for="(row, index) in lifecycle" :key="row.title" class="relative flex gap-4 pb-5 last:pb-0">
+              <div class="relative flex w-5 shrink-0 justify-center">
+                <span class="mt-1.5 h-2.5 w-2.5 rounded-full ring-4" :class="row.dot"></span>
+                <span v-if="index < lifecycle.length - 1" class="absolute bottom-[-6px] top-4 w-px bg-white/12"></span>
+              </div>
+              <div class="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#0b1e3f]/65 px-4 py-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[13px] font-semibold text-white">{{ row.title }}</p>
+                  <span class="text-[10px]" :class="row.badge">{{ row.tag }}</span>
+                </div>
+                <p class="mt-1 text-[11px] leading-5 text-white/55">{{ row.desc }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Risk & boundary -->
+    <section class="bg-[#f8faff] py-20 sm:py-24">
+      <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="eyebrow">风险与边界</p>
+          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
+            关于封号风险，<br class="hidden sm:block" />先把边界说清楚
+          </h2>
+          <p class="mt-4 max-w-md text-[14px] leading-7 text-[#5f6c82]">
+            自动化工具无法承诺零风险。我们选择把能力、限制与责任边界讲明白，而不是用“绝对安全”做承诺。
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div v-for="item in risks" :key="item.no" class="flex gap-4 rounded-[20px] border border-[#dfe6f3] bg-white p-5 sm:p-6">
+            <span class="font-mono text-[11px] font-semibold text-[#9aa8bf]">{{ item.no }}</span>
+            <div>
+              <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-[#15213a]">{{ item.title }}</h3>
+              <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Pricing -->
-    <section class="bg-[#f8faff] py-20 sm:py-28">
+    <section class="bg-white py-20 sm:py-24">
       <div class="wrap">
         <div class="overflow-hidden rounded-[28px] border border-[#dfe6f3] bg-white shadow-[0_30px_80px_-56px_rgba(36,71,214,0.4)] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
           <div class="relative overflow-hidden bg-[#eef3ff] p-8 text-[#07152e] sm:p-12">
@@ -175,26 +394,26 @@
             <div class="relative">
               <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-600">算一笔账</p>
               <h2 class="mt-4 max-w-md text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[34px]">10 台设备、每台 5 个号，一个月 150 元</h2>
-              <p class="mt-12 font-mono text-[11px] tracking-wide text-[#8490a5]">10 台 × 5 个号 × ¥3</p>
+              <p class="mt-10 font-mono text-[11px] tracking-wide text-[#8490a5]">10 台 × 5 个号 × ¥3</p>
               <div class="mt-3 flex items-end gap-2">
                 <span class="text-[60px] font-semibold leading-none tracking-[-0.05em] text-brand-700 sm:text-[72px]">150</span>
                 <span class="mb-2 text-[13px] text-[#5f6c82]">元 / 月</span>
               </div>
-              <div class="mt-8 space-y-2 border-t border-[#cfd9e8] pt-5 text-[12px] text-[#5f6c82]">
+              <div class="mt-7 space-y-2 border-t border-[#cfd9e8] pt-5 text-[12px] text-[#5f6c82]">
                 <div class="flex items-center justify-between"><span>设备费</span><span class="font-mono text-[#07152e]">0 元</span></div>
                 <div class="flex items-center justify-between"><span>账号费</span><span class="font-mono text-[#07152e]">150 元</span></div>
-                <div class="flex items-center justify-between"><span>设备闲置</span><span class="text-accent-600">不影响费用</span></div>
+                <div class="flex items-center justify-between"><span>续费方式</span><span class="font-medium text-accent-600">中台直接操作</span></div>
               </div>
-              <router-link to="/pricing" class="mt-8 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">用计算器算你的月费 →</router-link>
+              <router-link to="/pricing" class="mt-7 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">用计算器算你的月费 →</router-link>
             </div>
           </div>
 
           <div class="p-8 sm:p-12">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">适用场景</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">费用规则</p>
             <ul class="mt-6 divide-y divide-[#dfe6f3]">
-              <li v-for="scene in scenes" :key="scene.title" class="py-5 first:pt-0 last:pb-0">
-                <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#07152e]">{{ scene.title }}</p>
-                <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ scene.desc }}</p>
+              <li v-for="rule in pricingRules" :key="rule.title" class="py-5 first:pt-0 last:pb-0">
+                <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#07152e]">{{ rule.title }}</p>
+                <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ rule.desc }}</p>
               </li>
             </ul>
           </div>
@@ -202,33 +421,10 @@
       </div>
     </section>
 
-    <!-- Engineering -->
-    <section class="border-t border-[#dfe6f3] bg-white py-14">
-      <div class="wrap grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">For engineers</p>
-          <h2 class="mt-3 text-[22px] font-semibold tracking-[-0.025em] text-[#07152e]">业务与技术分开看，不堆实现细节</h2>
-          <p class="mt-3 max-w-2xl text-[13px] leading-7 text-[#5f6c82]">
-            业务页面只讲能解决什么问题；需要评估部署形态、数据归属、授权边界与监控能力时，再进入独立的技术接入专区。
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2 text-[10px] text-[#77839a]">
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">独立部署</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">多节点扩展</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">数据自持</span>
-            <span class="rounded-md border border-[#dfe6f3] bg-[#f5f8ff] px-2 py-1">离线可用</span>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <router-link to="/tech" class="btn-primary">进入技术接入</router-link>
-          <router-link to="/deploy" class="btn-secondary">查看部署方式</router-link>
-        </div>
-      </div>
-    </section>
-
     <div class="wrap">
       <CtaBand
         title="先按 3 元/号/月 算，再决定规模"
-        desc="告诉我们设备台数与每台账号数，我们给出对应的账号实例数、月费和接入建议。官网不承接下单，开通与续费在管理台完成。"
+        desc="告诉我们设备台数与每台账号数，我们给出对应的账号实例数、月费和接入建议。官网不承接下单，开通与续费都在管理台完成。"
         primary-label="申请试用"
         primary-to="/contact"
         secondary-label="了解计费规则"
@@ -241,52 +437,158 @@
 <script setup lang="ts">
 import CtaBand from '@/components/CtaBand.vue'
 
+const heroPoints = [
+  '¥3 / 号 / 月，设备不计费',
+  '断连不影响已下发任务',
+  '续费无需激活码',
+  '不删号、不登出',
+]
+
 const stats = [
-  { value: '¥3', label: '每个账号 / 月' },
+  { value: '4 类', label: '自动化业务模块' },
+  { value: '¥3', label: '每号 / 月' },
   { value: '¥0', label: '设备授权费' },
-  { value: '6 类', label: '自动化业务模块' },
-  { value: '1 套', label: '管理中台' },
+  { value: '0 个', label: '续费所需激活码' },
 ]
 
-const capabilities = [
+const advantages = [
   {
-    title: '自动生产与交易',
-    desc: '技术中心、工作台、制药台、防具台四部门自动排产；出售、购买支持定时、利润/价格阈值与行情参考，库存与仓库自动统计。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 15V9l3 2V9l3 2V7l3 2V5h3v10H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    title: '按号计费，设备不收费',
+    desc: '设备只是执行载体。加设备不加钱，账号按需增减，团队扩规模时成本依然清晰可控。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5v15M14 6.2c0-1.4-1.6-2.4-4-2.4s-4 1-4 2.6c0 3.8 8 2 8 5.9 0 1.6-1.6 2.7-4 2.7s-4-1.1-4-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
-    title: '异常先通知，不等你发现',
-    desc: '设备在线状态、执行异常、账号异常与授权到期集中监控，触发后按配置的通知渠道提醒。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M6 8a4 4 0 0 1 8 0c0 3 1 4 1.5 4.5H4.5C5 12 6 11 6 8Z" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 15a1.5 1.5 0 0 0 3 0" stroke="currentColor" stroke-width="1.5"/></svg>',
+    title: '配置改一次，全设备同步',
+    desc: '账号、业务规则和模块开关统一在中台维护，自动同步到设备，不用逐台导入脚本或手动改参数。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 6.5h11M12 3.5l3 3-3 3M16 13.5H5M8 10.5l-3 3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
   {
-    title: '独立部署，到期不删号',
-    desc: '支持单机起步与多节点扩展，数据留在自己的环境。授权到期只停执行，账号与配置保留，续费即恢复。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="14" height="5" rx="1.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor"/><circle cx="6.5" cy="13.5" r="1" fill="currentColor"/></svg>',
+    title: '中控断开，业务照常跑',
+    desc: '已下发到设备的配置与任务在本地持续执行。中控暂时连不上，不影响已开始的业务；恢复后自动同步状态。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M5.2 8.4a4.9 4.9 0 0 1 9.4-1.6 3.6 3.6 0 0 1-.5 7.2H6.3a2.8 2.8 0 0 1-1.1-5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.6 15.5 4.8-4.8m0 0h-3.2m3.2 0v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    title: '续费不用激活码，全程中台操作',
+    desc: '授权到期只停止执行，账号与配置原样保留。中台续费后自动恢复，不用重新扫码或逐台处理。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M7 12.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14.2 10.2a2.6 2.6 0 1 1-1.1 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
   },
 ]
 
-const startSteps = [
-  { no: '01', owner: '接入方', title: '申请开通', desc: '提交设备台数、账号数量与业务场景。' },
-  { no: '02', owner: '我方', title: '部署开通', desc: '开通独立管理台与登录地址，交付管理员账号。' },
-  { no: '03', owner: '接入方', title: '配置并申请授权', desc: '登录配置设备、账号与业务模块，提交授权申请。' },
-  { no: '04', owner: '我方', title: '开通授权', desc: '按账号数量开通授权，确认账号有效期。' },
-  { no: '05', owner: '接入方', title: '设备运行', desc: '设备同步配置与授权，开始执行业务。' },
+const flowSteps = [
+  {
+    no: '01',
+    title: '中台配置',
+    desc: '添加设备与账号，勾选需要运行的业务模块，统一下发业务规则。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M6 8h8M6 11.5h5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  },
+  {
+    no: '02',
+    title: '自动同步',
+    desc: '配置与任务同步到设备，设备在本地保存，无需依赖中控实时在线。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    no: '03',
+    title: '本地执行',
+    desc: '设备端独立运行脚本，断连时按本地缓存继续执行，不中断已下发任务。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="m8 7.5-1.5 1.5L8 10.5m4-3 1.5 1.5L12 10.5M7 17h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    no: '04',
+    title: '状态回传',
+    desc: '执行结果、在线状态与异常集中回传中台，触发通知及时处理。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M5 14V9m5 5V5m5 9v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 16.5h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  },
 ]
 
-const scenes = [
-  { title: '多账号运营团队', desc: '一台设备挂多个号，按号结算不会为设备容量多付钱。' },
-  { title: '设备规模持续扩张', desc: '加设备不加授权费，按实际账号数扩展，预算可控。' },
-  { title: '需要长期稳定执行', desc: '到期不删号、离线按同一时间失效，续费即恢复，不用重建环境。' },
+const stack = [
+  { name: 'Python', role: '自动化执行引擎', desc: '设备端本地运行，承载具体业务执行逻辑', dot: 'bg-accent-500/100' },
+  { name: 'Go', role: '中控与接入服务', desc: '负责配置同步、设备接入、状态与异常汇聚', dot: 'bg-brand-500' },
+  { name: 'Vue 3', role: '管理台前端', desc: '可视化配置设备、账号、模块与授权', dot: 'bg-[#42b883]' },
+  { name: 'MySQL', role: '业务数据存储', desc: '账号、配置、授权等核心数据统一持久化', dot: 'bg-[#5b6f91]' },
+]
+
+const architectureNotes = [
+  { title: '本地缓存', desc: '配置在设备端保留' },
+  { title: '断连可跑', desc: '中控不可达不中断' },
+  { title: '恢复对齐', desc: '联网后自动同步' },
+]
+
+const engineeringPoints = [
+  '中台与设备分层，配置统一版本同步',
+  '执行异常与设备状态集中通知',
+  '设备端本地缓存，中控断连仍可执行',
+]
+
+const renewalPoints = [
+  '续费无需激活码，不等待人工发码',
+  '不重新扫码，不逐台修改设备',
+  '到期只停执行，账号与配置保留',
+  '续费后自动恢复，无需重建环境',
+]
+
+const lifecycle = [
+  {
+    title: '授权生效',
+    tag: '运行中',
+    desc: '配置同步到设备，业务按已下发规则执行。',
+    dot: 'bg-accent-400 ring-accent-400/20',
+    badge: 'text-accent-300',
+  },
+  {
+    title: '授权到期',
+    tag: '仅停执行',
+    desc: '停止业务执行，账号、配置与登录状态保留。',
+    dot: 'bg-amber-300 ring-amber-300/20',
+    badge: 'text-amber-200',
+  },
+  {
+    title: '中台续费',
+    tag: '无需激活码',
+    desc: '在中台完成续费，不需要输入或申请激活码。',
+    dot: 'bg-brand-300 ring-brand-300/20',
+    badge: 'text-brand-200',
+  },
+  {
+    title: '自动恢复',
+    tag: '继续运行',
+    desc: '授权恢复后继续执行业务，无需重新接入设备。',
+    dot: 'bg-accent-400 ring-accent-400/20',
+    badge: 'text-accent-300',
+  },
+]
+
+const risks = [
+  {
+    no: '01',
+    title: '客观风险',
+    desc: '游戏规则与检测策略可能调整，任何自动化工具都无法承诺零封号风险。',
+  },
+  {
+    no: '02',
+    title: '使用建议',
+    desc: '建议先小规模验证，合理控制账号使用行为，并遵守游戏服务条款。',
+  },
+  {
+    no: '03',
+    title: '责任边界',
+    desc: 'AZ 不承诺解封或赔偿；我们负责把配置同步、执行稳定与异常提醒做好。',
+  },
+]
+
+const pricingRules = [
+  { title: '按账号计费，设备不计费', desc: '一台设备挂多个号，只按账号数量计费；增加设备不增加授权费用。' },
+  { title: '续费与调整全中台操作', desc: '续费、调整授权时长都在管理台完成，无需激活码，也不需要逐台处理。' },
+  { title: '到期保留账号与配置', desc: '授权到期只停止执行，不删号、不登出，续费后直接恢复运行。' },
 ]
 </script>
 
 <style scoped>
 .hero-bg {
   background:
-    radial-gradient(62% 42% at 50% 0%, rgba(55, 99, 245, 0.14) 0%, rgba(55, 99, 245, 0) 70%),
-    radial-gradient(34% 34% at 84% 18%, rgba(18, 184, 146, 0.08) 0%, rgba(18, 184, 146, 0) 72%),
-    linear-gradient(180deg, #f5f9ff 0%, #ffffff 72%);
+    radial-gradient(62% 42% at 25% 0%, rgba(55, 99, 245, 0.14) 0%, rgba(55, 99, 245, 0) 70%),
+    radial-gradient(34% 34% at 84% 18%, rgba(18, 184, 146, 0.09) 0%, rgba(18, 184, 146, 0) 72%),
+    linear-gradient(180deg, #f5f9ff 0%, #ffffff 78%);
 }
 
 .hero-grid {
@@ -296,8 +598,8 @@ const scenes = [
     linear-gradient(to right, rgba(36, 71, 214, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(36, 71, 214, 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(62% 58% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.55) 52%, transparent 82%);
-  mask-image: radial-gradient(62% 58% at 50% 18%, #000 0%, rgba(0, 0, 0, 0.55) 52%, transparent 82%);
+  -webkit-mask-image: radial-gradient(70% 65% at 40% 25%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 85%);
+  mask-image: radial-gradient(70% 65% at 40% 25%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 85%);
   pointer-events: none;
 }
 
@@ -312,25 +614,13 @@ const scenes = [
   pointer-events: none;
 }
 .hero-beam-a {
-  left: 8%;
+  left: 6%;
 }
 .hero-beam-b {
-  right: 4%;
+  right: 2%;
   width: 26%;
   background: linear-gradient(180deg, rgba(18, 184, 146, 0) 0%, rgba(18, 184, 146, 0.09) 48%, rgba(18, 184, 146, 0) 100%);
   transform: rotate(-20deg);
-}
-
-.hero-flare {
-  position: absolute;
-  left: 50%;
-  bottom: -20%;
-  width: 120%;
-  height: 70%;
-  transform: translateX(-50%);
-  background: radial-gradient(45% 50% at 50% 50%, rgba(55, 99, 245, 0.16) 0%, rgba(55, 99, 245, 0) 70%);
-  filter: blur(70px);
-  pointer-events: none;
 }
 
 .hero-title-fire {
@@ -338,5 +628,61 @@ const scenes = [
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.arch-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #dfe6f3;
+  border-radius: 16px;
+  background: #fff;
+  padding: 14px 16px;
+}
+
+.arch-leaf {
+  border: 1px solid #dfe6f3;
+  border-radius: 14px;
+  background: #fff;
+  padding: 12px 14px;
+}
+
+.arch-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  color: #8490a5;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.arch-link::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, #cfdbf0, #9fbcf6);
+}
+
+.arch-link span {
+  position: relative;
+  border: 1px solid #dfe6f3;
+  border-radius: 999px;
+  background: #f8faff;
+  padding: 2px 8px;
+}
+
+@media (max-width: 640px) {
+  .arch-node {
+    align-items: flex-start;
+  }
+  .arch-node > span {
+    display: none;
+  }
 }
 </style>

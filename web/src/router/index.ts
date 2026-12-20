@@ -5,7 +5,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
-    meta: { title: 'AZ - 三角洲业务自动化管理平台', description: '面向三角洲业务：一个号 3 元/月，设备不按台收费。管理台统一管理设备与账号，自动完成生产、出售、购买、库存与仓库统计，异常通知，授权按账号结算。' },
+    meta: { title: 'AZ - 三角洲多账号自动化中台', description: '一套中台统一管理设备与账号，自动完成角色信息、特勤生产、出售与仓库统计。按号计费、设备不计费，断连仍可运行，续费全中台操作。' },
   },
   {
     path: '/features',
