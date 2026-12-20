@@ -4,7 +4,7 @@
       <div>
         <p class="sg-eyebrow">分机型说明</p>
         <h2 id="sg-title" class="sg-title">先选系统，再选型号，照着步骤做</h2>
-        <p class="sg-sub">目前支持小米与华为两个系统：华为按型号拆到 Mate20，小米按型号拆到 小米8、小米11、红米Note11TPro。没有单独列出的同系统机型，统一使用「默认」步骤。</p>
+        <p class="sg-sub">目前支持小米与华为两个系统：华为按型号拆到 Mate20、nova 6，小米按型号拆到 小米8、小米11、红米Note11TPro。没有单独列出的同系统机型，统一使用「默认」步骤。</p>
       </div>
       <span class="sg-count">2 个系统 · {{ totalModels }} 个型号分组</span>
     </header>
@@ -252,6 +252,18 @@ const systems: GuideSystem[] = [
         key: 'mate20',
         label: 'Mate20',
         summary: '华为 Mate20 已适配，重点是应用启动管理与熄屏网络。',
+        caps: huaweiBaseCaps,
+        phoneSteps: huaweiPhoneSteps,
+        platformSteps: huaweiPlatformSteps,
+        notes: [
+          '息屏会断网：务必打开「休眠时始终保持网络连接」，并把应用启动管理改为「手动管理」。',
+          '华为新账号首次进入游戏会多出现一次过渡页面，脚本已兼容，属正常现象。',
+        ],
+      },
+      {
+        key: 'nova6',
+        label: 'nova 6',
+        summary: '华为 nova 6 已适配，按华为默认步骤配置即可，重点是应用启动管理与熄屏网络。',
         caps: huaweiBaseCaps,
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
