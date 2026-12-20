@@ -20,7 +20,7 @@
             </h1>
 
             <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 把设备、账号与业务规则收进同一套中台，自动完成角色信息、特勤生产、出售与仓库统计。按号计费、断连仍可运行，续费无需激活码。
+              AZ 把设备、账号与业务规则收进同一套中台，自动完成信息、生产、出售与仓库统计。按号计费、断连仍可运行，续费无需激活码。
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">

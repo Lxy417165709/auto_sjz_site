@@ -5,13 +5,13 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
-    meta: { title: 'AZ - 三角洲多账号自动化中台', description: '一套中台统一管理设备与账号，自动完成角色信息、特勤生产、出售与仓库统计。按号计费、设备不计费，断连仍可运行，续费全中台操作。' },
+    meta: { title: 'AZ - 三角洲多账号自动化中台', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。按号计费、设备不计费，断连仍可运行，续费全中台操作。' },
   },
   {
     path: '/features',
     name: 'features',
     component: () => import('@/pages/FeaturesPage.vue'),
-    meta: { title: '业务能力 - AZ', description: '按号收费、统一管理、角色信息、特勤生产、出售与仓库统计、监控通知与到期保留账号，了解 AZ 能解决哪些业务问题。' },
+    meta: { title: '业务能力 - AZ', description: '按号收费、统一管理、信息、生产、出售与仓库统计、监控通知与到期保留账号，了解 AZ 能解决哪些业务问题。' },
   },
   {
     path: '/pricing',

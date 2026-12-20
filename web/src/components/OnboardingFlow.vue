@@ -323,7 +323,7 @@
               <circle cx="96" cy="84" r="4" fill="#35d6b4" />
               <text x="106" y="88" font-size="10.5" font-weight="700" fill="#eef6ff">设备运行中</text>
               <rect x="94" y="104" width="136" height="44" rx="10" fill="#142a48" stroke="#25466e" />
-              <text x="106" y="121" font-size="9.5" fill="#d8e9ff">特勤生产</text>
+              <text x="106" y="121" font-size="9.5" fill="#d8e9ff">生产</text>
               <text x="208" y="121" font-size="8.5" fill="#5eead4">运行</text>
               <rect x="106" y="130" width="108" height="5" rx="2.5" fill="#24415f" />
               <rect x="106" y="130" width="76" height="5" rx="2.5" fill="#4ad7b8" />
@@ -434,7 +434,7 @@ const steps = [
     owner: '网页端',
     tone: 'web',
     title: '配置设备账号与业务模块',
-    desc: '在管理台为设备添加账号，按需启用角色信息、特勤生产、出售与仓库模块，设置规则后同步。',
+    desc: '在管理台为设备添加账号，按需启用信息、生产、出售与仓库模块，设置规则后同步。',
     points: [
       '设备下添加账号，配置账号与分组',
       '勾选需要的业务模块并配置执行规则',
@@ -475,7 +475,7 @@ const steps = [
   },
 ]
 
-const modules = ['角色信息', '特勤生产', '出售', '仓库']
+const modules = ['信息', '生产', '出售', '仓库']
 
 // 示意二维码点阵，仅用于流程插画
 const qrCells = (() => {
