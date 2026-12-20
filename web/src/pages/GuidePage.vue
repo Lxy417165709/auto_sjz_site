@@ -14,7 +14,7 @@
     </PageHero>
 
     <div class="guide-wrap">
-      <nav class="guide-toc" aria-label="本页目录">
+      <nav class="guide-toc" aria-label="目录">
         <div class="guide-toc-head">
           <p class="guide-toc-eyebrow">目录</p>
         </div>

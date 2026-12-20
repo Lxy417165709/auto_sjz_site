@@ -25,7 +25,7 @@
 
       <section>
         <p class="eyebrow">能力清单</p>
-        <h2 class="h2 mt-2">六件事，覆盖日常管理</h2>
+        <h2 class="h2 mt-2">四类业务，一套中台管住</h2>
         <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article v-for="item in capabilities" :key="item.title" class="card flex flex-col">
             <span class="tag w-fit">{{ item.tag }}</span>
@@ -115,15 +115,15 @@ const capabilities = [
   },
   {
     tag: '交易',
-    title: '出售与购买规则可控',
-    desc: '出售支持定时、最低利润、全部或按比例出售；购买支持目标库存、最高单价与定时补货。',
-    points: ['最低利润与出售比例', '目标库存与最高单价', '支持行情参考锚定'],
+    title: '出售规则可控',
+    desc: '出售支持定时、最低利润、全部或按比例出售，并可按行情参考设置价格。',
+    points: ['最低利润与出售比例', '定时或按条件出售', '支持行情参考锚定'],
   },
   {
-    tag: '库存',
-    title: '库存与仓库自动统计',
-    desc: '库存模块按定时盘点指定物品数量，仓库模块读取设备级容量与占用比例，便于发现缺货或堆仓。',
-    points: ['物品数量定时统计', '仓库容量与占比', '配合业务状态快速判断'],
+    tag: '仓库',
+    title: '仓库容量自动统计',
+    desc: '仓库模块读取设备级仓库容量与占用比例，便于发现堆仓或容量不足。',
+    points: ['仓库容量与占用比例', '按设备聚合查看', '配合业务状态快速判断'],
   },
   {
     tag: '保障',

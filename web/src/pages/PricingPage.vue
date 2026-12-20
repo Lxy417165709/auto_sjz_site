@@ -114,7 +114,7 @@
           </div>
 
           <div class="rounded-3xl border border-amber-200 bg-amber-50/60 p-7">
-            <h2 class="text-lg font-semibold text-slate-900">购买前需要确认</h2>
+            <h2 class="text-lg font-semibold text-slate-900">开通前需要确认</h2>
             <ul class="mt-4 space-y-3 text-[13px] leading-6 text-slate-600">
               <li v-for="note in pricing.notes" :key="note">{{ note }}</li>
             </ul>

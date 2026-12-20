@@ -333,7 +333,7 @@
               <rect x="106" y="184" width="108" height="5" rx="2.5" fill="#24415f" />
               <rect x="106" y="184" width="58" height="5" rx="2.5" fill="#6cb8ff" />
               <rect x="94" y="212" width="136" height="44" rx="10" fill="#142a48" stroke="#25466e" />
-              <text x="106" y="229" font-size="9.5" fill="#d8e9ff">库存与仓库</text>
+              <text x="106" y="229" font-size="9.5" fill="#d8e9ff">仓库统计</text>
               <text x="208" y="229" font-size="8.5" fill="#f6c453">同步</text>
               <rect x="106" y="238" width="108" height="5" rx="2.5" fill="#24415f" />
               <rect x="106" y="238" width="90" height="5" rx="2.5" fill="#f4c25f" />
@@ -434,10 +434,10 @@ const steps = [
     owner: '网页端',
     tone: 'web',
     title: '配置设备账号与业务模块',
-    desc: '在管理台为设备添加账号，按需启用角色信息、特勤生产、出售、购买、库存与仓库模块，设置规则后同步。',
+    desc: '在管理台为设备添加账号，按需启用角色信息、特勤生产、出售与仓库模块，设置规则后同步。',
     points: [
       '设备下添加账号，配置账号与分组',
-      '勾选六类业务模块并配置执行规则',
+      '勾选需要的业务模块并配置执行规则',
       '支持单台同步，也支持按分组批量同步',
     ],
     outputLabel: '下发',
@@ -475,7 +475,7 @@ const steps = [
   },
 ]
 
-const modules = ['角色信息', '特勤生产', '出售', '购买', '库存', '仓库']
+const modules = ['角色信息', '特勤生产', '出售', '仓库']
 
 // 示意二维码点阵，仅用于流程插画
 const qrCells = (() => {

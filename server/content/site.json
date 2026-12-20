@@ -1,7 +1,7 @@
 {
   "name": "AZ",
   "tagline": "三角洲业务自动化管理平台",
-  "description": "按账号计费，设备不按台收费。AZ 为三角洲业务提供设备、账号与自动化业务管理：统一配置、批量操作、实时监控与异常通知，让多设备多账号运营更省心。",
+  "description": "按账号计费，设备不按台收费。AZ 为三角洲业务提供设备、账号与自动化业务管理：统一配置、断连仍可运行、实时监控与异常通知，续费全中台操作。",
   "nav": [
     {
       "label": "业务能力",
@@ -29,7 +29,7 @@
     "href": ""
   },
   "secondaryCta": {
-    "label": "管理台演示",
+    "label": "中台演示",
     "href": "/console"
   },
   "contact": {
@@ -54,7 +54,7 @@
           "href": "/guide#middle-platform-flow"
         },
         {
-          "label": "管理台演示",
+          "label": "中台演示",
           "href": "/console"
         },
         {

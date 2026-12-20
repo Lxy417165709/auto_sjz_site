@@ -11,7 +11,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/features',
     name: 'features',
     component: () => import('@/pages/FeaturesPage.vue'),
-    meta: { title: '业务能力 - AZ', description: '按号收费、统一管理、业务自动化、库存与仓库统计、监控通知与到期保留账号，了解 AZ 能解决哪些业务问题。' },
+    meta: { title: '业务能力 - AZ', description: '按号收费、统一管理、角色信息、特勤生产、出售与仓库统计、监控通知与到期保留账号，了解 AZ 能解决哪些业务问题。' },
   },
   {
     path: '/pricing',
@@ -39,7 +39,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/console',
     name: 'console',
     component: () => import('@/pages/ConsolePage.vue'),
-    meta: { title: '管理台演示 - AZ', description: '可交互的 AZ 管理台示意：业务配置（设备、账号、业务模块）与业务状态（在线、执行、异常通知）。' },
+    meta: { title: '中台演示 - AZ', description: '可交互的 AZ 中台示意：业务配置（设备、账号、业务模块）与业务状态（在线、执行、异常通知）。' },
   },
   {
     path: '/deploy',
