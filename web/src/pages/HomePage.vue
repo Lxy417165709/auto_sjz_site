@@ -83,89 +83,18 @@
       </div>
     </section>
 
-    <!-- Hero -->
-    <section class="hero-bg relative overflow-hidden">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-beam hero-beam-a" aria-hidden="true"></div>
-      <div class="hero-beam hero-beam-b" aria-hidden="true"></div>
-
-      <div class="wrap relative pb-16 pt-14 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
-        <div class="grid items-center gap-12 lg:grid-cols-[0.98fr_1.02fr] lg:gap-12">
-          <div class="text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 rounded-full border border-[#c9d8ff] bg-white/85 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.1em] text-brand-700 shadow-[0_8px_24px_-18px_rgba(36,71,214,0.45)] backdrop-blur">
-              <span class="h-1.5 w-1.5 rounded-full bg-brand-500 shadow-[0_0_10px_rgba(55,99,245,0.65)]"></span>
-              三角洲业务自动化 · 工程化中台
-            </div>
-
-            <h1 class="mx-auto mt-6 max-w-[600px] text-[38px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#07152e] sm:text-[52px] lg:mx-0 lg:text-[56px]">
-              多设备多账号<br />
-              <span class="hero-title-fire">一个中台管住</span>
-            </h1>
-
-            <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 将设备、账号与业务规则统一接入同一套中台，采用纯页面操作、不读取内存，自动完成信息、生产、出售与仓库统计；支持水平扩展与离线持续运行，并可在中台统一续期。
-            </p>
-
-          </div>
-
-          <div class="relative mx-auto w-full max-w-[600px]">
-            <div class="pointer-events-none absolute inset-x-10 -bottom-8 h-24 rounded-full bg-[#5c86ff]/25 blur-3xl" aria-hidden="true"></div>
-            <div class="relative overflow-hidden rounded-[20px] border border-[#d7e2f5] bg-white shadow-[0_40px_90px_-42px_rgba(36,71,214,0.42)]">
-              <div class="flex h-10 items-center justify-between border-b border-[#e7edf8] bg-[#fbfcff] px-4">
-                <div class="flex items-center gap-1.5" aria-hidden="true">
-                  <span class="h-2 w-2 rounded-full bg-[#c8d4e7]"></span>
-                  <span class="h-2 w-2 rounded-full bg-[#cfd9eb]"></span>
-                  <span class="h-2 w-2 rounded-full bg-[#e3e9f3]"></span>
-                </div>
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8490a5]">AZ 中台 / 业务状态</p>
-                <span class="inline-flex items-center gap-1.5 text-[10px] text-[#70809a]">
-                  <span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>
-                  演示数据
-                </span>
-              </div>
-              <img
-                src="/console-preview-blue.png"
-                alt="AZ 中台业务状态界面，按设备聚合账号数据"
-                class="block w-full"
-                width="1136"
-                height="568"
-              />
-            </div>
-
-            <div class="absolute -left-3 top-16 hidden items-start gap-2.5 rounded-2xl border border-white/70 bg-white/95 px-3.5 py-3 shadow-[0_20px_45px_-24px_rgba(15,23,42,0.4)] backdrop-blur sm:flex">
-              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-600">
-                <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4.2 6.5a3.8 3.8 0 0 1 7.3-1.2A2.8 2.8 0 0 1 11 10.6H5.1a2.1 2.1 0 0 1-.9-4.1Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                  <path d="m6.2 12.6 3.6-3.6m0 0H7.1m2.7 0v2.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <div>
-                <p class="text-[12px] font-semibold text-[#07152e]">断连仍执行</p>
-                <p class="mt-0.5 text-[10px] text-[#77839a]">本地配置持续运行</p>
-              </div>
-            </div>
-
-            <div class="absolute -bottom-5 right-2 hidden items-center gap-2 rounded-full border border-white/70 bg-white/95 px-4 py-2.5 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.38)] backdrop-blur sm:flex">
-              <span class="h-2 w-2 rounded-full bg-accent-500 shadow-[0_0_8px_rgba(18,184,146,0.8)]"></span>
-              <span class="text-[11px] font-medium text-[#15213a]">配置已同步</span>
-              <span class="text-[10px] text-[#8490a5]">一次修改 · 全设备生效</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Real interface -->
     <section id="home-interface" class="home-section border-y border-[#dfe6f3] bg-[#f8faff] py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-2xl">
             <p class="eyebrow">中台实景</p>
-            <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
-              真实界面，<span class="text-brand-600">不是概念图</span>
+            <h2 class="mt-3 text-[32px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#07152e] sm:text-[44px]">
+              多设备多账号<br />
+              <span class="hero-title-fire">一个中台管住</span>
             </h2>
-            <p class="mt-4 text-[15px] leading-7 text-[#5f6c82]">
-              从业务配置、业务状态到令牌管理，日常操作都在同一套中台完成。
+            <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
+              AZ 将设备、账号与业务规则统一接入同一套中台，采用纯页面操作、不读取内存，自动完成信息、生产、出售与仓库统计；支持水平扩展与离线持续运行，并可在中台统一续期。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开可交互演示 →</router-link>
@@ -661,45 +590,6 @@ const engineeringPoints = [
 </script>
 
 <style scoped>
-.hero-bg {
-  background:
-    radial-gradient(62% 42% at 25% 0%, rgba(55, 99, 245, 0.14) 0%, rgba(55, 99, 245, 0) 70%),
-    radial-gradient(34% 34% at 84% 18%, rgba(18, 184, 146, 0.09) 0%, rgba(18, 184, 146, 0) 72%),
-    linear-gradient(180deg, #f5f9ff 0%, #ffffff 78%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(36, 71, 214, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(36, 71, 214, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(70% 65% at 40% 25%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 85%);
-  mask-image: radial-gradient(70% 65% at 40% 25%, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 85%);
-  pointer-events: none;
-}
-
-.hero-beam {
-  position: absolute;
-  top: -28%;
-  height: 150%;
-  width: 34%;
-  background: linear-gradient(180deg, rgba(55, 99, 245, 0) 0%, rgba(55, 99, 245, 0.12) 45%, rgba(55, 99, 245, 0) 100%);
-  filter: blur(64px);
-  transform: rotate(20deg);
-  pointer-events: none;
-}
-.hero-beam-a {
-  left: 6%;
-}
-.hero-beam-b {
-  right: 2%;
-  width: 26%;
-  background: linear-gradient(180deg, rgba(18, 184, 146, 0) 0%, rgba(18, 184, 146, 0.09) 48%, rgba(18, 184, 146, 0) 100%);
-  transform: rotate(-20deg);
-}
-
 .hero-title-fire {
   background: linear-gradient(100deg, #2447d6 0%, #6f9bff 100%);
   -webkit-background-clip: text;
