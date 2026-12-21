@@ -58,7 +58,7 @@
           <button type="submit" class="btn-primary" :disabled="submitting">
             {{ submitting ? '提交中…' : '提交咨询' }}
           </button>
-          <span class="text-[11px] text-slate-400">提交信息仅用于本次联系，不会用于其他用途。</span>
+          <span class="text-[11px] text-slate-400">提交信息仅用于本次联系，不会用于其它用途。</span>
         </div>
       </form>
 

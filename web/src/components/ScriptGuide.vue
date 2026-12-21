@@ -235,11 +235,11 @@ const systems: GuideSystem[] = [
       },
       {
         key: 'xiaomi-default',
-        label: '其他小米机型',
+        label: '其它小米机型',
         isDefault: true,
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['其他未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。', newAccountNote],
+        notes: ['其它未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。', newAccountNote],
       },
     ],
   },
@@ -271,7 +271,7 @@ const systems: GuideSystem[] = [
       },
       {
         key: 'huawei-default',
-        label: '其他华为机型',
+        label: '其它华为机型',
         isDefault: true,
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,

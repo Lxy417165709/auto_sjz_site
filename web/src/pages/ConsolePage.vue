@@ -343,10 +343,10 @@
                     </svg>
                   </span>
                   <p class="mod-empty-title">还没有账号模块</p>
-                  <p class="mod-empty-desc">添加常用模块，或从其他账号同步已有配置。模块只改执行内容，不影响账号令牌配置。</p>
+                  <p class="mod-empty-desc">添加常用模块，或从其它账号同步已有配置。模块只改执行内容，不影响账号令牌配置。</p>
                   <div class="flex flex-wrap justify-center gap-2">
                     <button type="button" class="el-btn el-btn-primary" @click="openAddModule">+ 添加模块</button>
-                    <button type="button" class="el-btn" @click="syncFromOther">从其他账号同步</button>
+                    <button type="button" class="el-btn" @click="syncFromOther">从其它账号同步</button>
                   </div>
                 </div>
               </section>
@@ -697,7 +697,7 @@
           <p v-if="!availableModules.length" class="py-6 text-center text-[12px] text-slate-400">当前账号已添加全部模块</p>
         </div>
         <div class="modal-foot">
-          <button type="button" class="el-btn" @click="syncFromOther">从其他账号同步</button>
+          <button type="button" class="el-btn" @click="syncFromOther">从其它账号同步</button>
           <button type="button" class="el-btn el-btn-primary" @click="showAddModule = false">完成</button>
         </div>
       </div>

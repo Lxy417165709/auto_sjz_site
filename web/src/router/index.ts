@@ -15,7 +15,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/guide',
     name: 'guide',
     component: () => import('@/pages/GuidePage.vue'),
-    meta: { title: '脚本使用说明', description: '按手机系统和型号查看脚本使用说明：顶部是整体使用大流程，下方按小米、华为及具体型号拆开说明，其他机型使用默认步骤。' },
+    meta: { title: '脚本使用说明', description: '按手机系统和型号查看脚本使用说明：顶部是整体使用大流程，下方按小米、华为及具体型号拆开说明，其它机型使用默认步骤。' },
   },
   {
     path: '/tech',
