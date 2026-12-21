@@ -453,23 +453,11 @@
         </div>
       </div>
     </section>
-
-    <div class="wrap">
-      <CtaBand
-        title="先小规模验证，再逐步扩容"
-        desc="请提供设备台数与单台账号数，我们将给出接入建议与部署方案。官网仅作产品介绍，令牌配置与续期均在管理台完成。"
-        primary-label="申请试用"
-        primary-to="/contact"
-        secondary-label="查看接入流程"
-        secondary-to="/guide"
-      />
-    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import CtaBand from '@/components/CtaBand.vue'
 
 const homeToc = [
   { no: '01', tone: 'blue', href: '#home-advantages', title: '核心优势' },
