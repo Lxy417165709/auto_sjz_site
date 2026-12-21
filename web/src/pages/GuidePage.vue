@@ -37,7 +37,7 @@
       </nav>
 
       <section id="guide-flow" class="guide-section">
-        <BigFlow detail-link="#middle-platform-flow" />
+        <BigFlow />
       </section>
 
       <section id="run-flow" class="guide-section">

@@ -3,8 +3,8 @@
     <div class="bigflow-head">
       <div>
         <p class="bigflow-eyebrow">整体流程</p>
-        <h2 id="bigflow-title" class="bigflow-title">从环境准备到脚本运行，三步走完</h2>
-        <p class="bigflow-sub">首先准备设备运行环境，随后将设备接入管理中台，最终实现脚本自动运行。具体操作请查看下方各子流程。</p>
+        <h2 id="bigflow-title" class="bigflow-title">从设备配置到设备运行，三步走完</h2>
+        <p class="bigflow-sub">设备完成配置后接入管理中台，随后由中台下发配置并驱动设备运行。</p>
       </div>
       <span class="bigflow-count">3 个阶段</span>
     </div>
@@ -12,8 +12,8 @@
     <div class="stage-grid">
       <article class="stage-card is-env">
         <div class="stage-visual">
-          <span class="stage-badge"><b>01</b>环境配置</span>
-          <svg viewBox="0 0 360 220" role="img" aria-label="设备环境配置：关闭防护模式并把三角洲放到桌面">
+          <span class="stage-badge"><b>01</b>设备配置</span>
+          <svg viewBox="0 0 360 220" role="img" aria-label="设备配置：关闭防护模式并把三角洲放到桌面">
             <defs>
               <linearGradient id="bf1-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#eaf9ff" />
@@ -68,17 +68,12 @@
             <g>
               <rect x="228" y="16" width="112" height="26" rx="13" fill="#0b1730" opacity=".94" />
               <circle cx="244" cy="29" r="4" fill="#5eead4" />
-              <text x="253" y="33" font-size="9.5" font-weight="600" fill="#e7f2ff">设备环境就绪</text>
+              <text x="253" y="33" font-size="9.5" font-weight="600" fill="#e7f2ff">设备配置就绪</text>
             </g>
           </svg>
         </div>
         <div class="stage-body">
           <h3 class="stage-title">{{ stages[0].title }}</h3>
-          <p class="stage-desc">{{ stages[0].desc }}</p>
-          <div class="stage-chips">
-            <span v-for="item in stages[0].items" :key="item">{{ item }}</span>
-          </div>
-          <div class="stage-foot">设备端准备</div>
         </div>
       </article>
 
@@ -151,13 +146,6 @@
         </div>
         <div class="stage-body">
           <h3 class="stage-title">{{ stages[1].title }}</h3>
-          <p class="stage-desc">{{ stages[1].desc }}</p>
-          <div class="stage-chips">
-            <span v-for="item in stages[1].items" :key="item">{{ item }}</span>
-          </div>
-          <div class="stage-foot">
-            <a :href="detailLink">查看中台接入详细流程 ↓</a>
-          </div>
         </div>
       </article>
 
@@ -165,8 +153,8 @@
 
       <article class="stage-card is-run">
         <div class="stage-visual">
-          <span class="stage-badge"><b>03</b>脚本运行</span>
-          <svg viewBox="0 0 360 220" role="img" aria-label="脚本运行：配置下发后脚本自动执行并回传状态">
+          <span class="stage-badge"><b>03</b>设备运行</span>
+          <svg viewBox="0 0 360 220" role="img" aria-label="设备运行：配置下发后自动执行并回传状态">
             <defs>
               <linearGradient id="bf3-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#0b1830" />
@@ -193,7 +181,7 @@
               <circle cx="46" cy="64" r="4" fill="#ff6b6b" />
               <circle cx="60" cy="64" r="4" fill="#ffc857" />
               <circle cx="74" cy="64" r="4" fill="#45c78b" />
-              <text x="92" y="68" font-size="10" font-weight="600" fill="#a9c6e8">脚本运行</text>
+              <text x="92" y="68" font-size="10" font-weight="600" fill="#a9c6e8">设备运行</text>
               <circle cx="248" cy="64" r="12" fill="#1fa97a" opacity=".2" />
               <circle cx="248" cy="64" r="8" fill="#27c38c" />
               <path d="M245.5 60.8l6.2 3.2-6.2 3.2v-6.4Z" fill="#ffffff" />
@@ -222,17 +210,12 @@
             <g>
               <rect x="220" y="16" width="118" height="26" rx="13" fill="#e8f8f1" opacity=".96" />
               <circle cx="236" cy="29" r="4" fill="#1fa97a" />
-              <text x="245" y="33" font-size="9.5" font-weight="700" fill="#0b6b50">脚本自动运行中</text>
+              <text x="245" y="33" font-size="9.5" font-weight="700" fill="#0b6b50">设备运行中</text>
             </g>
           </svg>
         </div>
         <div class="stage-body">
           <h3 class="stage-title">{{ stages[2].title }}</h3>
-          <p class="stage-desc">{{ stages[2].desc }}</p>
-          <div class="stage-chips">
-            <span v-for="item in stages[2].items" :key="item">{{ item }}</span>
-          </div>
-          <div class="stage-foot">设备端执行 · 中台可见</div>
         </div>
       </article>
     </div>
@@ -240,26 +223,10 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{ detailLink?: string }>(), {
-  detailLink: '#middle-platform-flow',
-})
-
 const stages = [
-  {
-    title: '准备好设备环境',
-    desc: '先在手机上关闭防护模式、把三角洲放到桌面，再配置脚本平台与权限，最后输入小程序码启动程序。',
-    items: ['手机配置', '三角洲放到桌面', '脚本平台配置', '小程序码启动'],
-  },
-  {
-    title: '把设备接入中台',
-    desc: '通过扫码把设备接入管理中台，在网页端完成放行与账号令牌。',
-    items: ['扫码接入', '网页端放行', '账号令牌'],
-  },
-  {
-    title: '配置下发，脚本运行',
-    desc: '中台配置自动同步到设备，脚本开始执行，运行状态与异常持续回传。',
-    items: ['配置自动同步', '脚本自动执行', '状态与异常回传'],
-  },
+  { title: '准备好设备环境' },
+  { title: '把设备接入中台' },
+  { title: '配置下发，设备运行' },
 ]
 </script>
 
@@ -415,42 +382,6 @@ const stages = [
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;
-}
-.stage-desc {
-  margin-top: 8px;
-  color: #5f6c82;
-  font-size: 12.5px;
-  line-height: 1.75;
-}
-.stage-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-}
-.stage-chips span {
-  border: 1px solid color-mix(in srgb, var(--stage-accent) 22%, #ffffff);
-  border-radius: 999px;
-  background: var(--stage-soft);
-  color: color-mix(in srgb, var(--stage-accent) 82%, #07152e);
-  padding: 4px 9px;
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-.stage-foot {
-  margin-top: auto;
-  padding-top: 16px;
-  color: #8a95a8;
-  font-size: 11px;
-  font-weight: 600;
-}
-.stage-foot a {
-  color: var(--stage-accent);
-  text-decoration: none;
-}
-.stage-foot a:hover {
-  text-decoration: underline;
 }
 @media (max-width: 960px) {
   .bigflow {
