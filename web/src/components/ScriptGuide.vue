@@ -52,12 +52,6 @@
         <article class="sg-panel" role="tabpanel" :aria-label="`${activeSystem.label} ${activeModel.label}`">
           <header class="sg-panel-head">
             <div class="sg-panel-id">
-              <div class="sg-badges">
-                <span class="sg-badge is-system" :class="`is-${activeSystem.key}`">{{ activeSystem.label }}</span>
-                <span class="sg-badge" :class="activeModel.isDefault ? 'is-default' : 'is-ready'">
-                  {{ activeModel.isDefault ? '默认步骤' : '已适配' }}
-                </span>
-              </div>
               <h3 class="sg-model-title">{{ activeModel.label }}</h3>
             </div>
           </header>
@@ -548,38 +542,8 @@ const selectSystem = (key: GuideSystem['key']) => {
   min-width: 0;
   flex: 1 1 320px;
 }
-.sg-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.sg-badge {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 1.5;
-}
-.sg-badge.is-system.is-xiaomi {
-  background: #fff3e8;
-  color: #c05a17;
-}
-.sg-badge.is-system.is-huawei {
-  background: #fff0ee;
-  color: #b03528;
-}
-.sg-badge.is-ready {
-  background: #e6f8f0;
-  color: #0d7f65;
-}
-.sg-badge.is-default {
-  background: #eef2fa;
-  color: #64738d;
-}
 .sg-model-title {
-  margin-top: 10px;
+  margin-top: 0;
   color: #07152e;
   font-size: 22px;
   font-weight: 700;
