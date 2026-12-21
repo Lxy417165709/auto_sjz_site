@@ -5,7 +5,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
-    meta: { title: 'AZ - 三角洲多账号自动化中台', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。按号计费、设备不计费，断连仍可运行，续费全中台操作。' },
+    meta: { title: '业务介绍 - AZ', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。按号计费、设备不计费，断连仍可运行，续费全中台操作。' },
   },
   {
     path: '/features',

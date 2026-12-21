@@ -16,26 +16,38 @@
           :key="item.href"
           :to="item.href"
           class="nav-link"
-          active-class="nav-link-active"
+          :class="{ 'nav-link-active': isActive(item.href) }"
         >
           {{ item.label }}
         </router-link>
       </nav>
 
-      <button
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d8e2f0] bg-white/70 text-[#4b5563] lg:hidden"
-        :aria-expanded="open"
-        aria-controls="mobile-nav"
-        aria-label="打开菜单"
-        @click="open = !open"
-      >
-        <svg v-if="!open" class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-        <svg v-else class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-      </button>
+      <div class="ml-auto flex items-center gap-2 lg:ml-0">
+        <router-link :to="secondary.href" class="demo-cta hidden sm:inline-flex" aria-label="打开中台演示">
+          <span class="demo-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none"><path d="M4.1 2.7 9 6l-4.9 3.3V2.7Z" fill="currentColor" /></svg>
+          </span>
+          <span>{{ secondary.label }}</span>
+          <svg class="demo-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8h9M8.8 4.2 12.6 8l-3.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </router-link>
+
+        <button
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d8e2f0] bg-white/70 text-[#4b5563] transition hover:border-brand-300 hover:text-brand-700 lg:hidden"
+          :aria-expanded="open"
+          aria-controls="mobile-nav"
+          aria-label="打开菜单"
+          @click="open = !open"
+        >
+          <svg v-if="!open" class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <svg v-else class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div v-if="open" id="mobile-nav" class="border-t border-[#e5eaf2] bg-white/95 backdrop-blur-xl lg:hidden">
@@ -46,7 +58,7 @@
           :key="item.href"
           :to="item.href"
           class="rounded-xl px-3 py-2.5 text-sm text-[#4c5d78] hover:bg-[#eef5ff]"
-          active-class="bg-[#eaf3ff] text-brand-700"
+          :class="{ 'bg-[#eaf3ff] font-medium text-brand-700': isActive(item.href) }"
         >
           {{ item.label }}
         </router-link>
@@ -59,7 +71,15 @@
           <span class="text-xs text-[#8490a5]">技术概览 / 部署方式</span>
         </router-link>
         <div class="mt-2 flex flex-col gap-2 border-t border-[#e7edf8] pt-3">
-          <router-link :to="secondary.href" class="btn-dark w-full">{{ secondary.label }}</router-link>
+          <router-link :to="secondary.href" class="demo-cta justify-center">
+            <span class="demo-cta-icon" aria-hidden="true">
+              <svg viewBox="0 0 12 12" fill="none"><path d="M4.1 2.7 9 6l-4.9 3.3V2.7Z" fill="currentColor" /></svg>
+            </span>
+            <span>{{ secondary.label }}</span>
+            <svg class="demo-cta-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8h9M8.8 4.2 12.6 8l-3.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </router-link>
           <a :href="managerLink" class="btn-primary w-full" rel="noopener">{{ cta.label }}</a>
         </div>
       </div>
@@ -78,9 +98,8 @@ const route = useRoute()
 const open = ref(false)
 
 const fallbackNav: NavItem[] = [
-  { label: '业务能力', href: '/features' },
+  { label: '业务介绍', href: '/' },
   { label: '开始使用', href: '/guide' },
-  { label: '中台演示', href: '/console' },
   { label: '计费方案', href: '/pricing' },
   { label: '常见问题', href: '/faq' },
 ]
@@ -89,6 +108,11 @@ const nav = computed<NavItem[]>(() => siteState.data?.site.nav ?? fallbackNav)
 const cta = computed<LinkItem>(() => siteState.data?.site.cta ?? { label: '登录 / 购买', href: '' })
 const secondary = computed<LinkItem>(() => siteState.data?.site.secondaryCta ?? { label: '中台演示', href: '/console' })
 const managerLink = computed(() => managerEntry())
+
+// 首页 tab 需要精确匹配，避免访问其他页面时也高亮「业务介绍」
+function isActive(href: string): boolean {
+  return route.path === href.split('#')[0] && (href.includes('#') ? route.hash === '#' + href.split('#')[1] : true)
+}
 
 watch(() => route.fullPath, () => { open.value = false })
 void loadSite()
@@ -155,6 +179,66 @@ void loadSite()
   font-weight: 600;
   white-space: nowrap;
 }
+.demo-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px 0 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: linear-gradient(103deg, #1d5fd8 0%, #2f6bff 42%, #3b8cff 72%, #1aa88a 132%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 9px 22px -12px rgba(47, 107, 255, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.demo-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.26) 48%, transparent 68%);
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+}
+.demo-cta:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.08) brightness(1.03);
+  box-shadow: 0 13px 26px -12px rgba(47, 107, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.demo-cta:hover::before { transform: translateX(110%); }
+.demo-cta:focus-visible {
+  outline: 2px solid #79bbff;
+  outline-offset: 2px;
+}
+.demo-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.demo-cta-icon svg { width: 10px; height: 10px; margin-left: 1px; }
+.demo-cta-arrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0.86;
+  transition: transform 0.2s ease;
+}
+.demo-cta:hover .demo-cta-arrow { transform: translateX(2px); }
+@media (max-width: 420px) {
+  .brand-ad { padding-right: 5px; }
+}
+
 @keyframes topbar-sheen {
   0%, 62% { transform: translateX(-100%); }
   82%, 100% { transform: translateX(100%); }
