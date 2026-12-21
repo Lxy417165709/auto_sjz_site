@@ -76,9 +76,9 @@
                 <li v-for="(step, index) in activeModel.phoneSteps" :key="step.title" class="sg-step">
                   <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
                   <div class="sg-step-body">
-                    <p class="sg-step-title">{{ step.title }}</p>
+                    <p class="sg-step-title"><UiKeyText :text="step.title" /></p>
                     <p class="sg-step-detail">
-                      {{ step.detail }}
+                      <UiKeyText :text="step.detail" />
                       <a v-if="step.href" class="sg-step-link" :href="step.href" target="_blank" rel="noopener">{{ step.linkLabel || '打开链接' }} ↗</a>
                     </p>
                   </div>
@@ -99,9 +99,9 @@
                 <li v-for="(step, index) in activeModel.platformSteps" :key="step.title" class="sg-step">
                   <span class="sg-step-no">{{ String(index + 1).padStart(2, '0') }}</span>
                   <div class="sg-step-body">
-                    <p class="sg-step-title">{{ step.title }}</p>
+                    <p class="sg-step-title"><UiKeyText :text="step.title" /></p>
                     <p class="sg-step-detail">
-                      {{ step.detail }}
+                      <UiKeyText :text="step.detail" />
                       <a v-if="step.href" class="sg-step-link" :href="step.href" target="_blank" rel="noopener">{{ step.linkLabel || '打开链接' }} ↗</a>
                     </p>
                   </div>
@@ -113,7 +113,7 @@
           <div v-if="activeModel.notes.length" class="sg-notes">
             <p class="sg-notes-title">注意事项</p>
             <ul class="sg-notes-list">
-              <li v-for="note in activeModel.notes" :key="note">{{ note }}</li>
+              <li v-for="note in activeModel.notes" :key="note"><UiKeyText :text="note" /></li>
             </ul>
           </div>
         </article>
@@ -126,6 +126,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import UiKeyText from './UiKeyText.vue'
 
 interface GuideStep {
   title: string

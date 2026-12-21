@@ -62,19 +62,19 @@
             <div v-for="section in doc.sections" :key="section.heading" class="mt-6">
               <h3 class="text-sm font-semibold text-[#07152e]">{{ section.heading }}</h3>
               <div class="prose-doc mt-2">
-                <p v-for="p in section.paragraphs" :key="p">{{ p }}</p>
+                <p v-for="p in section.paragraphs" :key="p"><UiKeyText :text="p" /></p>
                 <ul v-if="section.bullets?.length">
-                  <li v-for="b in section.bullets" :key="b">{{ b }}</li>
+                  <li v-for="b in section.bullets" :key="b"><UiKeyText :text="b" /></li>
                 </ul>
               </div>
               <ol v-if="section.steps?.length" class="doc-steps">
                 <li v-for="(step, stepIndex) in section.steps" :key="step.title" class="doc-step">
                   <span class="doc-step-no">{{ stepIndex + 1 }}</span>
                   <div class="min-w-0">
-                    <p class="doc-step-title">{{ step.title }}</p>
+                    <p class="doc-step-title"><UiKeyText :text="step.title" /></p>
                     <ul class="doc-step-items">
                       <li v-for="item in step.items" :key="item.text">
-                        {{ item.text }}
+                        <UiKeyText :text="item.text" />
                         <a v-if="item.href" :href="item.href" target="_blank" rel="noopener" class="doc-step-link">
                           {{ item.linkLabel || '打开链接' }} ↗
                         </a>
@@ -88,7 +88,7 @@
                   <a :href="fig.src" target="_blank" rel="noopener" :title="fig.alt">
                     <img :src="fig.src" :alt="fig.alt" :width="fig.width" :height="fig.height" decoding="async" />
                   </a>
-                  <figcaption>{{ fig.caption }}</figcaption>
+                  <figcaption><UiKeyText :text="fig.caption" /></figcaption>
                 </figure>
               </div>
             </div>
@@ -112,6 +112,7 @@
 import { computed } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 import CtaBand from '@/components/CtaBand.vue'
+import UiKeyText from '@/components/UiKeyText.vue'
 import { loadSite, siteState } from '@/lib/site'
 
 const docs = computed(() => siteState.data?.docs ?? [])

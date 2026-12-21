@@ -365,9 +365,9 @@
             <span class="story-owner" :class="`is-${step.tone}`">{{ step.owner }}</span>
           </div>
           <h3 class="story-title">{{ step.title }}</h3>
-          <p class="story-desc">{{ step.desc }}</p>
+          <p class="story-desc"><UiKeyText :text="step.desc" /></p>
           <ul class="story-points">
-            <li v-for="point in step.points" :key="point">{{ point }}</li>
+            <li v-for="point in step.points" :key="point"><UiKeyText :text="point" /></li>
           </ul>
           <div class="story-output">
             <span>{{ step.outputLabel }}</span>
@@ -381,6 +381,7 @@
 </template>
 
 <script setup lang="ts">
+import UiKeyText from './UiKeyText.vue'
 const steps = [
   {
     no: '01',
