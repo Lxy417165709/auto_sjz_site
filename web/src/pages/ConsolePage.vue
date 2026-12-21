@@ -167,10 +167,6 @@
                       <template v-if="m.key === 'profile'">
                         <div class="pf-top">
                           <div class="pf-cell">
-                            <span class="pf-label">角色名</span>
-                            <b class="pf-value">{{ accountView.charName }}</b>
-                          </div>
-                          <div class="pf-cell center">
                             <span class="pf-label">段位</span>
                             <b class="pf-value brand">{{ accountView.rank }}</b>
                           </div>
@@ -187,10 +183,6 @@
                           <div class="pf-cell">
                             <span class="pf-label">总资产</span>
                             <b class="pf-num warning">{{ fmtNum(accountView.assets) }} M</b>
-                          </div>
-                          <div class="pf-cell">
-                            <span class="pf-label">仓库占比</span>
-                            <b class="pf-num">{{ accountView.ratio }}%</b>
                           </div>
                         </div>
                       </template>
@@ -533,11 +525,11 @@
               <div class="table-scroll cm-account-table">
                 <table class="biz-table ungrouped-table">
                   <colgroup>
-                    <col style="width: 24px" /><col style="width: 100px" /><col style="width: 52px" /><col style="width: 100px" /><col style="width: 42px" /><col style="width: 64px" /><col style="width: 76px" /><col style="width: 50px" /><col style="width: 60px" /><col style="width: 82px" /><col style="width: 82px" /><col style="width: 78px" /><col style="width: 96px" /><col style="width: 168px" />
+                    <col style="width: 24px" /><col style="width: 100px" /><col style="width: 52px" /><col style="width: 100px" /><col style="width: 42px" /><col style="width: 64px" /><col style="width: 50px" /><col style="width: 60px" /><col style="width: 82px" /><col style="width: 82px" /><col style="width: 78px" /><col style="width: 96px" /><col style="width: 168px" />
                   </colgroup>
                   <thead>
                     <tr>
-                      <th></th><th>设备</th><th>账号类型</th><th>账号</th><th>序号</th><th>状态</th><th>角色名</th>
+                      <th></th><th>设备</th><th>账号类型</th><th>账号</th><th>序号</th><th>状态</th>
                       <th><button type="button" class="th-sort" @click="setSort('level')">等级 <i>{{ sortMark('level') }}</i></button></th>
                       <th>段位</th>
                       <th><button type="button" class="th-sort" @click="setSort('havoc')">哈夫币(M) <i>{{ sortMark('havoc') }}</i></button></th>
@@ -555,7 +547,6 @@
                         <td class="mono">{{ displayAccount(account) }}</td>
                         <td class="muted">{{ String(account.seq).padStart(2, '0') }}</td>
                         <td><span class="status-dot" :class="accountStatusClass(account.status)"></span>{{ account.status }}</td>
-                        <td>{{ account.charName }}</td>
                         <td>Lv.{{ account.level }}</td>
                         <td>{{ account.rank }}</td>
                         <td class="num">{{ fmtNum(account.havoc) }}</td>
@@ -574,7 +565,7 @@
                         </td>
                       </tr>
                       <tr v-if="isRowExpanded(account.id)" class="expand-row">
-                        <td colspan="14">
+                        <td colspan="13">
                           <div class="expand-inner">
                             <span class="text-[11px] font-semibold text-slate-500">生产物品</span>
                             <span v-for="(p, pi) in account.produce" :key="pi" class="produce-chip" :class="{ done: p.status === '已完成' }">
@@ -649,7 +640,7 @@
       </div>
 
       <p class="mt-4 text-[12px] leading-6 text-slate-400">
-        界面按 AZ 管理台的业务配置、业务状态与业务趋势三屏还原，账号、角色与数值均为演示数据；页面操作仅在本地生效，不会写入真实管理台。
+        界面按 AZ 管理台的业务配置、业务状态与业务趋势三屏还原，账号与数值均为演示数据；页面操作仅在本地生效，不会写入真实管理台。
       </p>
     </div>
 
@@ -799,7 +790,6 @@ interface Account {
   seq: number
   enabled: boolean
   status: AccountStatus
-  charName: string
   level: number
   rank: string
   havoc: number
@@ -853,7 +843,7 @@ function refresh() {
 }
 
 const moduleMeta: Record<ModuleKey, { label: string; desc: string; priority: number }> = {
-  profile: { label: '信息', desc: '角色名、等级、段位与资产采集', priority: 10 },
+  profile: { label: '信息', desc: '段位、等级与资产采集', priority: 10 },
   afk: { label: '挂机', desc: '自动对局、冷却与执行时段', priority: 120 },
   produce: { label: '生产', desc: '特勤部门产物与制造队列', priority: 80 },
   sell: { label: '出售', desc: '集市上架与最低门槛控制', priority: 60 },
@@ -931,18 +921,18 @@ const devices = reactive<Device[]>([
     id: 'd1', key: 'my_device1', name: 'my_device1', group: '门店 A', enabled: true, online: true, heartbeatSec: 8, approval: 'approved',
     meta: { os: 'Android 14', model: '小米 14', version: 'v1.0.0(3f8a21c)', battery: 86, charging: true, temp: 31, memory: 62, disk: 71 },
     accounts: [
-      makeAccount({ id: 'a1', deviceId: 'd1', type: 'QQ', account: '124578963', seq: 1, enabled: true, status: '运行中', charName: '林深', level: 62, rank: '钻石Ⅱ', havoc: 428.6, assets: 1286.3, ratio: 62, updated: '11-20 14:32', license: '有效', expire: '2026-12-05 18:00' }, ['profile', 'produce', 'sell', 'warehouse']),
-      makeAccount({ id: 'a2', deviceId: 'd1', type: '微信', account: 'wxid_lxy8821', seq: 2, enabled: true, status: '运行中', charName: '陈默', level: 58, rank: '铂金Ⅰ', havoc: 312.4, assets: 942.8, ratio: 48, updated: '11-20 14:28', license: '即将到期', expire: '2026-11-23 12:00' }, ['profile', 'produce', 'sell']),
-      makeAccount({ id: 'a3', deviceId: 'd1', type: 'QQ', account: '369258147', seq: 3, enabled: false, status: '已停用', charName: '周野', level: 41, rank: '黄金Ⅲ', havoc: 88.2, assets: 265.9, ratio: 31, updated: '11-19 22:10', license: '已到期', expire: '2026-11-18 09:00' }, ['profile']),
+      makeAccount({ id: 'a1', deviceId: 'd1', type: 'QQ', account: '124578963', seq: 1, enabled: true, status: '运行中', level: 62, rank: '钻石Ⅱ', havoc: 428.6, assets: 1286.3, ratio: 62, updated: '11-20 14:32', license: '有效', expire: '2026-12-05 18:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'a2', deviceId: 'd1', type: '微信', account: 'wxid_lxy8821', seq: 2, enabled: true, status: '运行中', level: 58, rank: '铂金Ⅰ', havoc: 312.4, assets: 942.8, ratio: 48, updated: '11-20 14:28', license: '即将到期', expire: '2026-11-23 12:00' }, ['profile', 'produce', 'sell']),
+      makeAccount({ id: 'a3', deviceId: 'd1', type: 'QQ', account: '369258147', seq: 3, enabled: false, status: '已停用', level: 41, rank: '黄金Ⅲ', havoc: 88.2, assets: 265.9, ratio: 31, updated: '11-19 22:10', license: '已到期', expire: '2026-11-18 09:00' }, ['profile']),
     ],
   },
   {
     id: 'd2', key: 'my_device2', name: 'my_device2', group: '门店 A', enabled: true, online: true, heartbeatSec: 34, approval: 'approved',
     meta: { os: 'Android 13', model: 'Redmi K70', version: 'v1.0.0(3f8a21c)', battery: 72, charging: false, temp: 34, memory: 71, disk: 64 },
     accounts: [
-      makeAccount({ id: 'b1', deviceId: 'd2', type: 'QQ', account: '741852963', seq: 1, enabled: true, status: '空闲', charName: '苏晚', level: 66, rank: '钻石Ⅰ', havoc: 501.2, assets: 1533.6, ratio: 70, updated: '11-20 14:31', license: '即将到期', expire: '2026-11-22 20:00' }, ['profile', 'produce', 'sell', 'warehouse']),
-      makeAccount({ id: 'b2', deviceId: 'd2', type: '微信', account: 'wxid_sjz_009', seq: 2, enabled: true, status: '运行中', charName: '陆行', level: 55, rank: '铂金Ⅱ', havoc: 288.3, assets: 864.2, ratio: 45, updated: '11-20 14:20', license: '有效', expire: '2026-12-11 10:00' }, ['profile', 'produce']),
-      makeAccount({ id: 'b3', deviceId: 'd2', type: 'QQ', account: '159357486', seq: 3, enabled: true, status: '异常', charName: '江屿', level: 49, rank: '铂金Ⅲ', havoc: 196.7, assets: 602.5, ratio: 52, updated: '11-20 13:58', license: '有效', expire: '2026-12-18 15:00' }, ['profile', 'sell']),
+      makeAccount({ id: 'b1', deviceId: 'd2', type: 'QQ', account: '741852963', seq: 1, enabled: true, status: '空闲', level: 66, rank: '钻石Ⅰ', havoc: 501.2, assets: 1533.6, ratio: 70, updated: '11-20 14:31', license: '即将到期', expire: '2026-11-22 20:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'b2', deviceId: 'd2', type: '微信', account: 'wxid_sjz_009', seq: 2, enabled: true, status: '运行中', level: 55, rank: '铂金Ⅱ', havoc: 288.3, assets: 864.2, ratio: 45, updated: '11-20 14:20', license: '有效', expire: '2026-12-11 10:00' }, ['profile', 'produce']),
+      makeAccount({ id: 'b3', deviceId: 'd2', type: 'QQ', account: '159357486', seq: 3, enabled: true, status: '异常', level: 49, rank: '铂金Ⅲ', havoc: 196.7, assets: 602.5, ratio: 52, updated: '11-20 13:58', license: '有效', expire: '2026-12-18 15:00' }, ['profile', 'sell']),
     ],
   },
   {
@@ -954,18 +944,18 @@ const devices = reactive<Device[]>([
     id: 'd4', key: 'my_device4', name: 'my_device4', group: '门店 B', enabled: true, online: true, heartbeatSec: 12, approval: 'approved',
     meta: { os: 'Android 14', model: '小米 14 Pro', version: 'v1.0.0(9b2ce71)', battery: 94, charging: true, temp: 29, memory: 54, disk: 58 },
     accounts: [
-      makeAccount({ id: 'c1', deviceId: 'd4', type: 'QQ', account: '852741963', seq: 1, enabled: true, status: '运行中', charName: '顾北', level: 60, rank: '钻石Ⅲ', havoc: 402.1, assets: 1198.4, ratio: 58, updated: '11-20 14:33', license: '有效', expire: '2026-12-02 09:00' }, ['profile', 'produce', 'sell', 'warehouse']),
-      makeAccount({ id: 'c2', deviceId: 'd4', type: '微信', account: 'wxid_blue77', seq: 2, enabled: true, status: '运行中', charName: '沈知', level: 57, rank: '铂金Ⅰ', havoc: 276.9, assets: 812.7, ratio: 41, updated: '11-20 14:27', license: '有效', expire: '2026-12-09 17:00' }, ['profile', 'produce']),
-      makeAccount({ id: 'c3', deviceId: 'd4', type: 'QQ', account: '963852741', seq: 3, enabled: false, status: '已停用', charName: '韩川', level: 38, rank: '黄金Ⅱ', havoc: 61.5, assets: 188.3, ratio: 27, updated: '11-19 18:45', license: '已到期', expire: '2026-11-19 10:00' }, ['profile']),
+      makeAccount({ id: 'c1', deviceId: 'd4', type: 'QQ', account: '852741963', seq: 1, enabled: true, status: '运行中', level: 60, rank: '钻石Ⅲ', havoc: 402.1, assets: 1198.4, ratio: 58, updated: '11-20 14:33', license: '有效', expire: '2026-12-02 09:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'c2', deviceId: 'd4', type: '微信', account: 'wxid_blue77', seq: 2, enabled: true, status: '运行中', level: 57, rank: '铂金Ⅰ', havoc: 276.9, assets: 812.7, ratio: 41, updated: '11-20 14:27', license: '有效', expire: '2026-12-09 17:00' }, ['profile', 'produce']),
+      makeAccount({ id: 'c3', deviceId: 'd4', type: 'QQ', account: '963852741', seq: 3, enabled: false, status: '已停用', level: 38, rank: '黄金Ⅱ', havoc: 61.5, assets: 188.3, ratio: 27, updated: '11-19 18:45', license: '已到期', expire: '2026-11-19 10:00' }, ['profile']),
     ],
   },
   {
     id: 'd5', key: 'my_device5', name: 'my_device5', group: '测试组', enabled: true, online: false, heartbeatSec: 128, approval: 'approved',
     meta: { os: 'Android 13', model: '真我 GT5', version: 'v1.0.0(3f8a21c)', battery: 41, charging: false, temp: 36, memory: 78, disk: 83 },
     accounts: [
-      makeAccount({ id: 'e1', deviceId: 'd5', type: 'QQ', account: '321654987', seq: 1, enabled: true, status: '运行中', charName: '许星河', level: 64, rank: '钻石Ⅱ', havoc: 455.8, assets: 1362.9, ratio: 66, updated: '11-20 14:05', license: '有效', expire: '2026-12-15 12:00' }, ['profile', 'produce', 'sell', 'warehouse']),
-      makeAccount({ id: 'e2', deviceId: 'd5', type: '微信', account: 'wxid_test01', seq: 2, enabled: true, status: '空闲', charName: '叶青', level: 52, rank: '铂金Ⅲ', havoc: 231.4, assets: 704.8, ratio: 39, updated: '11-20 14:02', license: '即将到期', expire: '2026-11-24 08:00' }, ['profile', 'produce']),
-      makeAccount({ id: 'e3', deviceId: 'd5', type: 'QQ', account: '654987321', seq: 3, enabled: true, status: '运行中', charName: '温言', level: 59, rank: '钻石Ⅳ', havoc: 366.2, assets: 1089.5, ratio: 54, updated: '11-20 14:12', license: '有效', expire: '2026-12-20 16:00' }, ['profile', 'produce', 'sell']),
+      makeAccount({ id: 'e1', deviceId: 'd5', type: 'QQ', account: '321654987', seq: 1, enabled: true, status: '运行中', level: 64, rank: '钻石Ⅱ', havoc: 455.8, assets: 1362.9, ratio: 66, updated: '11-20 14:05', license: '有效', expire: '2026-12-15 12:00' }, ['profile', 'produce', 'sell', 'warehouse']),
+      makeAccount({ id: 'e2', deviceId: 'd5', type: '微信', account: 'wxid_test01', seq: 2, enabled: true, status: '空闲', level: 52, rank: '铂金Ⅲ', havoc: 231.4, assets: 704.8, ratio: 39, updated: '11-20 14:02', license: '即将到期', expire: '2026-11-24 08:00' }, ['profile', 'produce']),
+      makeAccount({ id: 'e3', deviceId: 'd5', type: 'QQ', account: '654987321', seq: 3, enabled: true, status: '运行中', level: 59, rank: '钻石Ⅳ', havoc: 366.2, assets: 1089.5, ratio: 54, updated: '11-20 14:12', license: '有效', expire: '2026-12-20 16:00' }, ['profile', 'produce', 'sell']),
     ],
   },
 ])
@@ -1059,7 +1049,7 @@ const visibleStatusAccounts = computed(() => {
   if (statusDeviceFilter.value) list = list.filter((a) => a.deviceId === statusDeviceFilter.value)
   if (statusKeyword.value) {
     const kw = statusKeyword.value.toLowerCase()
-    list = list.filter((a) => [displayAccount(a), a.charName, deviceKeyOf(a)].some((v) => v.toLowerCase().includes(kw)))
+    list = list.filter((a) => [displayAccount(a), deviceKeyOf(a)].some((v) => v.toLowerCase().includes(kw)))
   }
   return sortedAccounts(list)
 })
@@ -1150,7 +1140,7 @@ const selectedAccount = computed<Account | null>(() => {
 })
 
 const emptyAccount: Account = {
-  id: '', deviceId: '', type: 'QQ', account: '', seq: 0, enabled: false, status: '已停用', charName: '', level: 0, rank: '', havoc: 0, assets: 0, ratio: 0, updated: '', license: '已到期', expire: '', modules: [], produce: [],
+  id: '', deviceId: '', type: 'QQ', account: '', seq: 0, enabled: false, status: '已停用', level: 0, rank: '', havoc: 0, assets: 0, ratio: 0, updated: '', license: '已到期', expire: '', modules: [], produce: [],
 }
 const accountView = computed(() => selectedAccount.value ?? emptyAccount)
 const selectedDevice = computed(() => devices.find((d) => d.id === selectedAccount.value?.deviceId) ?? devices[0])
@@ -1238,7 +1228,7 @@ function confirmAddAccount() {
   const expire = new Date(Date.now() + 30 * 86400000)
   const account: Account = {
     id: `new-${Date.now()}`, deviceId: device.id, type: addForm.type, account: number, seq: device.accounts.length + 1,
-    enabled: addForm.enabled, status: addForm.enabled ? '空闲' : '已停用', charName: '未采集', level: 0, rank: '未定级',
+    enabled: addForm.enabled, status: addForm.enabled ? '空闲' : '已停用', level: 0, rank: '未定级',
     havoc: 0, assets: 0, ratio: 0, updated: fmtDateTime(new Date()).slice(5, 16), license: '有效', expire: fmtDateTime(expire),
     modules, produce: [],
   }
@@ -1269,7 +1259,7 @@ function confirmDeleteAccount() {
 const showAddModule = ref(false)
 const addModuleFor = ref<Account | null>(null)
 const moduleCatalog: { key: ModuleKey; label: string; desc: string }[] = [
-  { key: 'profile', label: '信息', desc: '同步角色名、等级、段位与资产' },
+  { key: 'profile', label: '信息', desc: '定时读取段位、等级与资产' },
   { key: 'produce', label: '生产', desc: '按特勤部门排产与制造' },
   { key: 'sell', label: '出售', desc: '集市上架、最低收益与行情参考' },
   { key: 'warehouse', label: '仓库', desc: '设备级仓库容量与占用' },
@@ -1575,14 +1565,14 @@ function shortDate(value: string) {
 .mc-body { padding: 12px; }
 .mc-foot { margin: 10px 0 0; font-size: 10px; color: #9ca3af; }
 
-.pf-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-bottom: 1px solid #f2f6fc; padding-bottom: 10px; }
+.pf-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-bottom: 1px solid #f2f6fc; padding-bottom: 10px; }
 .pf-cell { display: flex; flex-direction: column; gap: 2px; }
 .pf-cell.center { align-items: center; }
 .pf-cell.right { align-items: flex-end; }
 .pf-label { font-size: 10px; color: #6b7280; }
 .pf-value { font-size: 14px; font-weight: 600; color: #1f2937; }
 .pf-value.brand { color: #2f6bff; }
-.pf-nums { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding-top: 10px; }
+.pf-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; }
 .pf-num { font-size: 14px; font-weight: 700; color: #1f2937; font-variant-numeric: tabular-nums; }
 .pf-num.success { color: #67c23a; }
 .pf-num.warning { color: #e6a23c; }

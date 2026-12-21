@@ -457,8 +457,8 @@ const coreModules = [
   {
     no: '03',
     name: '信息',
-    desc: '角色与资产状态定时同步，账号信息集中呈现。',
-    points: ['角色名、等级与段位', '哈夫币与总资产'],
+    desc: '段位、等级与资产数据定时同步，账号信息集中呈现。',
+    points: ['段位与等级', '哈夫币与总资产'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="2.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16c.5-2.8 2.6-4.3 5.5-4.3s5 1.5 5.5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
