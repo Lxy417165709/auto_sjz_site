@@ -51,7 +51,7 @@ import { siteState } from '@/lib/site'
 const site = computed(() => siteState.data?.site ?? null)
 const contact = computed(() => site.value?.contact ?? null)
 const columns = computed(() => site.value?.footer ?? [
-  { title: '业务', links: [{ label: '业务能力', href: '/features' }, { label: '使用文档', href: '/docs' }] },
+  { title: '业务', links: [{ label: '使用文档', href: '/docs' }, { label: '常见问题', href: '/faq' }] },
   { title: '技术接入', links: [{ label: '技术概览', href: '/tech' }, { label: '部署方式', href: '/deploy' }] },
   { title: '支持', links: [{ label: '常见问题', href: '/faq' }, { label: '联系与试用', href: '/contact' }] },
 ])

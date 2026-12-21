@@ -34,10 +34,6 @@
       "title": "业务",
       "links": [
         {
-          "label": "业务能力",
-          "href": "/features"
-        },
-        {
           "label": "中台接入流程",
           "href": "/guide#middle-platform-flow"
         },

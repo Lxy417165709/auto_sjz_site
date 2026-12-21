@@ -32,7 +32,7 @@ withDefaults(
   {
     eyebrow: '开始接入',
     secondaryLabel: '',
-    secondaryTo: '/features',
+    secondaryTo: '/console',
   },
 )
 </script>

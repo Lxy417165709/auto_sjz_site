@@ -8,12 +8,6 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: '业务介绍 - AZ', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。纯页面操作、支持水平扩展、断连仍可运行，令牌续期全中台操作。' },
   },
   {
-    path: '/features',
-    name: 'features',
-    component: () => import('@/pages/FeaturesPage.vue'),
-    meta: { title: '业务能力 - AZ', description: '统一管理、信息、生产、出售与仓库统计、监控通知与到期保留账号，了解 AZ 能解决哪些业务问题。' },
-  },
-  {
     path: '/start',
     redirect: () => ({ path: '/guide', hash: '#middle-platform-flow' }),
   },

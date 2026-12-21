@@ -1,5 +1,48 @@
 <template>
   <div>
+    <!-- 四大核心优势：业务介绍开篇 -->
+    <section class="border-b border-[#dfe6f3] bg-white py-14 sm:py-16">
+      <div class="wrap">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-3xl">
+            <p class="eyebrow">四大核心优势</p>
+            <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
+              先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
+            </h2>
+            <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
+              从行为风控、架构扩展、产币闭环到令牌续期，选择 AZ 的四个直接理由。
+            </p>
+          </div>
+          <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <article
+            v-for="item in advantages"
+            :key="item.title"
+            class="group relative overflow-hidden rounded-[20px] border border-[#dfe6f3] bg-[#fbfcff] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-6"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[16px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
+                  <span v-if="item.tag" class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-600">{{ item.tag }}</span>
+                </div>
+                <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
+                <p v-if="item.highlight" class="mt-3 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-[11px] font-medium leading-5 text-[#0d7661]">
+                  {{ item.highlight }}
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
     <!-- Hero -->
     <section class="hero-bg relative overflow-hidden">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -82,48 +125,6 @@
               <span class="text-[10px] text-[#8490a5]">一次修改 · 全设备生效</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 五大核心优势：放在首页最前面 -->
-    <section class="border-b border-[#dfe6f3] bg-white py-14 sm:py-16">
-      <div class="wrap">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div class="max-w-3xl">
-            <p class="eyebrow">四大核心优势</p>
-            <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
-              先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
-            </h2>
-            <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
-              从行为风控、架构扩展、产币闭环到令牌续期，选择 AZ 的四个直接理由。
-            </p>
-          </div>
-          <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
-        </div>
-
-        <div class="mt-8 grid gap-4 md:grid-cols-2">
-          <article
-            v-for="item in advantages"
-            :key="item.title"
-            class="group relative overflow-hidden rounded-[20px] border border-[#dfe6f3] bg-[#fbfcff] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-6"
-          >
-            <div class="flex items-start gap-3.5">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
-                <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
-              </div>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="text-[16px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
-                  <span v-if="item.tag" class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-600">{{ item.tag }}</span>
-                </div>
-                <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
-                <p v-if="item.highlight" class="mt-3 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-[11px] font-medium leading-5 text-[#0d7661]">
-                  {{ item.highlight }}
-                </p>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -226,7 +227,6 @@
               模块按账号启用，规则在中台统一维护并自动同步；模块可按账号按需配置。
             </p>
           </div>
-          <router-link to="/features" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">查看完整业务能力 →</router-link>
         </div>
 
         <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
