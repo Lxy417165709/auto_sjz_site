@@ -628,8 +628,8 @@
                 <polygon :points="trendChart.assetsArea" fill="url(#trendAssetsFill)" />
                 <polyline :points="trendChart.havocPoints" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
                 <polyline :points="trendChart.assetsPoints" fill="none" stroke="#1aa88a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle :cx="trendChart.lastHavoc[0]" :cy="trendChart.lastHavoc[1]" r="3.5" fill="#fff" stroke="#2f6bff" stroke-width="2" />
-                <circle :cx="trendChart.lastAssets[0]" :cy="trendChart.lastAssets[1]" r="3.5" fill="#fff" stroke="#1aa88a" stroke-width="2" />
+                <circle v-for="(p, i) in trendChart.havocNodes" :key="'havoc-' + i" :cx="p[0]" :cy="p[1]" :r="i === trendChart.havocNodes.length - 1 ? 3.5 : 2.4" fill="#fff" stroke="#2f6bff" stroke-width="2" />
+                <circle v-for="(p, i) in trendChart.assetsNodes" :key="'assets-' + i" :cx="p[0]" :cy="p[1]" :r="i === trendChart.assetsNodes.length - 1 ? 3.5 : 2.4" fill="#fff" stroke="#1aa88a" stroke-width="2" />
                 <text v-for="tick in trendChart.xTicks" :key="tick.label + tick.x" :x="tick.x" :y="trendChart.height - 7" text-anchor="middle" class="trend-axis-text">{{ tick.label }}</text>
               </svg>
             </div>
@@ -1117,8 +1117,8 @@ const trendChart = computed(() => {
     width, height, left, right, yTicks, xTicks,
     havocPoints: line(havoc), assetsPoints: line(assets),
     havocArea: area(havoc), assetsArea: area(assets),
-    lastHavoc: [x(havoc.length - 1), y(havoc[havoc.length - 1])],
-    lastAssets: [x(assets.length - 1), y(assets[assets.length - 1])],
+    havocNodes: havoc.map((v, i) => [x(i), y(v)]),
+    assetsNodes: assets.map((v, i) => [x(i), y(v)]),
   }
 })
 
