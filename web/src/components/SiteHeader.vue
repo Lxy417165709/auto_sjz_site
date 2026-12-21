@@ -1,7 +1,14 @@
 <template>
-  <header class="sticky top-0 z-40 border-b border-[#dfe6f3] bg-white/90 backdrop-blur-xl">
+  <header class="site-topbar sticky top-0 z-40 border-b border-[#e5eaf2]">
     <div class="wrap relative flex h-16 items-center justify-between gap-4">
-      <BrandMark />
+      <div class="brand-ad">
+        <BrandMark />
+        <div class="hidden min-w-0 flex-col leading-tight sm:flex">
+          <span class="brand-ad-title">三角洲自动化</span>
+          <span class="brand-ad-slogan">用户至上 · 收益至上 · 交互至上</span>
+        </div>
+        <span class="brand-ad-pill hidden xl:inline-flex">AZ 中台官网</span>
+      </div>
 
       <nav class="hidden items-center gap-0.5 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="业务导航">
         <router-link
@@ -16,7 +23,7 @@
       </nav>
 
       <button
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#cfd9eb] text-[#4c5d78] lg:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d8e2f0] bg-white/70 text-[#4b5563] lg:hidden"
         :aria-expanded="open"
         aria-controls="mobile-nav"
         aria-label="打开菜单"
@@ -31,22 +38,22 @@
       </button>
     </div>
 
-    <div v-if="open" id="mobile-nav" class="border-t border-[#dfe6f3] bg-white lg:hidden">
+    <div v-if="open" id="mobile-nav" class="border-t border-[#e5eaf2] bg-white/95 backdrop-blur-xl lg:hidden">
       <div class="wrap flex flex-col gap-1 py-4">
         <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#95a2b8]">业务</p>
         <router-link
           v-for="item in nav"
           :key="item.href"
           :to="item.href"
-          class="rounded-xl px-3 py-2.5 text-sm text-[#4c5d78] hover:bg-brand-50"
-          active-class="bg-brand-50 text-brand-700"
+          class="rounded-xl px-3 py-2.5 text-sm text-[#4c5d78] hover:bg-[#eef5ff]"
+          active-class="bg-[#eaf3ff] text-brand-700"
         >
           {{ item.label }}
         </router-link>
         <router-link
           to="/tech"
           class="mt-2 flex items-center justify-between rounded-xl border border-[#d7e2f5] px-3 py-2.5 text-sm font-medium text-[#46597c]"
-          active-class="border-brand-300 bg-brand-50 text-brand-700"
+          active-class="border-brand-300 bg-[#eaf3ff] text-brand-700"
         >
           <span>技术接入</span>
           <span class="text-xs text-[#8490a5]">技术概览 / 部署方式</span>
@@ -86,3 +93,73 @@ const managerLink = computed(() => managerEntry())
 watch(() => route.fullPath, () => { open.value = false })
 void loadSite()
 </script>
+
+<style scoped>
+.site-topbar {
+  background-color: rgba(255, 255, 255, 0.86);
+  background-image:
+    radial-gradient(640px 160px at 0% 0%, rgba(99, 102, 241, 0.12), transparent 66%),
+    linear-gradient(rgba(15, 23, 42, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.018) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 8px 24px -22px rgba(30, 64, 175, 0.3);
+  backdrop-filter: blur(18px);
+}
+.site-topbar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: topbar-sheen 14s ease-in-out infinite;
+}
+.brand-ad {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 3px 11px 3px 5px;
+  border: 1px solid rgba(56, 121, 255, 0.2);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(56, 121, 255, 0.11), rgba(26, 168, 138, 0.06));
+}
+.brand-ad :deep(svg) {
+  height: 36px;
+  width: 36px;
+}
+.brand-ad-title {
+  background: linear-gradient(92deg, #143a86 10%, #2f6bff 72%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.brand-ad-slogan {
+  margin-top: 2px;
+  color: #65748b;
+  font-size: 10px;
+  line-height: 1.2;
+}
+.brand-ad-pill {
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(56, 121, 255, 0.26);
+  border-radius: 999px;
+  background: rgba(56, 121, 255, 0.1);
+  color: #1d5fd8;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@keyframes topbar-sheen {
+  0%, 62% { transform: translateX(-100%); }
+  82%, 100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-topbar::after { animation: none; display: none; }
+}
+</style>
