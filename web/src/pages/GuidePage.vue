@@ -3,12 +3,12 @@
     <PageHero
       eyebrow="脚本使用说明"
       title="按系统与型号查看接入步骤"
-      desc="涵盖整体操作流程、脚本运行流程、分机型脚本配置流程与中台接入流程，请按顺序操作。"
+      desc="涵盖整体操作流程、脚本运行流程、分机型设备配置流程与中台接入流程，请按顺序操作。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">整体操作流程</span>
         <span class="tag">脚本运行流程</span>
-        <span class="tag">脚本配置流程</span>
+        <span class="tag">设备配置流程</span>
         <span class="tag">中台接入流程</span>
       </div>
     </PageHero>
@@ -66,7 +66,7 @@ import OnboardingFlow from '@/components/OnboardingFlow.vue'
 const toc = [
   { no: '01', tone: 'blue', href: '#guide-flow', title: '整体操作流程' },
   { no: '02', tone: 'cyan', href: '#run-flow', title: '脚本运行流程' },
-  { no: '03', tone: 'violet', href: '#model-guide', title: '脚本配置流程' },
+  { no: '03', tone: 'violet', href: '#model-guide', title: '设备配置流程' },
   { no: '04', tone: 'green', href: '#middle-platform-flow', title: '中台接入流程' },
 ]
 
