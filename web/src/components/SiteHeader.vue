@@ -7,7 +7,6 @@
           <span class="brand-ad-title">三角洲自动化</span>
           <span class="brand-ad-slogan">用户至上 · 收益至上 · 交互至上</span>
         </div>
-        <span class="brand-ad-pill hidden xl:inline-flex">AZ 中台官网</span>
       </router-link>
 
       <nav class="hidden items-center gap-0.5 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="业务导航">
@@ -166,18 +165,6 @@ void loadSite()
   color: #65748b;
   font-size: 10px;
   line-height: 1.2;
-}
-.brand-ad-pill {
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border: 1px solid rgba(56, 121, 255, 0.26);
-  border-radius: 999px;
-  background: rgba(56, 121, 255, 0.1);
-  color: #1d5fd8;
-  font-size: 10px;
-  font-weight: 600;
-  white-space: nowrap;
 }
 .demo-cta {
   position: relative;

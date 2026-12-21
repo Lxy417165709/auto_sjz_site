@@ -106,20 +106,6 @@
               AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，中台一键续期。
             </p>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <router-link :to="{ path: '/guide' }" class="btn-primary h-11 px-6 text-[15px]">查看接入流程</router-link>
-              <router-link to="/console" class="btn-secondary h-11 px-5 text-[15px]">打开中台演示 →</router-link>
-            </div>
-
-            <div class="mx-auto mt-7 grid max-w-[500px] grid-cols-1 gap-x-5 gap-y-2.5 text-left text-[12px] text-[#5f6c82] sm:grid-cols-2 lg:mx-0">
-              <p v-for="item in heroPoints" :key="item" class="flex items-center gap-2">
-                <svg class="h-4 w-4 shrink-0 text-accent-500" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.12" />
-                  <path d="m5 8.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>{{ item }}</span>
-              </p>
-            </div>
           </div>
 
           <div class="relative mx-auto w-full max-w-[600px]">
@@ -602,13 +588,6 @@ const compareRows = [
   { item: '令牌续期', script: '逐台更新令牌', platform: '中台统一续期，无需额外申请' },
   { item: '异常处理', script: '主要靠人工盯着', platform: '状态回传 + 异常通知' },
   { item: '到期处理', script: '可能停用或重新配置', platform: '只停执行，不删号、不登出' },
-]
-
-const heroPoints = [
-  '实测 3 个月 20 号：0 封 0 冻结 0 追缴',
-  '支持水平扩展，设备理论上无上限',
-  '达阈值自动出售 / 采购（研发中）',
-  '中台统一续期，无需额外申请',
 ]
 
 const stats = [
