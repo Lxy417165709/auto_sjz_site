@@ -4,7 +4,6 @@
       <div>
         <p class="sg-eyebrow">分机型说明</p>
         <h2 id="sg-title" class="sg-title">选择系统与型号，按步骤完成配置</h2>
-        <p class="sg-sub">目前支持小米与华为两个系统：华为按型号拆到 Mate20、nova 6，小米按型号拆到 小米8、小米11、红米Note11TPro。没有单独列出的同系统机型，统一使用「默认」步骤。</p>
       </div>
       <span class="sg-count">2 个系统 · {{ totalModels }} 个型号分组</span>
     </header>
@@ -31,7 +30,6 @@
             <span class="sg-system-arrow" aria-hidden="true">›</span>
           </button>
         </div>
-        <p class="sg-side-note">选好品牌后，在右侧再选具体型号。</p>
       </aside>
 
       <div class="sg-main">
@@ -61,7 +59,6 @@
                 </span>
               </div>
               <h3 class="sg-model-title">{{ activeModel.label }}</h3>
-              <p class="sg-model-desc">{{ activeModel.summary }}</p>
             </div>
           </header>
 
@@ -141,7 +138,6 @@ interface GuideModel {
   key: string
   label: string
   isDefault?: boolean
-  summary: string
   phoneSteps: GuideStep[]
   platformSteps: GuideStep[]
   notes: string[]
@@ -219,7 +215,6 @@ const systems: GuideSystem[] = [
       {
         key: 'mi8',
         label: '小米8',
-        summary: '较早的 MIUI 机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['MIUI 旧版本可能没有「电诈防护」入口，如未找到该入口可跳过，不影响脚本运行。', newAccountNote],
@@ -227,7 +222,6 @@ const systems: GuideSystem[] = [
       {
         key: 'mi11',
         label: '小米11',
-        summary: '主流小米机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['系统升级到 HyperOS 后，应用管理入口仍在「设置 → 应用设置 → 应用管理」。', newAccountNote],
@@ -235,7 +229,6 @@ const systems: GuideSystem[] = [
       {
         key: 'note11tpro',
         label: '红米Note11TPro',
-        summary: '已完成完整适配的机型，按下面步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['该机型已完成完整适配，按下方手机配置与脚本平台配置步骤操作即可。', newAccountNote],
@@ -244,7 +237,6 @@ const systems: GuideSystem[] = [
         key: 'xiaomi-default',
         label: '其他小米机型',
         isDefault: true,
-        summary: '没有单独列出的小米机型，按默认步骤操作即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['其他未列出的同系统机型统一使用这组默认步骤；入口名称略有不同时，以系统设置为准。', newAccountNote],
@@ -260,7 +252,6 @@ const systems: GuideSystem[] = [
       {
         key: 'mate20',
         label: 'Mate20',
-        summary: '华为 Mate20 已适配，重点是应用启动管理与熄屏网络。',
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: [
@@ -271,7 +262,6 @@ const systems: GuideSystem[] = [
       {
         key: 'nova6',
         label: 'nova 6',
-        summary: '华为 nova 6 已适配，按华为默认步骤配置即可，重点是应用启动管理与熄屏网络。',
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: [
@@ -283,7 +273,6 @@ const systems: GuideSystem[] = [
         key: 'huawei-default',
         label: '其他华为机型',
         isDefault: true,
-        summary: '其他未列出的华为机型，按默认步骤操作即可。',
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
         notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤配置。', newAccountNote],
@@ -342,13 +331,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   letter-spacing: -0.03em;
   line-height: 1.18;
 }
-.sg-sub {
-  margin-top: 8px;
-  max-width: 760px;
-  color: #5f6c82;
-  font-size: 13px;
-  line-height: 1.75;
-}
 .sg-count {
   flex: none;
   border: 1px solid #d7e3f6;
@@ -379,12 +361,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
-}
-.sg-side-note {
-  margin: 10px 4px 0;
-  color: #8b97aa;
-  font-size: 11px;
-  line-height: 1.6;
 }
 .sg-main {
   min-width: 0;
@@ -609,12 +585,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
-.sg-model-desc {
-  margin-top: 6px;
-  color: #5f6c82;
-  font-size: 13px;
-  line-height: 1.7;
-}
 .sg-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -785,9 +755,6 @@ const selectSystem = (key: GuideSystem['key']) => {
   .sg-system-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sg-side-note {
-    display: none;
   }
   .sg-grid {
     grid-template-columns: minmax(0, 1fr);
