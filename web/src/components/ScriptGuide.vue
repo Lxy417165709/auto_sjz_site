@@ -3,7 +3,7 @@
     <header class="sg-head">
       <div>
         <p class="sg-eyebrow">分机型说明</p>
-        <h2 id="sg-title" class="sg-title">先选系统，再选型号，照着步骤做</h2>
+        <h2 id="sg-title" class="sg-title">选择系统与型号，按步骤完成配置</h2>
         <p class="sg-sub">目前支持小米与华为两个系统：华为按型号拆到 Mate20、nova 6，小米按型号拆到 小米8、小米11、红米Note11TPro。没有单独列出的同系统机型，统一使用「默认」步骤。</p>
       </div>
       <span class="sg-count">2 个系统 · {{ totalModels }} 个型号分组</span>
@@ -177,7 +177,7 @@ const chargeStep: GuideStep = {
 const xiaomiPhoneSteps: GuideStep[] = [
   {
     title: '关闭防护模式',
-    detail: '打开「设置」，在顶部搜索「电诈防护」→ 进入「屏幕共享防护」，保持总开关关闭；搜不到这一项时直接跳过。',
+    detail: '打开「设置」，在顶部搜索「电诈防护」→ 进入「屏幕共享防护」，保持总开关关闭；如未找到该入口，可跳过该项。',
   },
   {
     title: '三角洲放到桌面',
@@ -207,7 +207,7 @@ const huaweiPhoneSteps: GuideStep[] = [
 const huaweiPlatformSteps = platformCommonSteps()
 
 const newAccountNote =
-  '脚本暂未兼容新号首次进游戏时可能出现的回归页面，遇到时需要人为手动操作；操作完成后，后续再进游戏就不会再弹出。'
+  '脚本暂未兼容新账号首次进入游戏时可能出现的回归页面，如遇该页面需手动完成一次，后续进入游戏时不再弹出。'
 
 const systems: GuideSystem[] = [
   {
@@ -222,7 +222,7 @@ const systems: GuideSystem[] = [
         summary: '较早的 MIUI 机型，按小米默认步骤配置即可。',
         phoneSteps: xiaomiPhoneSteps,
         platformSteps: xiaomiPlatformSteps,
-        notes: ['MIUI 旧版本可能没有「电诈防护」入口，搜不到直接跳过，不影响脚本运行。', newAccountNote],
+        notes: ['MIUI 旧版本可能没有「电诈防护」入口，如未找到该入口可跳过，不影响脚本运行。', newAccountNote],
       },
       {
         key: 'mi11',
@@ -286,7 +286,7 @@ const systems: GuideSystem[] = [
         summary: '其他未列出的华为机型，按默认步骤操作即可。',
         phoneSteps: huaweiPhoneSteps,
         platformSteps: huaweiPlatformSteps,
-        notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤照做。', newAccountNote],
+        notes: ['核心是「应用启动管理 → 手动管理」与「休眠时始终保持网络连接」两项，其余按步骤配置。', newAccountNote],
       },
     ],
   },

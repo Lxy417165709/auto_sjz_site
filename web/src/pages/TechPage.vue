@@ -70,9 +70,9 @@
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p class="eyebrow">下一步</p>
-            <h2 class="mt-2 text-xl font-semibold text-slate-900">了解部署方式，或直接沟通接入方案</h2>
+            <h2 class="mt-2 text-xl font-semibold text-slate-900">了解部署方式或咨询接入方案</h2>
             <p class="mt-2 max-w-2xl text-[13px] leading-6 text-slate-500">
-              部署由我方协助开通；如果已有服务器规划、网络限制或规模目标，可以直接发给我们评估。
+              部署由我方协助开通；如已有服务器规划、网络限制或规模目标，可提交相关信息进行评估。
             </p>
           </div>
           <div class="flex flex-wrap gap-3">
@@ -83,8 +83,8 @@
       </section>
 
       <CtaBand
-        title="要私有化部署或接口对接，直接聊"
-        desc="把设备规模、网络形态和部署要求发给我们，技术同学直接对接。"
+        title="私有化部署或接口对接咨询"
+        desc="请提供设备规模、网络形态与部署要求，我们将安排技术人员对接。"
         primary-label="联系技术支持"
         primary-to="/contact"
         secondary-label="打开中台演示"
@@ -114,7 +114,7 @@ const boundaries = [
   {
     tag: '数据边界',
     title: '数据留在自己的部署环境',
-    desc: '支持独立部署，账号、设备与业务数据保存在你的环境中，不依赖公共云服务；可按规模拆分节点扩展。',
+    desc: '支持独立部署，账号、设备与业务数据保存在您的环境中，不依赖公共云服务；可按规模拆分节点扩展。',
   },
 ]
 

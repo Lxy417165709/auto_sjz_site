@@ -2,15 +2,15 @@
   <div class="console-page">
     <PageHero
       eyebrow="中台演示"
-      title="业务配置、业务状态和业务趋势，就长这样"
-      desc="配置页按「设备 → 账号 → 模块」组织，状态页按设备聚合账号数据，趋势页展示近 7 / 30 天资产变化。演示覆盖信息、生产、出售与仓库四类业务模块，账号与数值均为示意数据。"
+      title="业务配置、业务状态与业务趋势演示"
+      desc="本页演示管理台中的业务配置、业务状态与业务趋势。配置按「设备 → 账号 → 模块」层级组织，状态按设备聚合账号数据，趋势展示近 7 / 30 天资产变化。页面内账号与数值均为演示数据。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">设备 → 账号 → 模块</span>
         <span class="tag">按设备聚合</span>
         <span class="tag">四类业务模块</span>
         <span class="tag">可交互</span>
-        <span class="tag">示意数据</span>
+        <span class="tag">演示数据</span>
       </div>
     </PageHero>
 
@@ -123,7 +123,7 @@
               <div v-if="accountView.license === '已到期'" class="license-alert">
                 <div>
                   <p class="font-medium text-amber-800">令牌已到期，执行已停止</p>
-                  <p class="mt-0.5 text-[12px] leading-5 text-amber-700">账号、设备和模块配置都保留，令牌续期后继续执行，不用重新登录。</p>
+                  <p class="mt-0.5 text-[12px] leading-5 text-amber-700">账号、设备与模块配置均会保留，令牌续期后继续执行，无需重新登录。</p>
                 </div>
                 <button type="button" class="el-btn" @click="openRenew(accountView)">更新令牌</button>
               </div>
@@ -181,7 +181,7 @@
                         </div>
                         <div class="pf-nums">
                           <div class="pf-cell">
-                            <span class="pf-label">哈弗币</span>
+                            <span class="pf-label">哈夫币</span>
                             <b class="pf-num success">{{ fmtNum(accountView.havoc) }} M</b>
                           </div>
                           <div class="pf-cell">
@@ -389,7 +389,7 @@
               </div>
               <div>
                 <div class="cm-toolbar-title">设备中控</div>
-                <div class="cm-toolbar-sub">设备、部门任务与资产一屏掌握，数据实时刷新</div>
+                <div class="cm-toolbar-sub">集中展示设备、部门任务与资产数据，支持实时刷新</div>
               </div>
             </div>
             <div class="cm-filter-row">
@@ -423,7 +423,7 @@
               </div>
             </div>
             <div class="cm-summary-right">
-              <div class="cm-summary-stat is-havoc"><span>哈弗币</span><b>{{ fmtNum(statusSummary.havoc) }}M</b></div>
+              <div class="cm-summary-stat is-havoc"><span>哈夫币</span><b>{{ fmtNum(statusSummary.havoc) }}M</b></div>
               <div class="cm-summary-stat is-assets"><span>总资产</span><b>{{ fmtNum(statusSummary.assets) }}M</b></div>
             </div>
           </section>
@@ -495,7 +495,7 @@
                   </div>
 
                   <div class="cm-asset-grid">
-                    <div class="cm-asset-box is-havoc"><span>哈弗币</span><b>{{ fmtNum(item.havoc) }}M</b><small>仓库最高 {{ item.ratioMax }}%</small></div>
+                    <div class="cm-asset-box is-havoc"><span>哈夫币</span><b>{{ fmtNum(item.havoc) }}M</b><small>仓库最高 {{ item.ratioMax }}%</small></div>
                     <div class="cm-asset-box is-total"><span>总资产</span><b>{{ fmtNum(item.assets) }}M</b><small>{{ item.accounts }} 个账号合计</small></div>
                   </div>
 
@@ -515,14 +515,14 @@
                   <div class="cm-row-chips">
                     <span>{{ item.device.meta.os }} · {{ item.device.meta.model }}</span>
                     <span>电量 {{ item.device.meta.battery }}%{{ item.device.meta.charging ? ' ⚡' : '' }}</span>
-                    <span>哈弗币 {{ fmtNum(item.havoc) }}M</span>
+                    <span>哈夫币 {{ fmtNum(item.havoc) }}M</span>
                     <span>总资产 {{ fmtNum(item.assets) }}M</span>
                   </div>
                   <span class="cm-status-pill" :class="item.statusTone">{{ item.statusText }}</span>
                   <button type="button" class="el-btn" @click.stop="cloudControl(item.device)">云控</button>
                 </div>
               </div>
-              <div v-else class="cm-empty">没有匹配的设备，换个关键词试试</div>
+              <div v-else class="cm-empty">未找到匹配的设备，请调整搜索条件</div>
             </template>
 
             <template v-else>
@@ -540,7 +540,7 @@
                       <th></th><th>设备</th><th>账号类型</th><th>账号</th><th>序号</th><th>状态</th><th>角色名</th>
                       <th><button type="button" class="th-sort" @click="setSort('level')">等级 <i>{{ sortMark('level') }}</i></button></th>
                       <th>段位</th>
-                      <th><button type="button" class="th-sort" @click="setSort('havoc')">哈弗币(M) <i>{{ sortMark('havoc') }}</i></button></th>
+                      <th><button type="button" class="th-sort" @click="setSort('havoc')">哈夫币(M) <i>{{ sortMark('havoc') }}</i></button></th>
                       <th><button type="button" class="th-sort" @click="setSort('assets')">总资产(M) <i>{{ sortMark('assets') }}</i></button></th>
                       <th><button type="button" class="th-sort" @click="setSort('ratio')">仓库占比 <i>{{ sortMark('ratio') }}</i></button></th>
                       <th>更新时间</th><th>账号时效</th>
@@ -592,7 +592,7 @@
           </section>
 
           <div class="cm-total-bar">
-            <span>全部合计：哈弗币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
+            <span>全部合计：哈夫币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
             <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }}</span>
           </div>
         </div>
@@ -602,7 +602,7 @@
           <div class="status-banner">
             <div>
               <h2>业务趋势</h2>
-              <p>近 7 / 30 天每日快照 · 哈弗币与总资产变化</p>
+              <p>近 7 / 30 天每日快照 · 哈夫币与总资产变化</p>
             </div>
             <div class="banner-actions">
               <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
@@ -618,13 +618,13 @@
               </div>
             </div>
             <div class="trend-kpis">
-              <div class="trend-kpi is-blue"><span>哈弗币 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.havocGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.havocAvg) }}M</small></div>
+              <div class="trend-kpi is-blue"><span>哈夫币 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.havocGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.havocAvg) }}M</small></div>
               <div class="trend-kpi is-teal"><span>总资产 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.assetsGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.assetsAvg) }}M</small></div>
               <div class="trend-kpi is-amber"><span>仓库平均占比</span><b>{{ trendStats.ratioAvg }}%</b><small>{{ statusSummary.online }}/{{ statusSummary.devices }} 台设备在线</small></div>
             </div>
             <div class="trend-chart">
-              <div class="trend-legend"><span><i class="is-blue"></i>哈弗币</span><span><i class="is-teal"></i>总资产</span></div>
-              <svg :viewBox="`0 0 ${trendChart.width} ${trendChart.height}`" role="img" aria-label="近期哈弗币与总资产变化趋势">
+              <div class="trend-legend"><span><i class="is-blue"></i>哈夫币</span><span><i class="is-teal"></i>总资产</span></div>
+              <svg :viewBox="`0 0 ${trendChart.width} ${trendChart.height}`" role="img" aria-label="近期哈夫币与总资产变化趋势">
                 <defs>
                   <linearGradient id="trendHavocFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".22"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient>
                   <linearGradient id="trendAssetsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa88a" stop-opacity=".18"/><stop offset="1" stop-color="#1aa88a" stop-opacity="0"/></linearGradient>
@@ -649,7 +649,7 @@
       </div>
 
       <p class="mt-4 text-[12px] leading-6 text-slate-400">
-        界面按 AZ 管理台的业务配置、业务状态与业务趋势三屏还原，账号、角色与数值均为演示数据；点击操作只在本页生效，不会写入真实管理台。
+        界面按 AZ 管理台的业务配置、业务状态与业务趋势三屏还原，账号、角色与数值均为演示数据；页面操作仅在本地生效，不会写入真实管理台。
       </p>
     </div>
 
@@ -878,25 +878,26 @@ function makeModule(key: ModuleKey): ModuleCfg {
   if (key === 'produce') {
     base.produce = {
       items: [
-        { dept: '工作台', prop: '紫罗兰', name: '紫罗兰', status: '制造中', left: '02:41', enabled: true },
-        { dept: '制药台', prop: '医疗包', name: '医疗包', status: '制造中', left: '00:58', enabled: true },
-        { dept: '技术中心', prop: '战术手电', name: '空闲', status: '空闲', left: '—', enabled: true },
+        { dept: '技术中心', prop: '共振人体工程握把', name: '共振人体工程握把', status: '制造中', left: '02:41', enabled: true },
+        { dept: '工作台', prop: '5.7x28mm SS190', name: '5.7x28mm SS190', status: '排队中', left: '—', enabled: true },
+        { dept: '制药台', prop: '战地医疗箱', name: '战地医疗箱', status: '制造中', left: '00:58', enabled: true },
+        { dept: '防具台', prop: '精英防弹背心', name: '精英防弹背心', status: '空闲', left: '—', enabled: true },
       ],
     }
   }
   if (key === 'sell') {
     base.sell = {
       items: [
-        { prop: '紫罗兰', mode: 'market', price: 1800, enabled: true },
-        { prop: '海盗弯刀', mode: 'market', price: 6200, enabled: true },
+        { prop: '共振人体工程握把', mode: 'market', price: 24800, enabled: true },
+        { prop: '5.56x45mm M995', mode: 'market', price: 1800, enabled: true },
       ],
     }
   }
   if (key === 'buy') {
     base.buy = {
       items: [
-        { prop: '标准弹药', current: 12, target: 40, maxPrice: 820, schedule: '每2小时', enabled: true },
-        { prop: '高级护甲', current: 3, target: 10, maxPrice: 4200, schedule: '每6小时', enabled: true },
+        { prop: '5.45x39mm BS', current: 12, target: 40, maxPrice: 820, schedule: '每2小时', enabled: true },
+        { prop: '无菌敷料包', current: 3, target: 10, maxPrice: 4200, schedule: '每6小时', enabled: true },
       ],
     }
   }
@@ -904,7 +905,7 @@ function makeModule(key: ModuleKey): ModuleCfg {
     base.stock = { items: [{ prop: '金条', count: 18, schedule: '每6小时', left: '03:12', enabled: true }] }
   }
   if (key === 'exchange') {
-    base.exchange = { items: [{ prop: '赛季补给箱', channel: 'market', left: '01:20', enabled: true }] }
+    base.exchange = { items: [{ prop: '曼德尔砖', channel: 'market', left: '01:20', enabled: true }] }
   }
   if (key === 'warehouse') {
     base.warehouse = { used: 248, total: 400, pct: 62 }
@@ -917,9 +918,10 @@ function makeAccount(base: Omit<Account, 'modules' | 'produce'>, moduleKeys: Mod
     ...base,
     modules: moduleKeys.map(makeModule),
     produce: [
-      { name: '紫罗兰', status: '制造中', left: '02:41' },
-      { name: '标准弹药', status: '排队中', left: '—' },
-      { name: '医疗包', status: '已完成', left: '×12' },
+      { name: '共振人体工程握把', status: '制造中', left: '02:41' },
+      { name: '5.7x28mm SS190', status: '排队中', left: '—' },
+      { name: '战地医疗箱', status: '已完成', left: '×12' },
+      { name: '精英防弹背心', status: '空闲', left: '—' },
     ],
   }
 }
@@ -979,7 +981,7 @@ const totalAssets = computed(() => allAccounts.value.reduce((sum, a) => sum + a.
 type StatusSortKey = 'default' | 'havoc' | 'assets'
 const statusSortOptions: { value: StatusSortKey; label: string }[] = [
   { value: 'default', label: '默认' },
-  { value: 'havoc', label: '哈弗币' },
+  { value: 'havoc', label: '哈夫币' },
   { value: 'assets', label: '总资产' },
 ]
 const statusSort = ref<StatusSortKey>('default')
@@ -1004,7 +1006,7 @@ const deviceSummaries = computed(() => groupedDevices.value.map((device) => {
   const ratioMax = accounts.length ? Math.max(...accounts.map((a) => a.ratio)) : 0
   const abnormal = accounts.filter((a) => a.status === '异常').length
   const first = accounts[0]
-  const deptLabels = ['技术', '工作', '制造', '防具']
+  const deptLabels = ['技术中心', '工作台', '制药台', '防具台']
   const deptTasks = deptLabels.map((label, index) => {
     const task = first?.produce[index]
     const status = task?.status ?? '空闲'
@@ -1314,12 +1316,13 @@ function windowText(window: { start: string; end: string }) {
   return `${Math.floor(minutes / 60)} 小时 ${minutes % 60} 分`
 }
 function produceOptions(dept: string) {
-  if (dept === '制药台') return ['医疗包', '止痛药', '肾上腺素']
-  if (dept === '技术中心') return ['战术手电', '激光指示器', '防弹插板']
-  return ['紫罗兰', '标准弹药', '高级护甲']
+  if (dept === '制药台') return ['战地医疗箱', '体能强化剂', '高级护甲维修组合']
+  if (dept === '技术中心') return ['共振人体工程握把', 'M157 火控光学系统', 'AUG突击步枪']
+  if (dept === '防具台') return ['精英防弹背心', '重型突击背心', 'Hvk-2 防弹衣']
+  return ['5.7x28mm SS190', '5.56x45mm M995', '5.45x39mm BS']
 }
 function addProduceItem(module: ModuleCfg) {
-  module.produce.items.push({ dept: '工作台', prop: '紫罗兰', name: '空闲', status: '空闲', left: '—', enabled: true })
+  module.produce.items.push({ dept: '技术中心', prop: '共振人体工程握把', name: '空闲', status: '空闲', left: '—', enabled: true })
 }
 function removeProduceItem(module: ModuleCfg, index: number) { module.produce.items.splice(index, 1) }
 function addSellItem(module: ModuleCfg) { module.sell.items.push({ prop: '新物品', mode: 'market', price: 0, enabled: true }) }

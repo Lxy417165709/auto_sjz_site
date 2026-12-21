@@ -97,8 +97,8 @@
       </div>
 
       <CtaBand
-        title="文档没覆盖到的，直接问"
-        desc="接入配置、令牌到期行为或业务规则设置，把环境信息发我们，一起排查。"
+        title="文档未覆盖的问题，欢迎咨询"
+        desc="如涉及接入配置、令牌到期行为或业务规则设置，请提供环境信息，我们将协助排查。"
         primary-label="联系技术支持"
         primary-to="/contact"
         secondary-label="查看常见问题"

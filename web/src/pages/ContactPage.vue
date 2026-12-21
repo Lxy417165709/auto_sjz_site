@@ -2,8 +2,8 @@
   <div>
     <PageHero
       eyebrow="联系与咨询"
-      title="说说设备规模，我们给出接入方案"
-      desc="需要接入方案或独立部署，填一下基本信息即可。官网不保存账号数据，登录与令牌管理仍在管理台完成。"
+      title="提交设备规模，获取接入方案"
+      desc="如需接入方案或独立部署，请填写基本信息。官网不保存账号数据，登录与令牌管理均在管理台完成。"
     />
 
     <div class="wrap grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -14,7 +14,7 @@
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           <label class="block">
             <span class="text-xs font-medium text-slate-600">称呼 *</span>
-            <input v-model.trim="form.name" class="field mt-1.5" placeholder="怎么称呼你" autocomplete="name" />
+            <input v-model.trim="form.name" class="field mt-1.5" placeholder="联系人" autocomplete="name" />
           </label>
           <label class="block">
             <span class="text-xs font-medium text-slate-600">公司 / 团队</span>
@@ -43,7 +43,7 @@
           <textarea
             v-model.trim="form.message"
             class="field mt-1.5 min-h-[110px] resize-y"
-            placeholder="例如：已有 20 台设备，每台 5 个账号，想了解部署方式和令牌数量"
+            placeholder="例如：已有 20 台设备，每台 5 个账号，咨询部署方式与令牌配置"
           ></textarea>
         </label>
 
@@ -58,7 +58,7 @@
           <button type="submit" class="btn-primary" :disabled="submitting">
             {{ submitting ? '提交中…' : '提交咨询' }}
           </button>
-          <span class="text-[11px] text-slate-400">提交后我们会用你留下的方式联系，不会用于其他用途。</span>
+          <span class="text-[11px] text-slate-400">提交信息仅用于本次联系，不会用于其他用途。</span>
         </div>
       </form>
 
@@ -159,10 +159,10 @@ async function submit() {
     }
     if (!resp.ok) {
       const data = await resp.json().catch(() => null)
-      errorMsg.value = data?.error?.message || '提交失败，请直接邮件联系我们'
+      errorMsg.value = data?.error?.message || '提交失败，请通过邮件联系我们'
       return
     }
-    okMsg.value = '已收到，我们会尽快联系你。'
+    okMsg.value = '已收到，我们将尽快与您联系。'
     form.name = ''
     form.company = ''
     form.email = ''
@@ -171,7 +171,7 @@ async function submit() {
     form.accounts = 0
     form.message = ''
   } catch {
-    errorMsg.value = '网络异常，提交失败，请直接邮件联系我们'
+    errorMsg.value = '网络异常，提交失败，请通过邮件联系我们'
   } finally {
     submitting.value = false
   }

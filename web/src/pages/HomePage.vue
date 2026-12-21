@@ -32,7 +32,7 @@
               先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
             </h2>
             <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
-              从行为风控、架构扩展、产币闭环到令牌续期，选择 AZ 的四个直接理由。
+              从行为风控、架构扩展、产币闭环到令牌续期，概括 AZ 的四项核心优势。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
@@ -103,7 +103,7 @@
             </h1>
 
             <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，中台一键续期。
+              AZ 将设备、账号与业务规则统一接入同一套中台，采用纯页面操作、不读取内存，自动完成信息、生产、出售与仓库统计；支持水平扩展与离线持续运行，并可在中台统一续期。
             </p>
 
           </div>
@@ -431,7 +431,7 @@
             <p class="eyebrow">工程化对比</p>
             <h3 class="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-[#07152e]">单机脚本 vs AZ 中台</h3>
           </div>
-          <p class="text-[12px] leading-6 text-[#77839a]">不是换个界面，是从配置、执行到令牌都按中台方式组织。</p>
+          <p class="text-[12px] leading-6 text-[#77839a]">从配置、执行到令牌管理，均由中台统一组织。</p>
         </div>
         <div class="mt-4 overflow-x-auto rounded-[22px] border border-[#dfe6f3]">
           <table class="w-full min-w-[640px] border-collapse text-left text-[13px]">
@@ -457,7 +457,7 @@
     <div class="wrap">
       <CtaBand
         title="先小规模验证，再逐步扩容"
-        desc="告诉我们设备台数与每台账号数，我们给出接入建议与部署方案。官网仅作产品介绍，令牌配置与续期都在管理台完成。"
+        desc="请提供设备台数与单台账号数，我们将给出接入建议与部署方案。官网仅作产品介绍，令牌配置与续期均在管理台完成。"
         primary-label="申请试用"
         primary-to="/contact"
         secondary-label="查看接入流程"
@@ -528,23 +528,23 @@ const interfaceShots = [
   },
   {
     label: '业务状态',
-    desc: '按设备聚合账号数据，异常一眼看到',
+    desc: '按设备聚合账号数据，异常集中呈现',
     image: '/console-status.png',
     alt: 'AZ 中台业务状态界面',
     points: [
       '在线 / 离线、执行状态与异常集中展示',
-      '按设备聚合哈弗币、总资产与仓库占比',
+      '按设备聚合哈夫币、总资产与仓库占比',
       '设备离线恢复后自动对齐最新配置',
     ],
   },
   {
     label: '令牌管理',
-    desc: '在管理台完成令牌续期，无需额外申请、不逐台处理',
+    desc: '在管理台完成令牌续期，无需额外申请或逐台操作',
     image: '/console-renew.png',
     alt: 'AZ 中台令牌续期界面',
     points: [
       '令牌续期只延长有效期，账号、设备与配置保留',
-      '无需额外申请，也不用重新扫码接入',
+      '无需额外申请或重新扫码',
       '到期只停执行，令牌续期后自动恢复',
     ],
   },
@@ -554,8 +554,8 @@ const coreModules = [
   {
     no: '01',
     name: '信息',
-    desc: '角色与资产状态定时同步，账号情况一屏掌握。',
-    points: ['角色名、等级与段位', '哈弗币与总资产', '仓库占比采集'],
+    desc: '角色与资产状态定时同步，账号信息集中呈现。',
+    points: ['角色名、等级与段位', '哈夫币与总资产', '仓库占比采集'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="2.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16c.5-2.8 2.6-4.3 5.5-4.3s5 1.5 5.5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
@@ -587,7 +587,7 @@ const compareRows = [
   { item: '断连运行', script: '依赖电脑或网络在线', platform: '已下发任务本地继续执行' },
   { item: '令牌续期', script: '逐台更新令牌', platform: '中台统一续期，无需额外申请' },
   { item: '异常处理', script: '主要靠人工盯着', platform: '状态回传 + 异常通知' },
-  { item: '到期处理', script: '可能停用或重新配置', platform: '只停执行，不删号、不登出' },
+  { item: '到期处理', script: '可能停用或重新配置', platform: '仅停止执行，不删除账号、不退出登录' },
 ]
 
 const stats = [
@@ -616,9 +616,9 @@ const advantages = [
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v7.6M12.5 8.5c0-1-1.1-1.7-2.5-1.7s-2.5.7-2.5 1.8c0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8s-2.5-.7-2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   },
   {
-    title: '中台一键续期',
-    tag: '免手机操作',
-    desc: '令牌续期无需手机操作，在中台一键更新令牌；无需额外申请、不用重新扫码，到期只停执行不删号。',
+    title: '中台统一续期',
+    tag: '中台集中操作',
+    desc: '令牌续期无需手机操作，可在中台统一更新令牌；无需额外申请或重新扫码，到期仅停止执行，不删除账号。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.2h14M7 3v2.5M13 3v2.5M7.3 12.1l1.8 1.8 3.5-3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
 

@@ -2,8 +2,8 @@
   <div class="guide-page">
     <PageHero
       eyebrow="脚本使用说明"
-      title="按系统和型号，照着步骤跑起来"
-      desc="从整体操作流程、脚本运行流程，到分机型脚本配置流程与中台接入流程，按顺序照着做即可。"
+      title="按系统与型号查看接入步骤"
+      desc="涵盖整体操作流程、脚本运行流程、分机型脚本配置流程与中台接入流程，请按顺序操作。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">整体操作流程</span>

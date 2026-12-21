@@ -4,7 +4,7 @@
       <div>
         <p class="bigflow-eyebrow">整体流程</p>
         <h2 id="bigflow-title" class="bigflow-title">从环境准备到脚本运行，三步走完</h2>
-        <p class="bigflow-sub">先准备设备运行环境，再把设备接入管理中台，最后让脚本自动跑起来。具体操作放在下方各子流程中查看。</p>
+        <p class="bigflow-sub">首先准备设备运行环境，随后将设备接入管理中台，最终实现脚本自动运行。具体操作请查看下方各子流程。</p>
       </div>
       <span class="bigflow-count">3 个阶段</span>
     </div>

@@ -99,7 +99,7 @@
           <div class="rounded-2xl border border-[#e7e5e2] bg-[#f7f6f3] p-6">
             <h2 class="text-sm font-semibold text-slate-900">没找到答案？</h2>
             <p class="mt-2 text-[13px] leading-6 text-slate-500">
-              把设备数量、每台账号数、当前部署形态发给我们，会更快给出结论。
+              请提供设备数量、单台账号数与当前部署形态，以便快速评估。
             </p>
             <router-link to="/contact" class="btn-primary mt-4">联系与试用</router-link>
           </div>
@@ -113,8 +113,8 @@
         </section>
 
         <CtaBand
-          title="还有问题，直接说"
-          desc="我们不做机器人客服，接入问题由熟悉部署的人直接回复。"
+          title="仍有疑问，欢迎联系"
+          desc="接入与部署问题由方案人员对接说明。"
           primary-label="提交问题"
           primary-to="/contact"
           secondary-label=""
@@ -135,8 +135,8 @@ const faq = computed(() => siteState.data?.faq ?? [])
 
 const licenseRules = [
   { title: '令牌跟着账号走', desc: '令牌绑定账号实例，一个号对应一份令牌；增减设备不影响已有账号令牌。' },
-  { title: '续期与调整全中台操作', desc: '续期、调整有效期都在管理台完成，无需额外申请，也不需要逐台处理。' },
-  { title: '到期保留账号与配置', desc: '令牌到期只停执行，不删号、不登出，令牌续期后直接恢复运行。' },
+  { title: '续期与调整全中台操作', desc: '续期与有效期调整均在管理台完成，无需额外申请或逐台操作。' },
+  { title: '到期保留账号与配置', desc: '令牌到期仅停止执行，不删除账号、不退出登录，续期后自动恢复运行。' },
 ]
 const risks = [
   { no: '01', title: '客观风险', desc: '游戏规则与检测策略可能调整，任何自动化工具都无法承诺零封号风险。' },
