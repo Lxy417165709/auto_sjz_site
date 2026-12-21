@@ -87,8 +87,8 @@
         desc="把设备规模、网络形态和部署要求发给我们，技术同学直接对接。"
         primary-label="联系技术支持"
         primary-to="/contact"
-        secondary-label="查看计费方案"
-        secondary-to="/pricing"
+        secondary-label="打开中台演示"
+        secondary-to="/console"
       />
     </div>
   </div>
@@ -119,7 +119,7 @@ const boundaries = [
 ]
 
 const authFlow = [
-  { title: '按账号开通授权', desc: '授权数量按账号实例计算，设备台数不参与计费，开通后绑定到具体账号。' },
+  { title: '按账号开通授权', desc: '授权按账号实例开通，设备作为执行载体，开通后绑定到具体账号。' },
   { title: '配置与授权随设备同步', desc: '设备接入后自动获取该账号对应的配置与授权信息，不需要逐台配置。' },
   { title: '离线仍按到期时间执行', desc: '到期时间在开通时确定，设备在线、离线或关机都按同一时间点生效。' },
   { title: '到期只停执行', desc: '账号与业务配置保留；续费后恢复执行，无需重建环境或重新登录。' },

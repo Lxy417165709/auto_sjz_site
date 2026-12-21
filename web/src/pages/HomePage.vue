@@ -20,7 +20,7 @@
             </h1>
 
             <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，按号计费低至 ¥0.1 / 天。
+              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，中台一键续费。
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -91,23 +91,22 @@
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-3xl">
-            <p class="eyebrow">五大核心优势</p>
+            <p class="eyebrow">四大核心优势</p>
             <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
               先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
             </h2>
             <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
-              从行为风控、架构扩展、产币闭环、续费交互到计费方式，选择 AZ 的五个直接理由。
+              从行为风控、架构扩展、产币闭环到续费交互，选择 AZ 的四个直接理由。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
         </div>
 
-        <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
           <article
-            v-for="(item, index) in advantages"
+            v-for="item in advantages"
             :key="item.title"
             class="group relative overflow-hidden rounded-[20px] border border-[#dfe6f3] bg-[#fbfcff] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-6"
-            :class="[index < 3 ? 'lg:col-span-2' : 'lg:col-span-3', index === 4 ? 'md:col-span-2' : '']"
           >
             <div class="flex items-start gap-3.5">
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
@@ -224,7 +223,7 @@
               信息、生产、出售、仓库
             </h2>
             <p class="mt-4 text-[15px] leading-7 text-[#5f6c82]">
-              模块按账号启用，规则在中台统一维护并自动同步；模块数量不额外收费。
+              模块按账号启用，规则在中台统一维护并自动同步；模块可按账号按需配置。
             </p>
           </div>
           <router-link to="/features" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">查看完整业务能力 →</router-link>
@@ -472,7 +471,7 @@
           </ul>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <router-link to="/pricing" class="btn-light">查看计费规则</router-link>
+            <router-link to="/docs" class="btn-light">查看授权说明</router-link>
             <router-link to="/console" class="btn-dark">打开中台演示 →</router-link>
           </div>
         </div>
@@ -527,33 +526,33 @@
       </div>
     </section>
 
-    <!-- Pricing -->
+    <!-- Scale & license -->
     <section class="bg-white py-20 sm:py-24">
       <div class="wrap">
         <div class="overflow-hidden rounded-[28px] border border-[#dfe6f3] bg-white shadow-[0_30px_80px_-56px_rgba(36,71,214,0.4)] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
           <div class="relative overflow-hidden bg-[#eef3ff] p-8 text-[#07152e] sm:p-12">
             <div class="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-[#5c86ff]/30 blur-3xl" aria-hidden="true"></div>
             <div class="relative">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-600">算一笔账</p>
-              <h2 class="mt-4 max-w-md text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[34px]">10 台设备、每台 5 个号，一个月 150 元</h2>
-              <p class="mt-10 font-mono text-[11px] tracking-wide text-[#8490a5]">10 台 × 5 个号 × ¥3</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-600">规模化示例</p>
+              <h2 class="mt-4 max-w-md text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[34px]">10 台设备、每台 5 个号，一个中台统一管理</h2>
+              <p class="mt-10 font-mono text-[11px] tracking-wide text-[#8490a5]">10 台设备 × 5 个号</p>
               <div class="mt-3 flex items-end gap-2">
-                <span class="text-[60px] font-semibold leading-none tracking-[-0.05em] text-brand-700 sm:text-[72px]">150</span>
-                <span class="mb-2 text-[13px] text-[#5f6c82]">元 / 月</span>
+                <span class="text-[60px] font-semibold leading-none tracking-[-0.05em] text-brand-700 sm:text-[72px]">50</span>
+                <span class="mb-2 text-[13px] text-[#5f6c82]">个账号实例</span>
               </div>
               <div class="mt-7 space-y-2 border-t border-[#cfd9e8] pt-5 text-[12px] text-[#5f6c82]">
-                <div class="flex items-center justify-between"><span>设备费</span><span class="font-mono text-[#07152e]">0 元</span></div>
-                <div class="flex items-center justify-between"><span>账号费</span><span class="font-mono text-[#07152e]">150 元</span></div>
+                <div class="flex items-center justify-between"><span>设备管理</span><span class="font-mono text-[#07152e]">统一中台</span></div>
+                <div class="flex items-center justify-between"><span>配置同步</span><span class="font-medium text-accent-600">自动下发</span></div>
                 <div class="flex items-center justify-between"><span>续费方式</span><span class="font-medium text-accent-600">中台直接操作</span></div>
               </div>
-              <router-link to="/pricing" class="mt-7 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">用计算器算你的月费 →</router-link>
+              <router-link to="/console" class="mt-7 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
             </div>
           </div>
 
           <div class="p-8 sm:p-12">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">费用规则</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">授权规则</p>
             <ul class="mt-6 divide-y divide-[#dfe6f3]">
-              <li v-for="rule in pricingRules" :key="rule.title" class="py-5 first:pt-0 last:pb-0">
+              <li v-for="rule in licenseRules" :key="rule.title" class="py-5 first:pt-0 last:pb-0">
                 <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#07152e]">{{ rule.title }}</p>
                 <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ rule.desc }}</p>
               </li>
@@ -587,12 +586,12 @@
 
     <div class="wrap">
       <CtaBand
-        title="先按 3 元/号/月 算，再决定规模"
-        desc="告诉我们设备台数与每台账号数，我们给出对应的账号实例数、月费和接入建议。官网不承接下单，开通与续费都在管理台完成。"
+        title="先小规模验证，再逐步扩容"
+        desc="告诉我们设备台数与每台账号数，我们给出接入建议与部署方案。官网仅作产品介绍，授权开通与续费都在管理台完成。"
         primary-label="申请试用"
         primary-to="/contact"
-        secondary-label="了解计费规则"
-        secondary-to="/pricing"
+        secondary-label="查看接入流程"
+        secondary-to="/guide"
       />
     </div>
   </div>
@@ -659,7 +658,7 @@ const coreModules = [
     no: '03',
     name: '出售',
     desc: '按规则自动上架，出售时机、数量与最低价可控。',
-    points: ['定时与最低利润', '全部或按比例出售', '行情参考辅助定价'],
+    points: ['定时与最低利润', '全部或按比例出售', '行情参考辅助设置'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 8.2 5.2 4h9.6L17 8.2V16H3V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.2h14M7.5 11.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
@@ -690,14 +689,14 @@ const quickFaqs = [
 const heroPoints = [
   '实测 3 个月 20 号：0 封 0 冻结 0 追缴',
   '支持水平扩展，设备理论上无上限',
-  '达阈值自动出售 / 购材料（研发中）',
-  '中台一键续费 · 低至 ¥0.1 / 天',
+  '达阈值自动出售 / 采购（研发中）',
+  '中台一键续费，无需激活码',
 ]
 
 const stats = [
   { value: '4 类', label: '自动化业务模块' },
-  { value: '¥3', label: '每号 / 月' },
-  { value: '¥0', label: '设备授权费' },
+  { value: '0 次', label: '个人实测封号 / 冻结 / 追缴' },
+  { value: '∞', label: '理论设备接入数量' },
   { value: '0 个', label: '续费所需激活码' },
 ]
 
@@ -717,7 +716,7 @@ const advantages = [
   },
   {
     title: '产币闭环，自动出售与采购',
-    tag: '材料购买研发中',
+    tag: '材料采购研发中',
     desc: '支持达到设定阈值后自动出售；支持达到阈值后购买制造材料（研发中），减少人工盯守。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v7.6M12.5 8.5c0-1-1.1-1.7-2.5-1.7s-2.5.7-2.5 1.8c0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8s-2.5-.7-2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   },
@@ -727,12 +726,7 @@ const advantages = [
     desc: '续费无需手机操作，在中台一键续费；不用激活码、不用重新扫码，到期只停执行不删号。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.2h14M7 3v2.5M13 3v2.5M7.3 12.1l1.8 1.8 3.5-3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
-  {
-    title: '按号计费，低至 0.1 元 / 天',
-    tag: '设备不收费',
-    desc: '只按账号数量计费，设备作为执行载体不额外收费；¥3 / 号 / 月，折合低至 ¥0.1 / 天。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 4.8V10l6.2 6.2a1.4 1.4 0 0 0 2 0l3.8-3.8a1.4 1.4 0 0 0 0-2L8.8 4.2H3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.8" r="1" fill="currentColor"/></svg>',
-  },
+
 ]
 
 const flowSteps = [
@@ -837,8 +831,8 @@ const risks = [
   },
 ]
 
-const pricingRules = [
-  { title: '按账号计费，设备不计费', desc: '一台设备挂多个号，只按账号数量计费；增加设备不增加授权费用。' },
+const licenseRules = [
+  { title: '授权跟着账号走', desc: '以账号实例开通授权，一个号对应一份授权；设备作为执行载体，增减设备不影响已有账号授权。' },
   { title: '续费与调整全中台操作', desc: '续费、调整授权时长都在管理台完成，无需激活码，也不需要逐台处理。' },
   { title: '到期保留账号与配置', desc: '授权到期只停止执行，不删号、不登出，续费后直接恢复运行。' },
 ]

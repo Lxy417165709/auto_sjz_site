@@ -8,7 +8,6 @@
       <div class="flex flex-wrap gap-2">
         <span class="tag">设备 → 账号 → 模块</span>
         <span class="tag">按设备聚合</span>
-        <span class="tag">3 元 / 号 / 月</span>
         <span class="tag">四类业务模块</span>
         <span class="tag">可交互</span>
         <span class="tag">示意数据</span>
@@ -352,7 +351,7 @@
                     </svg>
                   </span>
                   <p class="mod-empty-title">还没有账号模块</p>
-                  <p class="mod-empty-desc">添加常用模块，或从其他账号同步已有配置。模块只改执行内容，不影响计费。</p>
+                  <p class="mod-empty-desc">添加常用模块，或从其他账号同步已有配置。模块只改执行内容，不影响账号授权。</p>
                   <div class="flex flex-wrap justify-center gap-2">
                     <button type="button" class="el-btn el-btn-primary" @click="openAddModule">+ 添加模块</button>
                     <button type="button" class="el-btn" @click="syncFromOther">从其他账号同步</button>
@@ -363,7 +362,7 @@
 
             <div v-else class="acc-empty">
               <p class="text-sm font-medium text-slate-800">该设备还没有账号</p>
-              <p class="mt-1 text-[12px] leading-5 text-slate-500">账号是执行和计费单位，一个号一份授权，3 元/月；设备台数不计费。</p>
+              <p class="mt-1 text-[12px] leading-5 text-slate-500">账号是执行和授权单位，一个号对应一份授权；设备作为执行载体。</p>
               <button type="button" class="el-btn el-btn-primary mt-4" @click="openAddAccount(selectedDevice)">+ 添加账号</button>
             </div>
           </main>
@@ -632,7 +631,7 @@
 
           <div class="cm-total-bar">
             <span>全部合计：哈弗币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
-            <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }} · 月费 ¥{{ totalAccounts * 3 }}（3 元/号）</span>
+            <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }}</span>
           </div>
         </div>
 
@@ -648,7 +647,7 @@
     <div v-if="showAddAccount" class="modal-mask" @click.self="showAddAccount = false">
       <div class="modal-panel">
         <div class="modal-head">
-          <div><h3>新增账号</h3><p>账号是执行和计费单位，一个号一份授权。</p></div>
+          <div><h3>新增账号</h3><p>账号是执行和授权单位，一个号对应一份授权。</p></div>
           <button type="button" class="modal-close" @click="showAddAccount = false">×</button>
         </div>
         <div class="modal-body">
@@ -686,7 +685,7 @@
     <div v-if="showAddModule" class="modal-mask" @click.self="showAddModule = false">
       <div class="modal-panel">
         <div class="modal-head">
-          <div><h3>添加模块</h3><p>模块只改执行内容，不加钱；计费仍按账号实例算。</p></div>
+          <div><h3>添加模块</h3><p>模块只改执行内容，按账号按需启用，不影响账号授权。</p></div>
           <button type="button" class="modal-close" @click="showAddModule = false">×</button>
         </div>
         <div class="modal-body !py-2">

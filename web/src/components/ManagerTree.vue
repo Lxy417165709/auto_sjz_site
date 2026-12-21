@@ -10,9 +10,9 @@
 
     <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-[12px] text-slate-600">
       <span class="tag">支撑能力</span>
-      <span><span class="font-medium text-slate-900">授权与计费</span>按账号实例开通授权</span>
+      <span><span class="font-medium text-slate-900">授权管理</span>按账号实例开通授权</span>
       <span class="text-slate-300">·</span>
-      <span><span class="font-medium text-slate-900">行情与目录</span>提供物品与价格参考</span>
+      <span><span class="font-medium text-slate-900">行情与目录</span>提供物品与行情参考</span>
       <span class="text-slate-300">·</span>
       <span><span class="font-medium text-slate-900">监控与告警</span>状态汇总与异常提醒</span>
     </div>

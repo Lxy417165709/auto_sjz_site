@@ -35,7 +35,7 @@ export function loadSite(): Promise<void> {
   return pending
 }
 
-/** 登录与购买统一跳转管理台；未配置时退回联系页。 */
+/** 登录管理台跳转；未配置时退回联系页。 */
 export function managerEntry(): string {
   const fromMeta = siteState.data?.meta.managerUrl?.trim()
   if (fromMeta) return fromMeta

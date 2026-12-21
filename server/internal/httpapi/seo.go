@@ -52,7 +52,7 @@ func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
 		switch route {
 		case "/":
 			priority = "1.0"
-		case "/pricing", "/tech", "/deploy", "/start", "/console":
+		case "/tech", "/deploy", "/start", "/console":
 			priority = "0.8"
 		}
 		fmt.Fprintf(&b, "  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n",

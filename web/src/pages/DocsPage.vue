@@ -8,7 +8,7 @@
       <div class="flex flex-wrap gap-2">
         <span class="tag">业务快速开始</span>
         <span class="tag">业务模块</span>
-        <span class="tag">授权与计费</span>
+        <span class="tag">授权与续费</span>
         <span class="tag">配置同步</span>
         <span class="tag">监控与通知</span>
       </div>

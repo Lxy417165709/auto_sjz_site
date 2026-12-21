@@ -100,12 +100,11 @@ const open = ref(false)
 const fallbackNav: NavItem[] = [
   { label: '业务介绍', href: '/' },
   { label: '开始使用', href: '/guide' },
-  { label: '计费方案', href: '/pricing' },
   { label: '常见问题', href: '/faq' },
 ]
 
 const nav = computed<NavItem[]>(() => siteState.data?.site.nav ?? fallbackNav)
-const cta = computed<LinkItem>(() => siteState.data?.site.cta ?? { label: '登录 / 购买', href: '' })
+const cta = computed<LinkItem>(() => siteState.data?.site.cta ?? { label: '登录管理台', href: '' })
 const secondary = computed<LinkItem>(() => siteState.data?.site.secondaryCta ?? { label: '中台演示', href: '/console' })
 const managerLink = computed(() => managerEntry())
 

@@ -2,8 +2,8 @@
   <div>
     <PageHero
       eyebrow="FAQ"
-      title="先把计费、授权、接入三件事问清楚"
-      desc="官网只做介绍，登录与购买在管理台完成。下面这些回答来自实际接入中最常被问到的点，覆盖计费、授权、业务模块与部署方式。"
+      title="先把授权、接入与使用三件事问清楚"
+      desc="官网只做介绍，账号开通与管理在管理台完成。下面这些回答来自实际接入中最常被问到的点，覆盖授权、业务模块与部署方式。"
     />
 
     <div class="wrap">
@@ -71,7 +71,7 @@
           <div class="rounded-2xl border border-slate-200 p-6">
             <h2 class="text-sm font-semibold text-slate-900">想先看规则细节</h2>
             <p class="mt-2 text-[13px] leading-6 text-slate-500">
-              计费换算、授权与到期规则、业务模块配置和日常管理，使用文档里有完整说明。
+              授权与到期规则、续费方式、业务模块配置和日常管理，使用文档里有完整说明。
             </p>
             <router-link to="/docs" class="btn-secondary mt-4">打开使用文档</router-link>
           </div>

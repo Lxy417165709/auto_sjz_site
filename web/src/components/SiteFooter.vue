@@ -33,7 +33,7 @@
       <div class="wrap flex flex-col gap-3 py-6 text-xs text-[#8490a5] sm:flex-row sm:items-center sm:justify-between">
         <p>{{ site?.copyright || '© 2026 AZ. All rights reserved.' }}</p>
         <div class="flex flex-wrap items-center gap-4">
-          <span>官网仅做产品介绍，登录与购买在管理台完成</span>
+          <span>官网仅做产品介绍，登录与授权管理在管理台完成</span>
           <a v-if="site?.icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" class="hover:text-slate-300">
             {{ site.icp }}
           </a>
@@ -51,7 +51,7 @@ import { siteState } from '@/lib/site'
 const site = computed(() => siteState.data?.site ?? null)
 const contact = computed(() => site.value?.contact ?? null)
 const columns = computed(() => site.value?.footer ?? [
-  { title: '业务', links: [{ label: '业务能力', href: '/features' }, { label: '计费方案', href: '/pricing' }] },
+  { title: '业务', links: [{ label: '业务能力', href: '/features' }, { label: '使用文档', href: '/docs' }] },
   { title: '技术接入', links: [{ label: '技术概览', href: '/tech' }, { label: '部署方式', href: '/deploy' }] },
   { title: '支持', links: [{ label: '常见问题', href: '/faq' }, { label: '联系与试用', href: '/contact' }] },
 ])

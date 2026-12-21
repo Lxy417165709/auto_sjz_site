@@ -2,15 +2,15 @@
   <div>
     <PageHero
       eyebrow="业务能力"
-      title="少花冤枉钱，少做重复操作"
-      desc="按号收费、统一管理、业务自动化、监控通知——业务上最常被问的事放在最前面。部署形态与数据边界统一放在「技术接入」，不干扰判断。"
+      title="统一管理，少做重复操作"
+      desc="统一管理、业务自动化、监控通知——业务上最常被问的事放在最前面。部署形态与数据边界统一放在「技术接入」，不干扰判断。"
     >
       <div class="flex flex-wrap gap-2">
-        <span class="tag">3 元 / 号 / 月</span>
-        <span class="tag">设备不计费</span>
+        <span class="tag">统一配置</span>
         <span class="tag">批量管理</span>
         <span class="tag">业务自动化</span>
         <span class="tag">监控通知</span>
+        <span class="tag">断连可运行</span>
       </div>
     </PageHero>
 
@@ -42,27 +42,27 @@
       </section>
 
       <section class="mt-14 rounded-3xl border border-[#e7e5e2] bg-[#f7f6f3] px-5 py-10 sm:px-9">
-        <p class="eyebrow">收费方式对比</p>
-        <h2 class="h2 mt-2">按设备，还是按号</h2>
+        <p class="eyebrow">管理方式对比</p>
+        <h2 class="h2 mt-2">单机脚本，还是中台管理</h2>
         <div class="mt-6 overflow-x-auto">
           <table class="w-full min-w-[680px] border-separate border-spacing-y-2 text-left text-sm">
             <thead>
               <tr class="text-xs uppercase tracking-[0.12em] text-slate-500">
                 <th class="w-[24%] px-4 py-2 font-medium">对比项</th>
-                <th class="w-[32%] px-4 py-2 font-medium">传统按设备</th>
-                <th class="w-[44%] px-4 py-2 font-medium">按号方案</th>
+                <th class="w-[32%] px-4 py-2 font-medium">单机脚本</th>
+                <th class="w-[44%] px-4 py-2 font-medium">AZ 中台</th>
               </tr>
             </thead>
             <tbody>
               <tr v-for="row in compareRows" :key="row.item" class="bg-white text-slate-700">
                 <td class="rounded-l-xl px-4 py-3 font-medium text-slate-900">{{ row.item }}</td>
-                <td class="px-4 py-3 text-slate-500">{{ row.device }}</td>
-                <td class="rounded-r-xl px-4 py-3 text-brand-700">{{ row.account }}</td>
+                <td class="px-4 py-3 text-slate-500">{{ row.script }}</td>
+                <td class="rounded-r-xl px-4 py-3 text-brand-700">{{ row.platform }}</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="mt-4 text-[12px] leading-5 text-slate-500">按号计费以账号实例为单位，3 元/号/月；设备台数不参与计费。</p>
+        <p class="mt-4 text-[12px] leading-5 text-slate-500">配置、设备、账号与授权都收进同一套中台，规模扩大后管理方式不变。</p>
       </section>
 
       <section class="grid gap-4 py-14 sm:py-16 lg:grid-cols-3">
@@ -73,10 +73,10 @@
       </section>
 
       <CtaBand
-        title="先算清账号，再谈接入"
-        desc="告诉我们设备台数与每台账号数，我们按 3 元/号/月 给出月费，再讨论接入方式。"
-        primary-label="算一下月费"
-        primary-to="/pricing"
+        title="先看是否适合你的设备规模"
+        desc="告诉我们设备台数与每台账号数，我们给出接入建议与部署方案。"
+        primary-label="申请试用"
+        primary-to="/contact"
         secondary-label="看看管理台"
         secondary-to="/console"
       />
@@ -89,9 +89,9 @@ import PageHero from '@/components/PageHero.vue'
 import CtaBand from '@/components/CtaBand.vue'
 
 const stats = [
-  { value: '¥3', label: '单个账号月费', desc: '按账号实例结算，设备台数不额外收费。' },
   { value: '4 类', label: '自动化业务模块', desc: '信息、生产、出售与仓库，按账号启用。' },
   { value: '1 个中台', label: '设备与账号集中管理', desc: '批量同步配置、集中查看状态，不用逐台登录。' },
+  { value: '0 个', label: '续费所需激活码', desc: '续费与授权调整都在中台完成，不用重新扫码。' },
 ]
 
 const capabilities = [
@@ -116,7 +116,7 @@ const capabilities = [
   {
     tag: '交易',
     title: '出售规则可控',
-    desc: '出售支持定时、最低利润、全部或按比例出售，并可按行情参考设置价格。',
+    desc: '出售支持定时、最低利润、全部或按比例出售，并可按行情参考设置出售条件。',
     points: ['最低利润与出售比例', '定时或按条件出售', '支持行情参考锚定'],
   },
   {
@@ -134,16 +134,16 @@ const capabilities = [
 ]
 
 const compareRows = [
-  { item: '计费单位', device: '按设备台数', account: '按账号实例（3 元/号/月）' },
-  { item: '设备增减', device: '每加一台就加一份费用', account: '加设备不额外收费' },
-  { item: '账号增减', device: '一台设备挂多少号都一样', account: '加一个号算一个，减一个省一个' },
-  { item: '闲置成本', device: '设备闲着也要付整套', account: '只为实际账号付费' },
-  { item: '账单核对', device: '按台数对，难对应到账号', account: '账号数 × 3 元，账目直接可对' },
+  { item: '配置方式', script: '逐台导入，手工改参数', platform: '统一配置，自动同步' },
+  { item: '设备规模', script: '一台设备一套脚本', platform: '支持水平扩展，设备理论上无上限' },
+  { item: '设备增减', script: '重复部署与维护', platform: '新设备接入自动同步配置' },
+  { item: '账号管理', script: '逐台登录操作', platform: '设备下集中管理多个账号' },
+  { item: '续费与到期', script: '激活码逐台处理', platform: '中台续费，到期只停执行不删号' },
 ]
 
 const scenes = [
-  { title: '多账号运营', desc: '一台设备多个号，按号结算更贴近实际成本结构。' },
-  { title: '设备逐步扩容', desc: '先小规模跑通，再按账号数扩，预算跟着业务走。' },
+  { title: '多账号运营', desc: '一台设备多个号，账号归属与配置集中管理。' },
+  { title: '设备逐步扩容', desc: '先小规模跑通，再按批次扩展设备，配置自动同步。' },
   { title: '长期稳定运行', desc: '到期不删号、不登出，续费即恢复，减少重复配置。' },
 ]
 </script>
