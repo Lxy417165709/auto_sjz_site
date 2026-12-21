@@ -39,10 +39,6 @@
             </button>
           </div>
 
-          <div class="topbar-right">
-            <span class="hidden text-[11px] text-slate-400 sm:inline">刷新于 {{ refreshLabel }}</span>
-            <button type="button" class="topbar-refresh" @click="refresh">刷新</button>
-          </div>
         </div>
 
         <!-- 业务配置 -->
@@ -239,7 +235,7 @@
                                 </select>
                               </td>
                               <td><span class="mc-chip" :class="item.status === '制造中' ? 'busy' : 'done'">{{ item.name }}</span></td>
-                              <td class="muted">{{ item.left }}</td>
+                              <td class="muted">{{ countdownText(item.left) }}</td>
                               <td><button type="button" role="switch" :aria-checked="item.enabled" class="switch !h-[15px] !w-[30px]" :class="{ on: item.enabled }" @click="item.enabled = !item.enabled"><i></i></button></td>
                               <td><button type="button" class="el-btn-text danger" @click="removeProduceItem(m, ii)">移除</button></td>
                             </tr>
@@ -301,7 +297,7 @@
                               <td>{{ item.prop }}</td>
                               <td>{{ item.count }}</td>
                               <td class="muted">{{ item.schedule }}</td>
-                              <td class="muted">{{ item.left }}</td>
+                              <td class="muted">{{ countdownText(item.left) }}</td>
                               <td><button type="button" role="switch" :aria-checked="item.enabled" class="switch !h-[15px] !w-[30px]" :class="{ on: item.enabled }" @click="item.enabled = !item.enabled"><i></i></button></td>
                             </tr>
                           </tbody>
@@ -317,7 +313,7 @@
                               <td>
                                 <select v-model="item.channel" class="mini-select !w-full"><option value="market">集市</option><option value="ammo">子弹</option></select>
                               </td>
-                              <td class="muted">{{ item.left }}</td>
+                              <td class="muted">{{ countdownText(item.left) }}</td>
                               <td><button type="button" role="switch" :aria-checked="item.enabled" class="switch !h-[15px] !w-[30px]" :class="{ on: item.enabled }" @click="item.enabled = !item.enabled"><i></i></button></td>
                             </tr>
                           </tbody>
@@ -368,9 +364,7 @@
               <p>设备中控 · 卡片布局 · 演示数据</p>
             </div>
             <div class="banner-actions">
-              <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
               <button type="button" class="el-btn" @click="showTokens = true">令牌 <b class="text-[#2f6bff]">{{ availableTokens }}</b></button>
-              <button type="button" class="el-btn el-btn-primary" @click="refresh">刷新</button>
             </div>
           </div>
 
@@ -569,7 +563,7 @@
                           <div class="expand-inner">
                             <span class="text-[11px] font-semibold text-slate-500">生产物品</span>
                             <span v-for="(p, pi) in account.produce" :key="pi" class="produce-chip" :class="{ done: p.status === '已完成' }">
-                              {{ p.name }} · {{ p.status }}<template v-if="p.left !== '—'"> · 剩余 {{ p.left }}</template>
+                              {{ p.name }} · {{ p.status }}<template v-if="p.left !== '—'"> · 剩余 {{ countdownText(p.left) }}</template>
                             </span>
                             <span class="ml-auto text-[10px] text-slate-400">设备 {{ deviceKeyOf(account) }} · 数据更新于 {{ account.updated }}</span>
                           </div>
@@ -594,10 +588,6 @@
             <div>
               <h2>业务趋势</h2>
               <p>近 7 / 30 天每日快照 · 哈夫币与总资产变化</p>
-            </div>
-            <div class="banner-actions">
-              <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
-              <button type="button" class="el-btn el-btn-primary" @click="refresh">刷新</button>
             </div>
           </div>
 
@@ -762,7 +752,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 
 type TabKey = 'config' | 'status' | 'trend'
@@ -780,7 +770,7 @@ interface ModuleCfg {
   [key: string]: any
 }
 
-interface ProduceItem { name: string; status: string; left: string }
+interface ProduceItem { name: string; status: string; left: number | string }
 
 interface Account {
   id: string
@@ -822,24 +812,38 @@ const tabs: { key: TabKey; label: string }[] = [
 ]
 
 const activeTab = ref<TabKey>('config')
-const refreshedAt = ref(new Date())
 const toastMsg = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | undefined
 
-const refreshLabel = computed(() => {
-  const t = refreshedAt.value
-  return `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}:${String(t.getSeconds()).padStart(2, '0')}`
+const clockSec = ref(0)
+const clockStartedAt = Date.now()
+let clockTimer: ReturnType<typeof setInterval> | undefined
+
+const pad2 = (value: number) => String(value).padStart(2, '0')
+function fmtHms(totalSec: number) {
+  const sec = Math.max(0, Math.floor(totalSec))
+  return `${pad2(Math.floor(sec / 3600))}:${pad2(Math.floor((sec % 3600) / 60))}:${pad2(sec % 60)}`
+}
+function countdownText(left: number | string | null | undefined) {
+  if (left == null || left === '—') return '—'
+  if (typeof left === 'string') return left
+  const remain = left - clockSec.value
+  if (remain <= 0) return '可执行'
+  return fmtHms(remain)
+}
+onMounted(() => {
+  clockTimer = setInterval(() => {
+    clockSec.value = Math.floor((Date.now() - clockStartedAt) / 1000)
+  }, 1000)
+})
+onBeforeUnmount(() => {
+  if (clockTimer) clearInterval(clockTimer)
 })
 
 function notify(message: string) {
   toastMsg.value = message
   if (toastTimer) clearTimeout(toastTimer)
   toastTimer = setTimeout(() => (toastMsg.value = ''), 2600)
-}
-
-function refresh() {
-  refreshedAt.value = new Date()
-  notify('已刷新演示数据')
 }
 
 const moduleMeta: Record<ModuleKey, { label: string; desc: string; priority: number }> = {
@@ -868,9 +872,9 @@ function makeModule(key: ModuleKey): ModuleCfg {
   if (key === 'produce') {
     base.produce = {
       items: [
-        { dept: '技术中心', prop: '共振人体工程握把', name: '共振人体工程握把', status: '制造中', left: '02:41', enabled: true },
+        { dept: '技术中心', prop: '共振人体工程握把', name: '共振人体工程握把', status: '制造中', left: 161, enabled: true },
         { dept: '工作台', prop: '5.7x28mm SS190', name: '5.7x28mm SS190', status: '排队中', left: '—', enabled: true },
-        { dept: '制药台', prop: '战地医疗箱', name: '战地医疗箱', status: '制造中', left: '00:58', enabled: true },
+        { dept: '制药台', prop: '战地医疗箱', name: '战地医疗箱', status: '制造中', left: 58, enabled: true },
         { dept: '防具台', prop: '精英防弹背心', name: '精英防弹背心', status: '空闲', left: '—', enabled: true },
       ],
     }
@@ -892,10 +896,10 @@ function makeModule(key: ModuleKey): ModuleCfg {
     }
   }
   if (key === 'stock') {
-    base.stock = { items: [{ prop: '金条', count: 18, schedule: '每6小时', left: '03:12', enabled: true }] }
+    base.stock = { items: [{ prop: '金条', count: 18, schedule: '每6小时', left: 11520, enabled: true }] }
   }
   if (key === 'exchange') {
-    base.exchange = { items: [{ prop: '曼德尔砖', channel: 'market', left: '01:20', enabled: true }] }
+    base.exchange = { items: [{ prop: '曼德尔砖', channel: 'market', left: 4800, enabled: true }] }
   }
   if (key === 'warehouse') {
     base.warehouse = { used: 248, total: 400, pct: 62 }
@@ -908,7 +912,7 @@ function makeAccount(base: Omit<Account, 'modules' | 'produce'>, moduleKeys: Mod
     ...base,
     modules: moduleKeys.map(makeModule),
     produce: [
-      { name: '共振人体工程握把', status: '制造中', left: '02:41' },
+      { name: '共振人体工程握把', status: '制造中', left: 161 },
       { name: '5.7x28mm SS190', status: '排队中', left: '—' },
       { name: '战地医疗箱', status: '已完成', left: '×12' },
       { name: '精英防弹背心', status: '空闲', left: '—' },
@@ -1003,7 +1007,7 @@ const deviceSummaries = computed(() => groupedDevices.value.map((device) => {
     return {
       label,
       product: task && status !== '空闲' && status !== '已完成' ? task.name : status === '已完成' ? `${task.name} ×12` : '空闲',
-      remain: task && task.left !== '—' && status !== '空闲' ? task.left : '—',
+      remain: task && task.left !== '—' && status !== '空闲' ? countdownText(task.left) : '—',
       status,
     }
   })
@@ -1474,16 +1478,7 @@ function shortDate(value: string) {
   transition: all 0.15s ease;
 }
 .demo-tab.active { background: #fff; color: #0f172a; }
-.topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .mask-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
-.topbar-refresh {
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 4px 12px;
-  font-size: 11px;
-  color: #cbd5e1;
-}
-.topbar-refresh:hover { color: #fff; border-color: rgba(255, 255, 255, 0.32); }
 
 .accounts-page {
   display: grid;
@@ -1830,16 +1825,6 @@ function shortDate(value: string) {
 }
 .console-page .switch.on {
   background: var(--demo-primary);
-}
-.console-page .topbar-refresh {
-  border-color: #d8e2f0;
-  background: rgba(255, 255, 255, .9);
-  color: #4b5563;
-}
-.console-page .topbar-refresh:hover {
-  border-color: var(--demo-primary-border);
-  color: #1d5fd8;
-  background: #fff;
 }
 .console-page .acc-side {
   border-color: var(--demo-border);
