@@ -63,21 +63,18 @@
 
 
     <!-- Stats -->
-    <section class="border-y border-[#dfe6f3] bg-white">
-      <div class="wrap grid grid-cols-2 sm:grid-cols-3">
+    <section class="border-y border-[#dfe6f3] bg-gradient-to-r from-[#f7faff] via-white to-[#f4f8ff]">
+      <div class="wrap grid grid-cols-1 sm:grid-cols-3">
         <div
           v-for="(stat, index) in stats"
           :key="stat.label"
-          class="py-6 sm:py-7"
-          :class="[
-            index > 0 ? 'sm:border-l sm:border-[#dfe6f3] sm:pl-8' : '',
-            index % 2 === 1 ? 'border-l border-[#dfe6f3] pl-5 sm:pl-8' : '',
-          ]"
+          class="py-6 sm:py-8"
+          :class="index > 0 ? 'border-t border-[#dfe6f3] sm:border-l sm:border-t-0 sm:pl-8' : ''"
         >
           <p class="text-[15px] font-semibold leading-snug tracking-[-0.02em] text-[#07152e] sm:text-[17px]">{{ stat.label }}</p>
-          <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span class="inline-flex w-fit max-w-full items-center rounded-md bg-brand-50 px-2 py-1 text-[13px] font-bold leading-tight text-brand-700 sm:text-[14px]">{{ stat.value }}</span>
-            <span v-if="stat.note" class="text-[11px] font-medium leading-tight text-brand-600 sm:text-[12px]">{{ stat.note }}</span>
+          <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+            <span class="inline-flex w-fit max-w-full items-center rounded-xl bg-brand-50 px-3 py-2 text-[24px] font-extrabold leading-none tracking-[-0.03em] text-brand-700 ring-1 ring-brand-100 sm:text-[28px]">{{ stat.value }}</span>
+            <span v-if="stat.note" class="text-[12px] font-semibold leading-tight text-brand-600">{{ stat.note }}</span>
           </div>
         </div>
       </div>
@@ -508,9 +505,9 @@ const compareRows = [
 ]
 
 const stats = [
-  { value: '4 类', label: '业务模块', note: '未来持续扩展' },
   { value: '0', label: '封号 / 冻结 / 追缴' },
   { value: '∞', label: '设备接入数量' },
+  { value: '4 类', label: '业务模块', note: '未来持续扩展' },
 ]
 
 const advantages = [
