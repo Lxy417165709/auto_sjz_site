@@ -3,10 +3,9 @@
     <header class="rf-head">
       <div>
         <p class="rf-eyebrow">脚本运行流程</p>
-        <h2 id="rf-title" class="rf-title">脚本整体运行流程：有号开屏干活，没号熄屏等下一轮</h2>
-        <p class="rf-sub">脚本开启后按轮次循环：每轮只判断一次「还有没有可用账号」——有号就开屏解锁、登录账号并执行该账号的业务模块，本轮还有号就切号接着跑；没有号（或所有号都跑完）就熄屏，等待下一轮自动开始。</p>
+        <h2 id="rf-title" class="rf-title">脚本整体运行流程：可用账号自动执行，无可用账号进入等待</h2>
       </div>
-      <span class="rf-count">1 个判断 · 有号开屏 · 没号熄屏</span>
+      <span class="rf-count">账号判断 · 自动执行 · 无号等待</span>
     </header>
 
     <div class="rf-board">
@@ -314,13 +313,6 @@
   font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.18;
-}
-.rf-sub {
-  margin-top: 8px;
-  max-width: 900px;
-  color: #5f6c82;
-  font-size: 13px;
-  line-height: 1.75;
 }
 .rf-count {
   flex: none;
