@@ -2,8 +2,8 @@
   <div>
     <PageHero
       eyebrow="技术接入"
-      title="部署、数据与授权，边界一目了然"
-      desc="面向技术评估与部署负责人：这里只说明部署形态、系统组成、授权边界与监控能力，方便判断是否能接入，不展开内部实现细节。"
+      title="部署、数据与令牌，边界一目了然"
+      desc="面向技术评估与部署负责人：这里只说明部署形态、系统组成、令牌边界与监控能力，方便判断是否能接入，不展开内部实现细节。"
     >
       <div class="mb-5">
         <TechTabs />
@@ -26,7 +26,7 @@
           <router-link to="/deploy" class="text-sm font-medium text-brand-600 hover:text-brand-700">看部署方式 →</router-link>
         </div>
         <p class="lead mt-4 max-w-3xl">
-          管理台统一维护设备、账号与业务配置；设备规模扩大时按区域或批次拆分节点。设备接入后自动同步配置与授权，并持续上报运行状态。
+          管理台统一维护设备、账号与业务配置；设备规模扩大时按区域或批次拆分节点。设备接入后自动同步配置与令牌，并持续上报运行状态。
         </p>
         <ManagerTree class="mt-6" />
       </section>
@@ -41,7 +41,7 @@
 
       <section class="mt-4 grid gap-4 py-14 sm:py-16 lg:grid-cols-[1fr_1fr]">
         <div class="rounded-3xl border border-slate-200 p-7">
-          <p class="eyebrow">授权边界</p>
+          <p class="eyebrow">令牌边界</p>
           <h2 class="mt-2 text-xl font-semibold text-slate-900">按账号生效，离线同样遵守到期时间</h2>
           <ol class="mt-5 space-y-4">
             <li v-for="(step, i) in authFlow" :key="step.title" class="flex gap-3">
@@ -107,9 +107,9 @@ const boundaries = [
     desc: '设备、账号与业务规则都在管理台维护；设备离线期间保持最近一次同步配置，恢复后自动对齐，避免多点修改导致状态漂移。',
   },
   {
-    tag: '授权边界',
-    title: '授权跟着账号走',
-    desc: '每份授权绑定账号实例并有明确到期时间；到期只停业务执行，不删除账号、不改动配置，续费后即可恢复。',
+    tag: '令牌边界',
+    title: '令牌跟着账号走',
+    desc: '每份令牌绑定账号实例并有明确到期时间；到期只停业务执行，不删除账号、不改动配置，令牌续期后即可恢复。',
   },
   {
     tag: '数据边界',
@@ -119,15 +119,15 @@ const boundaries = [
 ]
 
 const authFlow = [
-  { title: '按账号开通授权', desc: '授权按账号实例开通，设备作为执行载体，开通后绑定到具体账号。' },
-  { title: '配置与授权随设备同步', desc: '设备接入后自动获取该账号对应的配置与授权信息，不需要逐台配置。' },
+  { title: '按账号绑定令牌', desc: '令牌按账号实例开通，设备作为执行载体，开通后绑定到具体账号。' },
+  { title: '配置与令牌随设备同步', desc: '设备接入后自动获取该账号对应的配置与令牌信息，不需要逐台配置。' },
   { title: '离线仍按到期时间执行', desc: '到期时间在开通时确定，设备在线、离线或关机都按同一时间点生效。' },
-  { title: '到期只停执行', desc: '账号与业务配置保留；续费后恢复执行，无需重建环境或重新登录。' },
+  { title: '到期只停执行', desc: '账号与业务配置保留；令牌续期后恢复执行，无需重建环境或重新登录。' },
 ]
 
 const observability = [
   { title: '业务状态', desc: '设备在线/离线、账号状态、执行结果与仓库占用集中展示。' },
-  { title: '异常通知', desc: '执行异常、账号异常与授权临期按配置渠道提醒，便于及时处理。' },
+  { title: '异常通知', desc: '执行异常、账号异常与令牌临期按配置渠道提醒，便于及时处理。' },
   { title: '服务运行监控', desc: '管理台运行状态、请求量与响应耗时可视化，支持接入告警。' },
 ]
 </script>

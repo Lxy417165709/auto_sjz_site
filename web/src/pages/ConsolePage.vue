@@ -89,7 +89,7 @@
                   <span class="acc-dot" :class="accountDot(account)"></span>
                   <span class="acc-label">{{ account.type }}：{{ displayAccount(account) }}</span>
                   <span v-if="!account.enabled" class="off-tag">已禁</span>
-                  <span v-if="account.license === '已到期'" class="off-tag warn">待授权</span>
+                  <span v-if="account.license === '已到期'" class="off-tag warn">待配置</span>
                 </button>
                 <p v-if="!device.accounts.length" class="empty-dev">
                   {{ device.approval === 'pending' ? '等待设备接入并审核' : '暂无账号，点 +账号 添加' }}
@@ -122,10 +122,10 @@
 
               <div v-if="accountView.license === '已到期'" class="license-alert">
                 <div>
-                  <p class="font-medium text-amber-800">授权已到期，执行已停止</p>
-                  <p class="mt-0.5 text-[12px] leading-5 text-amber-700">账号、设备和模块配置都保留，续费后继续执行，不用重新登录。</p>
+                  <p class="font-medium text-amber-800">令牌已到期，执行已停止</p>
+                  <p class="mt-0.5 text-[12px] leading-5 text-amber-700">账号、设备和模块配置都保留，令牌续期后继续执行，不用重新登录。</p>
                 </div>
-                <button type="button" class="el-btn" @click="openRenew(accountView)">去续费</button>
+                <button type="button" class="el-btn" @click="openRenew(accountView)">更新令牌</button>
               </div>
 
               <section class="mod-section">
@@ -258,13 +258,13 @@
 
                       <template v-else-if="m.key === 'sell'">
                         <div class="mc-table-scroll"><table class="mc-table">
-                          <thead><tr><th>物品</th><th style="width: 112px">出售方式</th><th style="width: 100px">最低价</th><th style="width: 58px">启用</th><th style="width: 54px"></th></tr></thead>
+                          <thead><tr><th>物品</th><th style="width: 112px">出售方式</th><th style="width: 100px">最低门槛</th><th style="width: 58px">启用</th><th style="width: 54px"></th></tr></thead>
                           <tbody>
                             <tr v-for="(item, ii) in m.sell.items" :key="ii">
                               <td>{{ item.prop }}</td>
                               <td>
                                 <select v-model="item.mode" class="mini-select !w-full">
-                                  <option value="market">集市最低价</option>
+                                  <option value="market">集市最低门槛</option>
                                   <option value="single">单件出售</option>
                                   <option value="all">全部出售</option>
                                 </select>
@@ -280,7 +280,7 @@
 
                       <template v-else-if="m.key === 'buy'">
                         <div class="mc-table-scroll"><table class="mc-table">
-                          <thead><tr><th>物品</th><th style="width: 58px">当前</th><th style="width: 64px">目标</th><th style="width: 76px">最高价</th><th style="width: 98px">定时</th><th style="width: 58px">启用</th></tr></thead>
+                          <thead><tr><th>物品</th><th style="width: 58px">当前</th><th style="width: 64px">目标</th><th style="width: 76px">最高上限</th><th style="width: 98px">定时</th><th style="width: 58px">启用</th></tr></thead>
                           <tbody>
                             <tr v-for="(item, ii) in m.buy.items" :key="ii">
                               <td>{{ item.prop }}</td>
@@ -298,7 +298,7 @@
                             </tr>
                           </tbody>
                         </table></div>
-                        <div class="add-row"><button type="button" class="el-btn-text" @click="addBuyItem(m)">+ 添加购买物品</button></div>
+                        <div class="add-row"><button type="button" class="el-btn-text" @click="addBuyItem(m)">+ 添加采购物品</button></div>
                       </template>
 
                       <template v-else-if="m.key === 'stock'">
@@ -351,7 +351,7 @@
                     </svg>
                   </span>
                   <p class="mod-empty-title">还没有账号模块</p>
-                  <p class="mod-empty-desc">添加常用模块，或从其他账号同步已有配置。模块只改执行内容，不影响账号授权。</p>
+                  <p class="mod-empty-desc">添加常用模块，或从其他账号同步已有配置。模块只改执行内容，不影响账号令牌配置。</p>
                   <div class="flex flex-wrap justify-center gap-2">
                     <button type="button" class="el-btn el-btn-primary" @click="openAddModule">+ 添加模块</button>
                     <button type="button" class="el-btn" @click="syncFromOther">从其他账号同步</button>
@@ -362,7 +362,7 @@
 
             <div v-else class="acc-empty">
               <p class="text-sm font-medium text-slate-800">该设备还没有账号</p>
-              <p class="mt-1 text-[12px] leading-5 text-slate-500">账号是执行和授权单位，一个号对应一份授权；设备作为执行载体。</p>
+              <p class="mt-1 text-[12px] leading-5 text-slate-500">账号是执行单位，一个号对应一份令牌；设备作为执行载体。</p>
               <button type="button" class="el-btn el-btn-primary mt-4" @click="openAddAccount(selectedDevice)">+ 添加账号</button>
             </div>
           </main>
@@ -377,7 +377,7 @@
             </div>
             <div class="banner-actions">
               <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
-              <button type="button" class="el-btn" @click="showTokens = true">授权令牌 <b class="text-[#2f6bff]">{{ availableTokens }}</b></button>
+              <button type="button" class="el-btn" @click="showTokens = true">令牌 <b class="text-[#2f6bff]">{{ availableTokens }}</b></button>
               <button type="button" class="el-btn el-btn-primary" @click="refresh">刷新</button>
             </div>
           </div>
@@ -608,7 +608,7 @@
                         <td>
                           <span class="el-tag" :class="licenseClass(account.license)">{{ account.license }}</span>
                           <span class="ml-1 text-[10px] text-slate-400">{{ shortDate(account.expire) }}</span>
-                          <button type="button" class="el-btn-text ml-1" @click.stop="openRenew(account)">续费</button>
+                          <button type="button" class="el-btn-text ml-1" @click.stop="openRenew(account)">续期</button>
                         </td>
                       </tr>
                       <tr v-if="isRowExpanded(account.id)" class="expand-row">
@@ -647,7 +647,7 @@
     <div v-if="showAddAccount" class="modal-mask" @click.self="showAddAccount = false">
       <div class="modal-panel">
         <div class="modal-head">
-          <div><h3>新增账号</h3><p>账号是执行和授权单位，一个号对应一份授权。</p></div>
+          <div><h3>新增账号</h3><p>账号是执行单位，一个号对应一份令牌。</p></div>
           <button type="button" class="modal-close" @click="showAddAccount = false">×</button>
         </div>
         <div class="modal-body">
@@ -685,7 +685,7 @@
     <div v-if="showAddModule" class="modal-mask" @click.self="showAddModule = false">
       <div class="modal-panel">
         <div class="modal-head">
-          <div><h3>添加模块</h3><p>模块只改执行内容，按账号按需启用，不影响账号授权。</p></div>
+          <div><h3>添加模块</h3><p>模块只改执行内容，按账号按需启用，不影响账号令牌配置。</p></div>
           <button type="button" class="modal-close" @click="showAddModule = false">×</button>
         </div>
         <div class="modal-body !py-2">
@@ -706,15 +706,15 @@
     <div v-if="deleteTarget" class="modal-mask" @click.self="deleteTarget = null">
       <div class="modal-panel !w-[420px]">
         <div class="modal-head"><div><h3>删除账号</h3><p>账号与模块配置会从管理台移除。</p></div><button type="button" class="modal-close" @click="deleteTarget = null">×</button></div>
-        <div class="modal-body"><p class="text-[13px] leading-6 text-slate-600">确认删除 <b>{{ deleteTarget.type }}：{{ displayAccount(deleteTarget) }}</b>？授权与执行会同时停止，此操作不可撤销。</p></div>
+        <div class="modal-body"><p class="text-[13px] leading-6 text-slate-600">确认删除 <b>{{ deleteTarget.type }}：{{ displayAccount(deleteTarget) }}</b>？令牌与执行会同时停止，此操作不可撤销。</p></div>
         <div class="modal-foot"><button type="button" class="el-btn" @click="deleteTarget = null">取消</button><button type="button" class="el-btn el-btn-danger" @click="confirmDeleteAccount">删除账号</button></div>
       </div>
     </div>
 
-    <!-- 续费 -->
+    <!-- 令牌续期 -->
     <div v-if="renewTarget" class="modal-mask" @click.self="renewTarget = null">
       <div class="modal-panel !w-[520px]">
-        <div class="modal-head"><div><h3>账号续费</h3><p>续费只延长授权，账号、设备与模块配置原样保留。</p></div><button type="button" class="modal-close" @click="renewTarget = null">×</button></div>
+        <div class="modal-head"><div><h3>令牌续期</h3><p>令牌续期只延长有效期，账号、设备与模块配置原样保留。</p></div><button type="button" class="modal-close" @click="renewTarget = null">×</button></div>
         <div class="modal-body">
           <div class="renew-grid">
             <div><span>账号</span><b>{{ renewTarget.type }}：{{ displayAccount(renewTarget) }}</b></div>
@@ -722,23 +722,23 @@
             <div><span>当前到期</span><b>{{ renewTarget.expire }}</b></div>
             <div><span>可用令牌</span><b class="text-[#2f6bff]">{{ availableTokens }}</b></div>
           </div>
-          <p class="mt-4 text-[12px] font-medium text-slate-700">选择续费时长</p>
+          <p class="mt-4 text-[12px] font-medium text-slate-700">选择续期时长</p>
           <div class="renew-options">
             <button v-for="opt in renewOptions" :key="opt.days" type="button" class="renew-option" :class="{ active: renewDays === opt.days }" @click="renewDays = opt.days">
               <b>{{ opt.label }}</b><span>消耗 {{ opt.days }} 枚令牌</span>
             </button>
           </div>
-          <p class="mt-3 text-[12px] text-slate-500">续费后到期：<b class="text-slate-800">{{ renewPreview }}</b></p>
-          <p class="mt-2 text-[11px] leading-5 text-slate-400">授权有效期在开通时确定，设备离线同样按同一到期时间生效；续费后恢复执行。</p>
+          <p class="mt-3 text-[12px] text-slate-500">续期后到期：<b class="text-slate-800">{{ renewPreview }}</b></p>
+          <p class="mt-2 text-[11px] leading-5 text-slate-400">令牌有效期在开通时确定，设备离线同样按同一到期时间生效；令牌续期后恢复执行。</p>
         </div>
-        <div class="modal-foot"><button type="button" class="el-btn" @click="renewTarget = null">取消</button><button type="button" class="el-btn el-btn-primary" @click="confirmRenew">确认续费</button></div>
+        <div class="modal-foot"><button type="button" class="el-btn" @click="renewTarget = null">取消</button><button type="button" class="el-btn el-btn-primary" @click="confirmRenew">确认续期</button></div>
       </div>
     </div>
 
-    <!-- 授权令牌 -->
+    <!-- 令牌 -->
     <div v-if="showTokens" class="modal-mask" @click.self="showTokens = false">
       <div class="modal-panel !w-[480px]">
-        <div class="modal-head"><div><h3>授权令牌</h3><p>令牌用于账号授权续期，演示环境不产生实际消耗。</p></div><button type="button" class="modal-close" @click="showTokens = false">×</button></div>
+        <div class="modal-head"><div><h3>令牌</h3><p>令牌用于令牌续期，演示环境不产生实际消耗。</p></div><button type="button" class="modal-close" @click="showTokens = false">×</button></div>
         <div class="modal-body">
           <div class="token-stats">
             <div><b>{{ availableTokens }}</b><span>可用令牌</span></div>
@@ -750,7 +750,7 @@
             <div v-for="a in expiringAccounts" :key="a.id" class="flex items-center justify-between gap-3 px-3 py-2 text-[12px]">
               <span>{{ a.type }}：{{ displayAccount(a) }}</span>
               <span class="text-slate-400">{{ shortDate(a.expire) }}</span>
-              <button type="button" class="el-btn-text" @click="showTokens = false; openRenew(a)">续费</button>
+              <button type="button" class="el-btn-text" @click="showTokens = false; openRenew(a)">续期</button>
             </div>
           </div>
         </div>
@@ -845,8 +845,8 @@ const moduleMeta: Record<ModuleKey, { label: string; desc: string; priority: num
   profile: { label: '信息', desc: '角色名、等级、段位与资产采集', priority: 10 },
   afk: { label: '挂机', desc: '自动对局、冷却与执行时段', priority: 120 },
   produce: { label: '生产', desc: '特勤部门产物与制造队列', priority: 80 },
-  sell: { label: '出售', desc: '集市上架与最低价控制', priority: 60 },
-  buy: { label: '购买', desc: '按目标库存补货，限制最高价', priority: 40 },
+  sell: { label: '出售', desc: '集市上架与最低门槛控制', priority: 60 },
+  buy: { label: '采购', desc: '按目标库存补货，限制最高上限', priority: 40 },
   stock: { label: '库存', desc: '定时盘点仓库物品数量', priority: 30 },
   exchange: { label: '兑换', desc: '按渠道把物品兑换成资源', priority: 50 },
   warehouse: { label: '仓库', desc: '设备级仓库容量与占用', priority: 200 },
@@ -1258,7 +1258,7 @@ const addModuleFor = ref<Account | null>(null)
 const moduleCatalog: { key: ModuleKey; label: string; desc: string }[] = [
   { key: 'profile', label: '信息', desc: '同步角色名、等级、段位与资产' },
   { key: 'produce', label: '生产', desc: '按特勤部门排产与制造' },
-  { key: 'sell', label: '出售', desc: '集市上架、最低利润与行情参考' },
+  { key: 'sell', label: '出售', desc: '集市上架、最低收益与行情参考' },
   { key: 'warehouse', label: '仓库', desc: '设备级仓库容量与占用' },
 ]
 const availableModules = computed(() => {
@@ -1402,7 +1402,7 @@ function confirmRenew() {
   const account = renewTarget.value
   if (!account) return
   if (availableTokens.value < renewDays.value) {
-    notify('可用授权不足，无法完成续费（演示）')
+    notify('可用令牌不足，无法完成续期（演示）')
     return
   }
   const base = Math.max(Date.now(), parseExpire(account.expire))
@@ -1411,7 +1411,7 @@ function confirmRenew() {
   availableTokens.value -= renewDays.value
   usedTokens.value += renewDays.value
   renewTarget.value = null
-  notify(`已为 ${displayAccount(account)} 续费 ${renewDays.value} 天（演示）`)
+  notify(`已为 ${displayAccount(account)} 续期 ${renewDays.value} 天（演示）`)
 }
 
 function fmtNum(value: number) {

@@ -3,12 +3,12 @@
     <PageHero
       eyebrow="使用文档"
       title="业务上手，从这里开始"
-      desc="面向业务配置与日常运营：设备准备、接入、账号授权、业务模块与监控通知。部署与技术评估单独放在「技术接入」，不混在业务文档里。"
+      desc="面向业务配置与日常运营：设备准备、接入、账号令牌、业务模块与监控通知。部署与技术评估单独放在「技术接入」，不混在业务文档里。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">业务快速开始</span>
         <span class="tag">业务模块</span>
-        <span class="tag">授权与续费</span>
+        <span class="tag">令牌管理</span>
         <span class="tag">配置同步</span>
         <span class="tag">监控与通知</span>
       </div>
@@ -98,7 +98,7 @@
 
       <CtaBand
         title="文档没覆盖到的，直接问"
-        desc="接入配置、授权到期行为或业务规则设置，把环境信息发我们，一起排查。"
+        desc="接入配置、令牌到期行为或业务规则设置，把环境信息发我们，一起排查。"
         primary-label="联系技术支持"
         primary-to="/contact"
         secondary-label="查看常见问题"

@@ -5,7 +5,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
-    meta: { title: '业务介绍 - AZ', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。纯页面操作、支持水平扩展、断连仍可运行，续费全中台操作。' },
+    meta: { title: '业务介绍 - AZ', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。纯页面操作、支持水平扩展、断连仍可运行，令牌续期全中台操作。' },
   },
   {
     path: '/features',
@@ -27,7 +27,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/tech',
     name: 'tech',
     component: () => import('@/pages/TechPage.vue'),
-    meta: { title: '技术接入 - AZ', description: '面向技术评估与部署负责人：了解独立部署形态、节点扩展、授权边界、数据归属与监控能力。' },
+    meta: { title: '技术接入 - AZ', description: '面向技术评估与部署负责人：了解独立部署形态、节点扩展、令牌边界、数据归属与监控能力。' },
   },
   {
     path: '/console',
@@ -45,13 +45,13 @@ export const routes: RouteRecordRaw[] = [
     path: '/docs',
     name: 'docs',
     component: () => import('@/pages/DocsPage.vue'),
-    meta: { title: '使用文档 - AZ', description: '业务快速开始、业务模块、授权与续费、配置同步与监控通知，面向业务配置与日常运营。' },
+    meta: { title: '使用文档 - AZ', description: '业务快速开始、业务模块、令牌管理、配置同步与监控通知，面向业务配置与日常运营。' },
   },
   {
     path: '/faq',
     name: 'faq',
     component: () => import('@/pages/FaqPage.vue'),
-    meta: { title: '常见问题 - AZ', description: '授权到期、续费、业务模块、批量管理、监控通知与部署相关问题。' },
+    meta: { title: '常见问题 - AZ', description: '令牌到期、令牌续期、业务模块、批量管理、监控通知与部署相关问题。' },
   },
   {
     path: '/contact',

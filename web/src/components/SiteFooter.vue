@@ -33,7 +33,7 @@
       <div class="wrap flex flex-col gap-3 py-6 text-xs text-[#8490a5] sm:flex-row sm:items-center sm:justify-between">
         <p>{{ site?.copyright || '© 2026 AZ. All rights reserved.' }}</p>
         <div class="flex flex-wrap items-center gap-4">
-          <span>官网仅做产品介绍，登录与授权管理在管理台完成</span>
+          <span>官网仅做产品介绍，登录与令牌管理在管理台完成</span>
           <a v-if="site?.icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" class="hover:text-slate-300">
             {{ site.icp }}
           </a>

@@ -87,7 +87,7 @@
       <article class="stage-card is-hub">
         <div class="stage-visual">
           <span class="stage-badge"><b>02</b>中台接入</span>
-          <svg viewBox="0 0 360 220" role="img" aria-label="中台接入：设备扫码连接管理中台并完成放行与授权">
+          <svg viewBox="0 0 360 220" role="img" aria-label="中台接入：设备扫码连接管理中台并完成放行与令牌">
             <defs>
               <linearGradient id="bf2-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#efefff" />
@@ -252,8 +252,8 @@ const stages = [
   },
   {
     title: '把设备接入中台',
-    desc: '通过扫码把设备接入管理中台，在网页端完成放行与账号授权。',
-    items: ['扫码接入', '网页端放行', '账号授权令牌'],
+    desc: '通过扫码把设备接入管理中台，在网页端完成放行与账号令牌。',
+    items: ['扫码接入', '网页端放行', '账号令牌'],
   },
   {
     title: '配置下发，脚本运行',

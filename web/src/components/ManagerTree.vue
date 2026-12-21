@@ -10,7 +10,7 @@
 
     <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-4 py-2.5 text-[12px] text-slate-600">
       <span class="tag">支撑能力</span>
-      <span><span class="font-medium text-slate-900">授权管理</span>按账号实例开通授权</span>
+      <span><span class="font-medium text-slate-900">令牌管理</span>令牌绑定账号实例</span>
       <span class="text-slate-300">·</span>
       <span><span class="font-medium text-slate-900">行情与目录</span>提供物品与行情参考</span>
       <span class="text-slate-300">·</span>
@@ -70,7 +70,7 @@
       <span class="text-slate-300">→</span>
       <span>自动接入</span>
       <span class="text-slate-300">→</span>
-      <span>同步配置与授权</span>
+      <span>同步配置与令牌</span>
       <span class="text-slate-300">→</span>
       <span>执行业务并上报状态</span>
     </div>

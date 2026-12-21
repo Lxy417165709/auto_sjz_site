@@ -62,7 +62,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mt-4 text-[12px] leading-5 text-slate-500">配置、设备、账号与授权都收进同一套中台，规模扩大后管理方式不变。</p>
+        <p class="mt-4 text-[12px] leading-5 text-slate-500">配置、设备、账号与令牌都收进同一套中台，规模扩大后管理方式不变。</p>
       </section>
 
       <section class="grid gap-4 py-14 sm:py-16 lg:grid-cols-3">
@@ -91,7 +91,7 @@ import CtaBand from '@/components/CtaBand.vue'
 const stats = [
   { value: '4 类', label: '自动化业务模块', desc: '信息、生产、出售与仓库，按账号启用。' },
   { value: '1 个中台', label: '设备与账号集中管理', desc: '批量同步配置、集中查看状态，不用逐台登录。' },
-  { value: '0 个', label: '续费所需激活码', desc: '续费与授权调整都在中台完成，不用重新扫码。' },
+  { value: '0 个', label: '令牌续期额外步骤', desc: '令牌续期与有效期调整都在中台完成，不用重新扫码。' },
 ]
 
 const capabilities = [
@@ -116,8 +116,8 @@ const capabilities = [
   {
     tag: '交易',
     title: '出售规则可控',
-    desc: '出售支持定时、最低利润、全部或按比例出售，并可按行情参考设置出售条件。',
-    points: ['最低利润与出售比例', '定时或按条件出售', '支持行情参考锚定'],
+    desc: '出售支持定时、最低收益、全部或按比例出售，并可按行情参考设置出售条件。',
+    points: ['最低收益与出售比例', '定时或按条件出售', '支持行情参考锚定'],
   },
   {
     tag: '仓库',
@@ -127,8 +127,8 @@ const capabilities = [
   },
   {
     tag: '保障',
-    title: '监控通知与授权保障',
-    desc: '设备在线、执行异常、账号异常与授权到期集中监控；授权到期只停执行，不删号、不登出。',
+    title: '监控通知与令牌保障',
+    desc: '设备在线、执行异常、账号异常与令牌到期集中监控；令牌到期只停执行，不删号、不登出。',
     points: ['异常按通知渠道提醒', '到期保留账号与配置', '离线同样按到期时间生效'],
   },
 ]
@@ -138,12 +138,12 @@ const compareRows = [
   { item: '设备规模', script: '一台设备一套脚本', platform: '支持水平扩展，设备理论上无上限' },
   { item: '设备增减', script: '重复部署与维护', platform: '新设备接入自动同步配置' },
   { item: '账号管理', script: '逐台登录操作', platform: '设备下集中管理多个账号' },
-  { item: '续费与到期', script: '激活码逐台处理', platform: '中台续费，到期只停执行不删号' },
+  { item: '令牌续期与到期', script: '逐台更新令牌', platform: '中台令牌续期，到期只停执行不删号' },
 ]
 
 const scenes = [
   { title: '多账号运营', desc: '一台设备多个号，账号归属与配置集中管理。' },
   { title: '设备逐步扩容', desc: '先小规模跑通，再按批次扩展设备，配置自动同步。' },
-  { title: '长期稳定运行', desc: '到期不删号、不登出，续费即恢复，减少重复配置。' },
+  { title: '长期稳定运行', desc: '到期不删号、不登出，令牌续期即恢复，减少重复配置。' },
 ]
 </script>

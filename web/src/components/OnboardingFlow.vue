@@ -4,7 +4,7 @@
       <div>
         <p class="flow-eyebrow">中台接入 · 详细流程</p>
         <h2 class="flow-title">中台接入：从扫码到运行，六步完成</h2>
-        <p class="flow-sub">从管理台生成二维码，到设备端扫码、网页端放行、配置账号与模块、授权账号令牌，最后设备同步配置并运行脚本。</p>
+        <p class="flow-sub">从管理台生成二维码，到设备端扫码、网页端放行、配置账号与模块、绑定账号令牌，最后设备同步配置并运行脚本。</p>
       </div>
       <div class="flow-legend" aria-label="图例">
         <span class="legend-chip is-web"><i></i>网页端操作</span>
@@ -237,7 +237,7 @@
             </g>
           </svg>
 
-          <svg v-else-if="step.no === '05'" viewBox="0 0 560 320" role="img" aria-label="网页端为账号授权令牌">
+          <svg v-else-if="step.no === '05'" viewBox="0 0 560 320" role="img" aria-label="网页端配置账号令牌">
             <defs>
               <linearGradient id="t5-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#efefff" />
@@ -256,30 +256,30 @@
               <circle cx="64" cy="53" r="4.5" fill="#ff6b6b" />
               <circle cx="79" cy="53" r="4.5" fill="#ffc857" />
               <circle cx="94" cy="53" r="4.5" fill="#45c78b" />
-              <text x="114" y="57" font-size="10" font-weight="600" fill="#4d5980">AZ 管理台 · 账号授权令牌</text>
+              <text x="114" y="57" font-size="10" font-weight="600" fill="#4d5980">AZ 管理台 · 账号令牌</text>
               <rect x="42" y="72" width="148" height="214" fill="#f6f7ff" />
               <text x="58" y="94" font-size="9" font-weight="700" fill="#7a86a5">账号列表</text>
               <rect x="56" y="108" width="120" height="42" rx="9" fill="#eef1ff" stroke="#c6d0f4" />
               <circle cx="72" cy="129" r="4" fill="#5a76e8" />
               <text x="82" y="125" font-size="9.5" font-weight="600" fill="#20345c">QQ · 账号 A</text>
               <rect x="82" y="132" width="42" height="13" rx="6.5" fill="#fff3d8" />
-              <text x="89" y="141" font-size="7.5" font-weight="600" fill="#9b6b14">待授权</text>
+              <text x="89" y="141" font-size="7.5" font-weight="600" fill="#9b6b14">待配置</text>
               <rect x="56" y="160" width="120" height="42" rx="9" fill="#ffffff" stroke="#dfe5f6" />
               <circle cx="72" cy="181" r="4" fill="#2ebfa6" />
               <text x="82" y="177" font-size="9.5" font-weight="600" fill="#20345c">微信 · 账号 B</text>
               <rect x="82" y="184" width="42" height="13" rx="6.5" fill="#fff3d8" />
-              <text x="89" y="193" font-size="7.5" font-weight="600" fill="#9b6b14">待授权</text>
+              <text x="89" y="193" font-size="7.5" font-weight="600" fill="#9b6b14">待配置</text>
               <rect x="56" y="220" width="120" height="44" rx="9" fill="#fbfbff" stroke="#e2e6f7" stroke-dasharray="4 3" />
               <text x="70" y="239" font-size="8.5" fill="#7c88a3">账号与模块已配置完成</text>
-              <text x="70" y="253" font-size="8.5" fill="#7c88a3">下一步：分配授权令牌</text>
-              <text x="212" y="98" font-size="12.5" font-weight="700" fill="#07152e">为账号授权令牌</text>
-              <text x="212" y="114" font-size="8.8" fill="#7d89a2">选择令牌时效，确认后账号获得授权</text>
+              <text x="70" y="253" font-size="8.5" fill="#7c88a3">下一步：分配令牌</text>
+              <text x="212" y="98" font-size="12.5" font-weight="700" fill="#07152e">为账号分配令牌</text>
+              <text x="212" y="114" font-size="8.8" fill="#7d89a2">选择令牌时效，确认后账号获得令牌</text>
               <rect x="212" y="128" width="126" height="96" rx="11" fill="#fbfbff" stroke="#d8def4" />
               <rect x="230" y="142" width="90" height="26" rx="8" fill="#eef1ff" stroke="#cbd4f5" />
               <circle cx="246" cy="155" r="6" fill="#6c7ff0" />
               <text x="258" y="158" font-size="8.5" font-weight="600" fill="#4050a0">7 天</text>
               <text x="226" y="190" font-size="10.5" font-weight="700" fill="#20345c">7 天令牌</text>
-              <text x="226" y="206" font-size="8.2" fill="#7b87a0">适合短期补充授权</text>
+              <text x="226" y="206" font-size="8.2" fill="#7b87a0">适合短期补充令牌</text>
               <rect x="348" y="128" width="154" height="96" rx="11" fill="#f7f6ff" stroke="#7169e6" stroke-width="1.5" />
               <circle cx="486" cy="144" r="8" fill="#6a62e2" />
               <path d="M482 144l3 3 5-6" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
@@ -287,17 +287,17 @@
               <circle cx="382" cy="155" r="6" fill="#6a62e2" />
               <text x="394" y="158" font-size="8.5" font-weight="600" fill="#413a9d">30 天</text>
               <text x="362" y="190" font-size="10.5" font-weight="700" fill="#20345c">30 天令牌</text>
-              <text x="362" y="206" font-size="8.2" fill="#7b87a0">适合常规授权周期</text>
+              <text x="362" y="206" font-size="8.2" fill="#7b87a0">适合常规令牌周期</text>
               <rect x="212" y="238" width="290" height="36" rx="10" fill="#f4f6ff" stroke="#d8def5" />
               <text x="226" y="253" font-size="8.8" fill="#4f5d79">每个账号消耗 1 个令牌</text>
-              <text x="226" y="266" font-size="8.2" fill="#7d89a2">未授权或到期账号不会开始执行</text>
+              <text x="226" y="266" font-size="8.2" fill="#7d89a2">未绑定令牌或已到期的账号不会开始执行</text>
               <rect x="414" y="244" width="76" height="24" rx="12" fill="#2447d6" />
-              <text x="452" y="260" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">确认授权</text>
+              <text x="452" y="260" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">确认令牌</text>
             </g>
             <g>
               <rect x="386" y="8" width="150" height="25" rx="12.5" fill="#0b1730" opacity=".92" />
               <circle cx="402" cy="20.5" r="3.5" fill="#f6c453" />
-              <text x="411" y="24" font-size="8.8" fill="#e3ecff">令牌决定授权有效期</text>
+              <text x="411" y="24" font-size="8.8" fill="#e3ecff">令牌决定有效期</text>
             </g>
           </svg>
 
@@ -345,17 +345,17 @@
               <text x="348" y="38" font-size="10.5" font-weight="700" fill="#07152e">AZ 管理台</text>
               <circle cx="504" cy="34" r="4" fill="#2bc4aa" />
               <text x="348" y="56" font-size="9" fill="#5d6d88">设备在线 · 状态持续回传</text>
-              <text x="348" y="70" font-size="8.5" fill="#7890ae">执行结果、异常与授权集中可见</text>
+              <text x="348" y="70" font-size="8.5" fill="#7890ae">执行结果、异常与令牌集中可见</text>
               <rect x="330" y="98" width="98" height="72" rx="12" fill="#123252" stroke="#25527d" />
               <text x="346" y="120" font-size="8.5" fill="#8eb9e2">状态上报</text>
               <text x="346" y="144" font-size="16" font-weight="700" fill="#5eead4">在线</text>
               <rect x="436" y="98" width="98" height="72" rx="12" fill="#123252" stroke="#25527d" />
-              <text x="452" y="120" font-size="8.5" fill="#8eb9e2">令牌授权</text>
+              <text x="452" y="120" font-size="8.5" fill="#8eb9e2">令牌管理</text>
               <text x="452" y="144" font-size="16" font-weight="700" fill="#7dd3fc">有效</text>
               <rect x="330" y="184" width="204" height="62" rx="12" fill="#0f2740" stroke="#23496f" />
               <circle cx="348" cy="204" r="4" fill="#f6c453" />
               <text x="358" y="208" font-size="9.5" fill="#e7f3ff">异常通知</text>
-              <text x="346" y="228" font-size="8.5" fill="#9cb8d6">设备离线 / 执行异常 / 授权到期</text>
+              <text x="346" y="228" font-size="8.5" fill="#9cb8d6">设备离线 / 执行异常 / 令牌到期</text>
             </g>
           </svg>
         </div>
@@ -445,18 +445,18 @@ const steps = [
   },
   {
     no: '05',
-    short: '授权账号令牌',
+    short: '配置账号令牌',
     owner: '网页端',
     tone: 'web',
-    title: '为账号授权令牌',
-    desc: '账号与业务模块配置完成后，需要给账号授权令牌：选择令牌时效完成授权，未授权或到期的账号不会开始执行业务。',
+    title: '为账号分配令牌',
+    desc: '账号与业务模块配置完成后，需要给账号分配令牌：选择令牌有效期完成配置，未绑定令牌或已到期的账号不会开始执行业务。',
     points: [
-      '账号配置完成后，为账号授权令牌',
-      '令牌决定账号授权时长与到期时间',
+      '账号配置完成后，为账号分配令牌',
+      '令牌决定账号有效期与到期时间',
       '到期只停执行，保留账号与配置，续期后恢复',
     ],
-    outputLabel: '授权',
-    output: '账号获得可用授权令牌',
+    outputLabel: '令牌',
+    output: '账号获得可用令牌',
   },
   {
     no: '06',
@@ -464,7 +464,7 @@ const steps = [
     owner: '设备端',
     tone: 'device',
     title: '设备同步配置，脚本开始运行',
-    desc: '设备收到配置与账号授权令牌后自动应用，按模块启动脚本执行；在线状态、执行结果与异常会持续回传管理台。',
+    desc: '设备收到配置与账号令牌后自动应用，按模块启动脚本执行；在线状态、执行结果与异常会持续回传管理台。',
     points: [
       '令牌生效后，按账号启用模块开始运行脚本',
       '离线恢复后自动对齐配置，无需逐台修改',

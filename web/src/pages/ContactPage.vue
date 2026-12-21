@@ -3,7 +3,7 @@
     <PageHero
       eyebrow="联系与咨询"
       title="说说设备规模，我们给出接入方案"
-      desc="需要接入方案或独立部署，填一下基本信息即可。官网不保存账号数据，登录与授权管理仍在管理台完成。"
+      desc="需要接入方案或独立部署，填一下基本信息即可。官网不保存账号数据，登录与令牌管理仍在管理台完成。"
     />
 
     <div class="wrap grid gap-8 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -43,7 +43,7 @@
           <textarea
             v-model.trim="form.message"
             class="field mt-1.5 min-h-[110px] resize-y"
-            placeholder="例如：已有 20 台设备，每台 5 个账号，想了解部署方式和授权数量"
+            placeholder="例如：已有 20 台设备，每台 5 个账号，想了解部署方式和令牌数量"
           ></textarea>
         </label>
 
@@ -94,7 +94,7 @@
             <li>计划上线时间与告警接收人</li>
           </ul>
           <p class="mt-4 text-[12px] leading-5 text-slate-400">
-            官网不接入管理台登录系统，正式授权开通与续费在管理台内完成。
+            官网不接入管理台登录系统，正式令牌配置与续期在管理台内完成。
           </p>
         </div>
       </aside>

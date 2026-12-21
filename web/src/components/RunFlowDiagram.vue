@@ -86,7 +86,7 @@
         <!-- D 还有可用账号？ -->
         <polygon points="372,106 484,164 372,222 260,164" fill="#f2f5ff" stroke="#9aa6f0" stroke-width="1.6" />
         <text class="rf-node-title is-sm" x="372" y="159" text-anchor="middle">还有可用账号？</text>
-        <text class="rf-node-sub" x="372" y="178" text-anchor="middle">启用且已授权</text>
+        <text class="rf-node-sub" x="372" y="178" text-anchor="middle">启用且已令牌</text>
 
         <!-- N2 开屏 -->
         <g filter="url(#rfD-shadow)">
@@ -214,7 +214,7 @@
         <!-- D 还有可用账号？ -->
         <polygon points="170,110 284,166 170,222 56,166" fill="#f2f5ff" stroke="#9aa6f0" stroke-width="1.6" />
         <text class="rf-node-title is-sm" x="170" y="162" text-anchor="middle">还有可用账号？</text>
-        <text class="rf-node-sub" x="170" y="181" text-anchor="middle">启用且已授权</text>
+        <text class="rf-node-sub" x="170" y="181" text-anchor="middle">启用且已令牌</text>
 
         <!-- N2 开屏 -->
         <g filter="url(#rfM-shadow)">

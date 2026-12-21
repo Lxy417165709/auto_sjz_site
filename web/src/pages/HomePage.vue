@@ -20,7 +20,7 @@
             </h1>
 
             <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，中台一键续费。
+              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，中台一键续期。
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -96,7 +96,7 @@
               先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
             </h2>
             <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
-              从行为风控、架构扩展、产币闭环到续费交互，选择 AZ 的四个直接理由。
+              从行为风控、架构扩展、产币闭环到令牌续期，选择 AZ 的四个直接理由。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
@@ -156,7 +156,7 @@
               真实界面，<span class="text-brand-600">不是概念图</span>
             </h2>
             <p class="mt-4 text-[15px] leading-7 text-[#5f6c82]">
-              从业务配置、业务状态到授权续费，日常操作都在同一套中台完成。
+              从业务配置、业务状态到令牌管理，日常操作都在同一套中台完成。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开可交互演示 →</router-link>
@@ -335,7 +335,7 @@
                   </span>
                   <div>
                     <p class="text-[13px] font-semibold text-[#07152e]">Vue 3 管理台</p>
-                    <p class="text-[11px] text-[#77839a]">设备 · 账号 · 业务规则 · 授权管理</p>
+                    <p class="text-[11px] text-[#77839a]">设备 · 账号 · 业务规则 · 令牌管理</p>
                   </div>
                 </div>
                 <span class="rounded-full border border-[#dfe6f3] bg-white px-2 py-0.5 font-mono text-[9px] text-[#8490a5]">WEB</span>
@@ -364,7 +364,7 @@
                     </span>
                     <div>
                       <p class="text-[12px] font-semibold text-[#15213a]">MySQL</p>
-                      <p class="text-[10px] text-[#77839a]">账号 / 配置 / 授权数据</p>
+                      <p class="text-[10px] text-[#77839a]">账号 / 配置 / 令牌数据</p>
                     </div>
                   </div>
                 </div>
@@ -423,7 +423,7 @@
             <p class="eyebrow">工程化对比</p>
             <h3 class="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-[#07152e]">单机脚本 vs AZ 中台</h3>
           </div>
-          <p class="text-[12px] leading-6 text-[#77839a]">不是换个界面，是从配置、执行到授权都按中台方式组织。</p>
+          <p class="text-[12px] leading-6 text-[#77839a]">不是换个界面，是从配置、执行到令牌都按中台方式组织。</p>
         </div>
         <div class="mt-4 overflow-x-auto rounded-[22px] border border-[#dfe6f3]">
           <table class="w-full min-w-[640px] border-collapse text-left text-[13px]">
@@ -452,12 +452,12 @@
       <div class="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[520px] rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true"></div>
       <div class="wrap relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-300">授权与续费</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-300">令牌管理</p>
           <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[40px]">
-            续费不用激活码，<br /><span class="text-accent-300">全程在中台完成</span>
+            令牌续期无需额外申请，<br /><span class="text-accent-300">全程在中台完成</span>
           </h2>
           <p class="mt-4 max-w-xl text-[15px] leading-7 text-white/65">
-            授权按账号和时长管理，到期只停业务执行，不删号、不登出。续费后自动恢复，无需重新接入。
+            令牌按账号和时长管理，到期只停业务执行，不删号、不登出。令牌续期后自动恢复，无需重新接入。
           </p>
 
           <ul class="mt-7 grid gap-3 sm:grid-cols-2">
@@ -471,7 +471,7 @@
           </ul>
 
           <div class="mt-8 flex flex-wrap gap-3">
-            <router-link to="/docs" class="btn-light">查看授权说明</router-link>
+            <router-link to="/docs" class="btn-light">查看令牌说明</router-link>
             <router-link to="/console" class="btn-dark">打开中台演示 →</router-link>
           </div>
         </div>
@@ -543,14 +543,14 @@
               <div class="mt-7 space-y-2 border-t border-[#cfd9e8] pt-5 text-[12px] text-[#5f6c82]">
                 <div class="flex items-center justify-between"><span>设备管理</span><span class="font-mono text-[#07152e]">统一中台</span></div>
                 <div class="flex items-center justify-between"><span>配置同步</span><span class="font-medium text-accent-600">自动下发</span></div>
-                <div class="flex items-center justify-between"><span>续费方式</span><span class="font-medium text-accent-600">中台直接操作</span></div>
+                <div class="flex items-center justify-between"><span>令牌续期方式</span><span class="font-medium text-accent-600">中台直接操作</span></div>
               </div>
               <router-link to="/console" class="mt-7 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
             </div>
           </div>
 
           <div class="p-8 sm:p-12">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">授权规则</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">令牌规则</p>
             <ul class="mt-6 divide-y divide-[#dfe6f3]">
               <li v-for="rule in licenseRules" :key="rule.title" class="py-5 first:pt-0 last:pb-0">
                 <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#07152e]">{{ rule.title }}</p>
@@ -587,7 +587,7 @@
     <div class="wrap">
       <CtaBand
         title="先小规模验证，再逐步扩容"
-        desc="告诉我们设备台数与每台账号数，我们给出接入建议与部署方案。官网仅作产品介绍，授权开通与续费都在管理台完成。"
+        desc="告诉我们设备台数与每台账号数，我们给出接入建议与部署方案。官网仅作产品介绍，令牌配置与续期都在管理台完成。"
         primary-label="申请试用"
         primary-to="/contact"
         secondary-label="查看接入流程"
@@ -627,14 +627,14 @@ const interfaceShots = [
     ],
   },
   {
-    label: '授权续费',
-    desc: '在管理台完成续费，不找激活码、不逐台处理',
+    label: '令牌管理',
+    desc: '在管理台完成令牌续期，无需额外申请、不逐台处理',
     image: '/console-renew.png',
-    alt: 'AZ 中台账号续费界面',
+    alt: 'AZ 中台令牌续期界面',
     points: [
-      '续费只延长授权，账号、设备与配置保留',
-      '无需激活码，也不用重新扫码接入',
-      '到期只停执行，续费后自动恢复',
+      '令牌续期只延长有效期，账号、设备与配置保留',
+      '无需额外申请，也不用重新扫码接入',
+      '到期只停执行，令牌续期后自动恢复',
     ],
   },
 ]
@@ -657,8 +657,8 @@ const coreModules = [
   {
     no: '03',
     name: '出售',
-    desc: '按规则自动上架，出售时机、数量与最低价可控。',
-    points: ['定时与最低利润', '全部或按比例出售', '行情参考辅助设置'],
+    desc: '按规则自动上架，出售时机、数量与最低门槛可控。',
+    points: ['定时与最低收益', '全部或按比例出售', '行情参考辅助设置'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 8.2 5.2 4h9.6L17 8.2V16H3V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.2h14M7.5 11.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
@@ -674,13 +674,13 @@ const compareRows = [
   { item: '配置方式', script: '逐台导入，手工改参数', platform: '中台统一配置，自动同步' },
   { item: '设备管理', script: '一台设备一套脚本', platform: '一套中台管多设备、多账号' },
   { item: '断连运行', script: '依赖电脑或网络在线', platform: '已下发任务本地继续执行' },
-  { item: '续费授权', script: '找激活码、逐台操作', platform: '续费全中台，无需激活码' },
+  { item: '令牌续期', script: '逐台更新令牌', platform: '中台统一续期，无需额外申请' },
   { item: '异常处理', script: '主要靠人工盯着', platform: '状态回传 + 异常通知' },
   { item: '到期处理', script: '可能停用或重新配置', platform: '只停执行，不删号、不登出' },
 ]
 
 const quickFaqs = [
-  { q: '续费需要激活码吗？', a: '不需要。续费与授权时长调整都在中台完成，不用重新扫码或逐台处理。' },
+  { q: '令牌续期需要额外申请吗？', a: '不需要。令牌续期与有效期调整都在中台完成，不用重新扫码或逐台处理。' },
   { q: '设备连不上中控还能跑吗？', a: '能。已下发的配置与任务在设备本地继续执行，恢复联网后自动同步配置与状态。' },
   { q: '封号风险怎么保证？', a: '任何自动化工具都无法承诺零风险。AZ 采用随机点击、随机切号，纯页面操作不读内存，减少脚本特征；个人实测 3 个月 20 个号同 WiFi 0 封号、0 冻结、0 追缴，仍建议先小规模验证。' },
   { q: '怎么部署和接入？', a: '支持独立部署与多账号集中管理，可先看中台演示，再按接入流程开通。' },
@@ -690,14 +690,14 @@ const heroPoints = [
   '实测 3 个月 20 号：0 封 0 冻结 0 追缴',
   '支持水平扩展，设备理论上无上限',
   '达阈值自动出售 / 采购（研发中）',
-  '中台一键续费，无需激活码',
+  '中台统一续期，无需额外申请',
 ]
 
 const stats = [
   { value: '4 类', label: '自动化业务模块' },
   { value: '0 次', label: '个人实测封号 / 冻结 / 追缴' },
   { value: '∞', label: '理论设备接入数量' },
-  { value: '0 个', label: '续费所需激活码' },
+  { value: '0 个', label: '令牌续期额外步骤' },
 ]
 
 const advantages = [
@@ -717,13 +717,13 @@ const advantages = [
   {
     title: '产币闭环，自动出售与采购',
     tag: '材料采购研发中',
-    desc: '支持达到设定阈值后自动出售；支持达到阈值后购买制造材料（研发中），减少人工盯守。',
+    desc: '支持达到设定阈值后自动出售；支持达到阈值后采购制造材料（研发中），减少人工盯守。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v7.6M12.5 8.5c0-1-1.1-1.7-2.5-1.7s-2.5.7-2.5 1.8c0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8s-2.5-.7-2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   },
   {
-    title: '续费不用手机，中台一键完成',
-    tag: '零激活码',
-    desc: '续费无需手机操作，在中台一键续费；不用激活码、不用重新扫码，到期只停执行不删号。',
+    title: '令牌续期不用手机，中台一键完成',
+    tag: '中台令牌续期',
+    desc: '令牌续期无需手机操作，在中台一键更新令牌；无需额外申请、不用重新扫码，到期只停执行不删号。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.2h14M7 3v2.5M13 3v2.5M7.3 12.1l1.8 1.8 3.5-3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
 
@@ -759,8 +759,8 @@ const flowSteps = [
 const stack = [
   { name: 'Python', role: '自动化执行引擎', desc: '设备端本地运行，承载具体业务执行逻辑', dot: 'bg-accent-500' },
   { name: 'Go', role: '中控与接入服务', desc: '负责配置同步、设备接入、状态与异常汇聚', dot: 'bg-brand-500' },
-  { name: 'Vue 3', role: '管理台前端', desc: '可视化配置设备、账号、模块与授权', dot: 'bg-[#42b883]' },
-  { name: 'MySQL', role: '业务数据存储', desc: '账号、配置、授权等核心数据统一持久化', dot: 'bg-[#5b6f91]' },
+  { name: 'Vue 3', role: '管理台前端', desc: '可视化配置设备、账号、模块与令牌', dot: 'bg-[#42b883]' },
+  { name: 'MySQL', role: '业务数据存储', desc: '账号、配置、令牌等核心数据统一持久化', dot: 'bg-[#5b6f91]' },
 ]
 
 const architectureNotes = [
@@ -776,38 +776,38 @@ const engineeringPoints = [
 ]
 
 const renewalPoints = [
-  '续费无需激活码，不等待人工发码',
+  '令牌续期无需额外申请，不等待人工处理',
   '不重新扫码，不逐台修改设备',
   '到期只停执行，账号与配置保留',
-  '续费后自动恢复，无需重建环境',
+  '令牌续期后自动恢复，无需重建环境',
 ]
 
 const lifecycle = [
   {
-    title: '授权生效',
+    title: '令牌生效',
     tag: '运行中',
     desc: '配置同步到设备，业务按已下发规则执行。',
     dot: 'bg-accent-400 ring-accent-400/20',
     badge: 'text-accent-300',
   },
   {
-    title: '授权到期',
+    title: '令牌到期',
     tag: '仅停执行',
     desc: '停止业务执行，账号、配置与登录状态保留。',
     dot: 'bg-amber-300 ring-amber-300/20',
     badge: 'text-amber-200',
   },
   {
-    title: '中台续费',
-    tag: '无需激活码',
-    desc: '在中台完成续费，不需要输入或申请激活码。',
+    title: '中台令牌续期',
+    tag: '无需额外申请',
+    desc: '在中台完成令牌续期，不需要额外申请。',
     dot: 'bg-brand-300 ring-brand-300/20',
     badge: 'text-brand-200',
   },
   {
     title: '自动恢复',
     tag: '继续运行',
-    desc: '授权恢复后继续执行业务，无需重新接入设备。',
+    desc: '令牌恢复后继续执行业务，无需重新接入设备。',
     dot: 'bg-accent-400 ring-accent-400/20',
     badge: 'text-accent-300',
   },
@@ -832,9 +832,9 @@ const risks = [
 ]
 
 const licenseRules = [
-  { title: '授权跟着账号走', desc: '以账号实例开通授权，一个号对应一份授权；设备作为执行载体，增减设备不影响已有账号授权。' },
-  { title: '续费与调整全中台操作', desc: '续费、调整授权时长都在管理台完成，无需激活码，也不需要逐台处理。' },
-  { title: '到期保留账号与配置', desc: '授权到期只停止执行，不删号、不登出，续费后直接恢复运行。' },
+  { title: '令牌跟着账号走', desc: '令牌绑定账号实例，一个号对应一份令牌；设备作为执行载体，增减设备不影响已有账号令牌。' },
+  { title: '令牌续期与调整全中台操作', desc: '令牌续期、调整有效期都在管理台完成，无需额外申请，也不需要逐台处理。' },
+  { title: '到期保留账号与配置', desc: '令牌到期只停止执行，不删号、不登出，令牌续期后直接恢复运行。' },
 ]
 </script>
 
