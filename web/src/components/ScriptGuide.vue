@@ -177,6 +177,14 @@ const xiaomiPhoneSteps: GuideStep[] = [
   chargeStep,
 ]
 
+const mi8PhoneSteps: GuideStep[] = [
+  {
+    title: '屏幕刘海选择第一个',
+    detail: '打开「设置 → 显示 → 屏幕刘海」，选择第一个选项（显示刘海）；不要开启隐藏屏幕刘海，否则横屏界面会偏移，可能导致脚本识别异常。',
+  },
+  ...xiaomiPhoneSteps,
+]
+
 const xiaomiPlatformSteps = platformCommonSteps()
 
 const huaweiPhoneSteps: GuideStep[] = [
@@ -210,7 +218,7 @@ const systems: GuideSystem[] = [
       {
         key: 'mi8',
         label: '小米8',
-        phoneSteps: xiaomiPhoneSteps,
+        phoneSteps: mi8PhoneSteps,
         platformSteps: xiaomiPlatformSteps,
         notes: ['MIUI 旧版本可能没有「电诈防护」入口，如未找到该入口可跳过，不影响脚本运行。', newAccountNote],
       },
