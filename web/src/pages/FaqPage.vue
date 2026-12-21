@@ -18,6 +18,41 @@
       </div>
 
       <template v-else>
+        <section class="mt-10 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+          <div class="rounded-[24px] border border-[#dbe5f5] bg-[#f8faff] p-6 sm:p-7">
+            <p class="eyebrow">令牌规则</p>
+            <h2 class="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-[#07152e] sm:text-[26px]">
+              令牌跟着账号走，续期全中台完成
+            </h2>
+            <ul class="mt-5 grid gap-4 sm:grid-cols-3">
+              <li v-for="rule in licenseRules" :key="rule.title" class="rounded-2xl border border-[#dfe6f3] bg-white p-4">
+                <p class="text-[13px] font-semibold text-[#15213a]">{{ rule.title }}</p>
+                <p class="mt-2 text-[12px] leading-5 text-[#6f7d94]">{{ rule.desc }}</p>
+              </li>
+            </ul>
+            <div class="mt-4 flex flex-wrap gap-4 text-[12px] font-medium">
+              <router-link to="/console" class="text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
+              <router-link to="/docs" class="text-brand-600 transition hover:text-brand-700">查看令牌说明 →</router-link>
+            </div>
+          </div>
+
+          <div class="rounded-[24px] border border-[#dfe6f3] bg-white p-6 sm:p-7">
+            <p class="eyebrow">风险与边界</p>
+            <h2 class="mt-2 text-[22px] font-semibold tracking-[-0.03em] text-[#07152e] sm:text-[26px]">
+              关于封号风险，先把边界说清楚
+            </h2>
+            <div class="mt-5 space-y-3">
+              <div v-for="item in risks" :key="item.no" class="flex gap-3 rounded-2xl border border-[#e7edf8] bg-[#fbfcff] px-4 py-3">
+                <span class="font-mono text-[11px] font-semibold text-[#9aa8bf]">{{ item.no }}</span>
+                <div>
+                  <p class="text-[13px] font-semibold text-[#15213a]">{{ item.title }}</p>
+                  <p class="mt-1 text-[12px] leading-5 text-[#6f7d94]">{{ item.desc }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div class="flex flex-wrap items-center gap-2 py-10">
           <button
             v-for="group in groups"
@@ -97,6 +132,17 @@ import CtaBand from '@/components/CtaBand.vue'
 import { loadSite, siteState } from '@/lib/site'
 
 const faq = computed(() => siteState.data?.faq ?? [])
+
+const licenseRules = [
+  { title: '令牌跟着账号走', desc: '令牌绑定账号实例，一个号对应一份令牌；增减设备不影响已有账号令牌。' },
+  { title: '续期与调整全中台操作', desc: '续期、调整有效期都在管理台完成，无需额外申请，也不需要逐台处理。' },
+  { title: '到期保留账号与配置', desc: '令牌到期只停执行，不删号、不登出，令牌续期后直接恢复运行。' },
+]
+const risks = [
+  { no: '01', title: '客观风险', desc: '游戏规则与检测策略可能调整，任何自动化工具都无法承诺零封号风险。' },
+  { no: '02', title: '使用建议', desc: '建议先小规模验证，合理控制账号使用行为，并遵守游戏服务条款。' },
+  { no: '03', title: '责任边界', desc: 'AZ 不承诺解封或赔偿；负责把配置同步、执行稳定与异常提醒做好。' },
+]
 const activeGroup = ref('全部')
 const openIds = ref<string[]>([])
 

@@ -468,144 +468,6 @@
       </div>
     </section>
 
-    <!-- Licensing & renewal -->
-    <section id="home-license" class="home-section relative overflow-hidden bg-[#07152e] py-20 text-white sm:py-24">
-      <div class="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[520px] rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true"></div>
-      <div class="wrap relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-300">令牌管理</p>
-          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[40px]">
-            令牌续期无需额外申请，<br /><span class="text-accent-300">全程在中台完成</span>
-          </h2>
-          <p class="mt-4 max-w-xl text-[15px] leading-7 text-white/65">
-            令牌按账号和时长管理，到期只停业务执行，不删号、不登出。令牌续期后自动恢复，无需重新接入。
-          </p>
-
-          <ul class="mt-7 grid gap-3 sm:grid-cols-2">
-            <li v-for="item in renewalPoints" :key="item" class="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
-              <svg class="mt-0.5 h-4 w-4 shrink-0 text-accent-300" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.14" />
-                <path d="m5 8.2 2 2 4-4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              <span class="text-[12px] leading-5 text-white/80">{{ item }}</span>
-            </li>
-          </ul>
-
-          <div class="mt-8 flex flex-wrap gap-3">
-            <router-link to="/docs" class="btn-light">查看令牌说明</router-link>
-            <router-link to="/console" class="btn-dark">打开中台演示 →</router-link>
-          </div>
-        </div>
-
-        <div class="rounded-[24px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur sm:p-7">
-          <div class="flex items-center justify-between">
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Authorization lifecycle</p>
-            <span class="rounded-full border border-accent-300/25 bg-accent-300/10 px-2.5 py-0.5 text-[10px] text-accent-300">中台统一管理</span>
-          </div>
-
-          <div class="mt-5 space-y-0">
-            <div v-for="(row, index) in lifecycle" :key="row.title" class="relative flex gap-4 pb-5 last:pb-0">
-              <div class="relative flex w-5 shrink-0 justify-center">
-                <span class="mt-1.5 h-2.5 w-2.5 rounded-full ring-4" :class="row.dot"></span>
-                <span v-if="index < lifecycle.length - 1" class="absolute bottom-[-6px] top-4 w-px bg-white/12"></span>
-              </div>
-              <div class="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#0b1e3f]/65 px-4 py-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <p class="text-[13px] font-semibold text-white">{{ row.title }}</p>
-                  <span class="text-[10px]" :class="row.badge">{{ row.tag }}</span>
-                </div>
-                <p class="mt-1 text-[11px] leading-5 text-white/55">{{ row.desc }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Risk & boundary -->
-    <section id="home-risk" class="home-section bg-[#f8faff] py-20 sm:py-24">
-      <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div>
-          <p class="eyebrow">风险与边界</p>
-          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
-            关于封号风险，<br class="hidden sm:block" />先把边界说清楚
-          </h2>
-          <p class="mt-4 max-w-md text-[14px] leading-7 text-[#5f6c82]">
-            自动化工具无法承诺零风险。我们选择把能力、限制与责任边界讲明白，而不是用“绝对安全”做承诺。
-          </p>
-        </div>
-
-        <div class="space-y-3">
-          <div v-for="item in risks" :key="item.no" class="flex gap-4 rounded-[20px] border border-[#dfe6f3] bg-white p-5 sm:p-6">
-            <span class="font-mono text-[11px] font-semibold text-[#9aa8bf]">{{ item.no }}</span>
-            <div>
-              <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-[#15213a]">{{ item.title }}</h3>
-              <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Scale & license -->
-    <section class="bg-white py-20 sm:py-24">
-      <div class="wrap">
-        <div class="overflow-hidden rounded-[28px] border border-[#dfe6f3] bg-white shadow-[0_30px_80px_-56px_rgba(36,71,214,0.4)] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
-          <div class="relative overflow-hidden bg-[#eef3ff] p-8 text-[#07152e] sm:p-12">
-            <div class="pointer-events-none absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-[#5c86ff]/30 blur-3xl" aria-hidden="true"></div>
-            <div class="relative">
-              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-600">规模化示例</p>
-              <h2 class="mt-4 max-w-md text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] sm:text-[34px]">10 台设备、每台 5 个号，一个中台统一管理</h2>
-              <p class="mt-10 font-mono text-[11px] tracking-wide text-[#8490a5]">10 台设备 × 5 个号</p>
-              <div class="mt-3 flex items-end gap-2">
-                <span class="text-[60px] font-semibold leading-none tracking-[-0.05em] text-brand-700 sm:text-[72px]">50</span>
-                <span class="mb-2 text-[13px] text-[#5f6c82]">个账号实例</span>
-              </div>
-              <div class="mt-7 space-y-2 border-t border-[#cfd9e8] pt-5 text-[12px] text-[#5f6c82]">
-                <div class="flex items-center justify-between"><span>设备管理</span><span class="font-mono text-[#07152e]">统一中台</span></div>
-                <div class="flex items-center justify-between"><span>配置同步</span><span class="font-medium text-accent-600">自动下发</span></div>
-                <div class="flex items-center justify-between"><span>令牌续期方式</span><span class="font-medium text-accent-600">中台直接操作</span></div>
-              </div>
-              <router-link to="/console" class="mt-7 inline-flex items-center gap-1 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
-            </div>
-          </div>
-
-          <div class="p-8 sm:p-12">
-            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#77839a]">令牌规则</p>
-            <ul class="mt-6 divide-y divide-[#dfe6f3]">
-              <li v-for="rule in licenseRules" :key="rule.title" class="py-5 first:pt-0 last:pb-0">
-                <p class="text-[15px] font-semibold tracking-[-0.01em] text-[#07152e]">{{ rule.title }}</p>
-                <p class="mt-1.5 text-[13px] leading-6 text-[#5f6c82]">{{ rule.desc }}</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick FAQ -->
-    <section id="home-faq" class="home-section border-t border-[#dfe6f3] bg-[#f8faff] py-16 sm:py-20">
-      <div class="wrap">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="eyebrow">快速答疑</p>
-            <h2 class="mt-3 text-[26px] font-semibold tracking-[-0.03em] text-[#07152e] sm:text-[32px]">几个最常被问到的问题</h2>
-          </div>
-          <router-link to="/faq" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">查看全部常见问题 →</router-link>
-        </div>
-        <div class="mt-8 grid gap-3 md:grid-cols-2">
-          <article v-for="faq in quickFaqs" :key="faq.q" class="rounded-[18px] border border-[#dfe6f3] bg-white p-5">
-            <h3 class="flex gap-2 text-[14px] font-semibold text-[#15213a]">
-              <span class="font-mono text-[12px] font-semibold text-brand-500">Q</span>
-              <span>{{ faq.q }}</span>
-            </h3>
-            <p class="mt-2 text-[12px] leading-6 text-[#6f7d94]">{{ faq.a }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <div class="wrap">
       <CtaBand
         title="先小规模验证，再逐步扩容"
@@ -629,9 +491,6 @@ const homeToc = [
   { no: '03', tone: 'violet', href: '#home-modules', title: '业务模块' },
   { no: '04', tone: 'green', href: '#home-flow', title: '运行流程' },
   { no: '05', tone: 'blue', href: '#home-tech', title: '技术架构' },
-  { no: '06', tone: 'cyan', href: '#home-license', title: '令牌规则' },
-  { no: '07', tone: 'violet', href: '#home-risk', title: '风险边界' },
-  { no: '08', tone: 'green', href: '#home-faq', title: '快速答疑' },
 ]
 const activeHomeHref = ref(homeToc[0].href)
 let homeTocTicking = false
@@ -745,13 +604,6 @@ const compareRows = [
   { item: '到期处理', script: '可能停用或重新配置', platform: '只停执行，不删号、不登出' },
 ]
 
-const quickFaqs = [
-  { q: '令牌续期需要额外申请吗？', a: '不需要。令牌续期与有效期调整都在中台完成，不用重新扫码或逐台处理。' },
-  { q: '设备连不上中控还能跑吗？', a: '能。已下发的配置与任务在设备本地继续执行，恢复联网后自动同步配置与状态。' },
-  { q: '封号风险怎么保证？', a: '任何自动化工具都无法承诺零风险。AZ 采用随机点击、随机切号，纯页面操作不读内存，减少脚本特征；个人实测 3 个月 20 个号同 WiFi 0 封号、0 冻结、0 追缴，仍建议先小规模验证。' },
-  { q: '怎么部署和接入？', a: '支持独立部署与多账号集中管理，可先看中台演示，再按接入流程开通。' },
-]
-
 const heroPoints = [
   '实测 3 个月 20 号：0 封 0 冻结 0 追缴',
   '支持水平扩展，设备理论上无上限',
@@ -841,67 +693,6 @@ const engineeringPoints = [
   '设备端本地缓存，中控断连仍可执行',
 ]
 
-const renewalPoints = [
-  '令牌续期无需额外申请，不等待人工处理',
-  '不重新扫码，不逐台修改设备',
-  '到期只停执行，账号与配置保留',
-  '令牌续期后自动恢复，无需重建环境',
-]
-
-const lifecycle = [
-  {
-    title: '令牌生效',
-    tag: '运行中',
-    desc: '配置同步到设备，业务按已下发规则执行。',
-    dot: 'bg-accent-400 ring-accent-400/20',
-    badge: 'text-accent-300',
-  },
-  {
-    title: '令牌到期',
-    tag: '仅停执行',
-    desc: '停止业务执行，账号、配置与登录状态保留。',
-    dot: 'bg-amber-300 ring-amber-300/20',
-    badge: 'text-amber-200',
-  },
-  {
-    title: '中台令牌续期',
-    tag: '无需额外申请',
-    desc: '在中台完成令牌续期，不需要额外申请。',
-    dot: 'bg-brand-300 ring-brand-300/20',
-    badge: 'text-brand-200',
-  },
-  {
-    title: '自动恢复',
-    tag: '继续运行',
-    desc: '令牌恢复后继续执行业务，无需重新接入设备。',
-    dot: 'bg-accent-400 ring-accent-400/20',
-    badge: 'text-accent-300',
-  },
-]
-
-const risks = [
-  {
-    no: '01',
-    title: '客观风险',
-    desc: '游戏规则与检测策略可能调整，任何自动化工具都无法承诺零封号风险。',
-  },
-  {
-    no: '02',
-    title: '使用建议',
-    desc: '建议先小规模验证，合理控制账号使用行为，并遵守游戏服务条款。',
-  },
-  {
-    no: '03',
-    title: '责任边界',
-    desc: 'AZ 不承诺解封或赔偿；我们负责把配置同步、执行稳定与异常提醒做好。',
-  },
-]
-
-const licenseRules = [
-  { title: '令牌跟着账号走', desc: '令牌绑定账号实例，一个号对应一份令牌；设备作为执行载体，增减设备不影响已有账号令牌。' },
-  { title: '令牌续期与调整全中台操作', desc: '令牌续期、调整有效期都在管理台完成，无需额外申请，也不需要逐台处理。' },
-  { title: '到期保留账号与配置', desc: '令牌到期只停止执行，不删号、不登出，令牌续期后直接恢复运行。' },
-]
 </script>
 
 <style scoped>
