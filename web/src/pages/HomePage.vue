@@ -1,7 +1,29 @@
 <template>
-  <div>
+  <div class="home-page">
+    <nav class="home-toc" aria-label="目录">
+      <div class="home-toc-head">
+        <p class="home-toc-eyebrow">目录</p>
+      </div>
+      <ol class="home-toc-list">
+        <li v-for="item in homeToc" :key="item.href" class="home-toc-item">
+          <a
+            :href="item.href"
+            class="home-toc-link"
+            :class="[`is-${item.tone}`, { 'is-active': activeHomeHref === item.href }]"
+            :aria-current="activeHomeHref === item.href ? 'location' : undefined"
+          >
+            <span class="home-toc-no">{{ item.no }}</span>
+            <span class="home-toc-copy">
+              <span class="home-toc-title">{{ item.title }}</span>
+            </span>
+            <span class="home-toc-arrow" aria-hidden="true">↓</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
     <!-- 四大核心优势：业务介绍开篇 -->
-    <section class="border-b border-[#dfe6f3] bg-white py-14 sm:py-16">
+    <section id="home-advantages" class="home-section border-b border-[#dfe6f3] bg-white py-14 sm:py-16">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-3xl">
@@ -148,7 +170,7 @@
     </section>
 
     <!-- Real interface -->
-    <section class="border-y border-[#dfe6f3] bg-[#f8faff] py-20 sm:py-24">
+    <section id="home-interface" class="home-section border-y border-[#dfe6f3] bg-[#f8faff] py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-2xl">
@@ -215,7 +237,7 @@
     </section>
 
     <!-- Core modules -->
-    <section class="bg-white py-20 sm:py-24">
+    <section id="home-modules" class="home-section bg-white py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-2xl">
@@ -253,7 +275,7 @@
     </section>
 
     <!-- How it works -->
-    <section class="border-y border-[#dfe6f3] bg-[#f3f7ff] py-20 sm:py-24">
+    <section id="home-flow" class="home-section border-y border-[#dfe6f3] bg-[#f3f7ff] py-20 sm:py-24">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div class="max-w-2xl">
@@ -305,7 +327,7 @@
     </section>
 
     <!-- Architecture -->
-    <section class="bg-white py-20 sm:py-24">
+    <section id="home-tech" class="home-section bg-white py-20 sm:py-24">
       <div class="wrap">
         <div class="max-w-3xl">
           <p class="eyebrow">技术架构</p>
@@ -447,7 +469,7 @@
     </section>
 
     <!-- Licensing & renewal -->
-    <section class="relative overflow-hidden bg-[#07152e] py-20 text-white sm:py-24">
+    <section id="home-license" class="home-section relative overflow-hidden bg-[#07152e] py-20 text-white sm:py-24">
       <div class="pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full bg-brand-500/25 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-32 left-1/4 h-[360px] w-[520px] rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true"></div>
       <div class="wrap relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
@@ -502,7 +524,7 @@
     </section>
 
     <!-- Risk & boundary -->
-    <section class="bg-[#f8faff] py-20 sm:py-24">
+    <section id="home-risk" class="home-section bg-[#f8faff] py-20 sm:py-24">
       <div class="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div>
           <p class="eyebrow">风险与边界</p>
@@ -563,7 +585,7 @@
     </section>
 
     <!-- Quick FAQ -->
-    <section class="border-t border-[#dfe6f3] bg-[#f8faff] py-16 sm:py-20">
+    <section id="home-faq" class="home-section border-t border-[#dfe6f3] bg-[#f8faff] py-16 sm:py-20">
       <div class="wrap">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -598,8 +620,52 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import CtaBand from '@/components/CtaBand.vue'
+
+const homeToc = [
+  { no: '01', tone: 'blue', href: '#home-advantages', title: '核心优势' },
+  { no: '02', tone: 'cyan', href: '#home-interface', title: '中台实景' },
+  { no: '03', tone: 'violet', href: '#home-modules', title: '业务模块' },
+  { no: '04', tone: 'green', href: '#home-flow', title: '运行流程' },
+  { no: '05', tone: 'blue', href: '#home-tech', title: '技术架构' },
+  { no: '06', tone: 'cyan', href: '#home-license', title: '令牌规则' },
+  { no: '07', tone: 'violet', href: '#home-risk', title: '风险边界' },
+  { no: '08', tone: 'green', href: '#home-faq', title: '快速答疑' },
+]
+const activeHomeHref = ref(homeToc[0].href)
+let homeTocTicking = false
+const updateHomeToc = () => {
+  const offset = 140
+  let current = homeToc[0].href
+  for (const item of homeToc) {
+    const el = document.querySelector(item.href)
+    if (el && el.getBoundingClientRect().top <= offset) current = item.href
+  }
+  activeHomeHref.value = current
+}
+const onHomeScroll = () => {
+  if (homeTocTicking) return
+  homeTocTicking = true
+  requestAnimationFrame(() => {
+    updateHomeToc()
+    homeTocTicking = false
+  })
+}
+onMounted(() => {
+  updateHomeToc()
+  window.addEventListener('scroll', onHomeScroll, { passive: true })
+  window.addEventListener('resize', onHomeScroll)
+  if (window.location.hash) {
+    requestAnimationFrame(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onHomeScroll)
+  window.removeEventListener('resize', onHomeScroll)
+})
 
 const activeShot = ref(0)
 
@@ -939,5 +1005,141 @@ const licenseRules = [
   .arch-node > span {
     display: none;
   }
+}
+
+.home-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  margin: 20px auto 0;
+  border: 1px solid #dfe7f4;
+  border-radius: 24px;
+  background: #ffffff;
+  padding: 16px 18px;
+  box-shadow: 0 24px 60px -56px rgba(22, 50, 110, 0.5);
+}
+.home-toc-head {
+  flex: 0 0 auto;
+  padding: 2px 10px 2px 4px;
+}
+.home-toc-eyebrow {
+  color: #2447d6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.home-toc-list {
+  display: grid;
+  flex: 1 1 560px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-toc-item { min-width: 0; }
+.home-toc-link {
+  --toc-accent: #2447d6;
+  --toc-soft: #eef3ff;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e2e9f5;
+  border-radius: 16px;
+  background: #fbfdff;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.home-toc-link.is-cyan { --toc-accent: #168fc4; --toc-soft: #e8f7fd; }
+.home-toc-link.is-violet { --toc-accent: #4f57d9; --toc-soft: #eeefff; }
+.home-toc-link.is-green { --toc-accent: #0d8d68; --toc-soft: #e8f8f1; }
+.home-toc-link:hover {
+  border-color: color-mix(in srgb, var(--toc-accent) 35%, #ffffff);
+  background: var(--toc-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -24px color-mix(in srgb, var(--toc-accent) 70%, transparent);
+}
+.home-toc-no {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--toc-accent);
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.home-toc-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.home-toc-title { color: #0b1b38; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.home-toc-arrow {
+  flex: none;
+  color: color-mix(in srgb, var(--toc-accent) 70%, #ffffff);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.16s ease;
+}
+.home-toc-link:hover .home-toc-arrow { transform: translateY(2px); }
+.home-section { scroll-margin-top: 92px; }
+
+@media (min-width: 1200px) {
+  .home-page :deep(.wrap) {
+    width: auto;
+    max-width: none;
+    margin-left: 232px;
+    margin-right: 24px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+  .home-toc {
+    position: fixed;
+    top: 96px;
+    left: 18px;
+    z-index: 20;
+    display: block;
+    width: 194px;
+    margin: 0;
+    padding: 14px 12px;
+    border-radius: 20px;
+    box-shadow: 0 26px 60px -30px rgba(22, 50, 110, 0.45);
+  }
+  .home-toc-head {
+    padding: 2px 4px 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #edf1f9;
+  }
+  .home-toc-list {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .home-toc-link { align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; }
+  .home-toc-link.is-active {
+    border-color: color-mix(in srgb, var(--toc-accent) 40%, #ffffff);
+    background: var(--toc-soft);
+    box-shadow: 0 12px 26px -22px color-mix(in srgb, var(--toc-accent) 70%, transparent);
+  }
+  .home-toc-no { width: 30px; height: 30px; border-radius: 10px; font-size: 12px; }
+  .home-toc-title { font-size: 13.5px; }
+  .home-toc-arrow { display: none; }
+}
+
+@media (max-width: 640px) {
+  .home-toc { width: calc(100% - 32px); margin-top: 16px; padding: 14px; border-radius: 20px; }
+  .home-toc-head { display: flex; align-items: baseline; gap: 10px; padding: 0 2px; }
+  .home-toc-list { flex-basis: 100%; grid-template-columns: minmax(0, 1fr); }
+  .home-section { scroll-margin-top: 76px; }
 }
 </style>
