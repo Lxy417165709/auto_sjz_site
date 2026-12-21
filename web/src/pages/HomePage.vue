@@ -352,32 +352,7 @@
           </div>
         </div>
 
-        <div class="mt-12 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="eyebrow">工程化对比</p>
-            <h3 class="mt-2 text-[24px] font-semibold tracking-[-0.03em] text-[#07152e]">单机脚本 vs AZ 中台</h3>
-          </div>
-          <p class="text-[12px] leading-6 text-[#77839a]">从配置、执行到令牌管理，均由中台统一组织。</p>
         </div>
-        <div class="mt-4 overflow-x-auto rounded-[22px] border border-[#dfe6f3]">
-          <table class="w-full min-w-[640px] border-collapse text-left text-[13px]">
-            <thead class="bg-[#f8faff] text-[11px] uppercase tracking-[0.12em] text-[#77839a]">
-              <tr>
-                <th class="w-[20%] px-5 py-3 font-medium">对比项</th>
-                <th class="w-[38%] px-5 py-3 font-medium">单机脚本</th>
-                <th class="w-[42%] bg-brand-50/70 px-5 py-3 font-medium text-brand-700">AZ 中台</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#e7edf8] bg-white">
-              <tr v-for="row in compareRows" :key="row.item">
-                <td class="px-5 py-3.5 font-medium text-[#15213a]">{{ row.item }}</td>
-                <td class="px-5 py-3.5 text-[#77839a]">{{ row.script }}</td>
-                <td class="bg-brand-50/40 px-5 py-3.5 font-medium text-brand-700">{{ row.platform }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
   </div>
 </template>
@@ -495,14 +470,7 @@ const coreModules = [
   },
 ]
 
-const compareRows = [
-  { item: '配置方式', script: '逐台导入，手工改参数', platform: '中台统一配置，自动同步' },
-  { item: '设备管理', script: '一台设备一套脚本', platform: '一套中台管多设备、多账号' },
-  { item: '断连运行', script: '依赖电脑或网络在线', platform: '已下发任务本地继续执行' },
-  { item: '令牌续期', script: '逐台更新令牌', platform: '中台统一续期，无需额外申请' },
-  { item: '异常处理', script: '主要靠人工盯着', platform: '状态回传 + 异常通知' },
-  { item: '到期处理', script: '可能停用或重新配置', platform: '仅停止执行，不删除账号、不退出登录' },
-]
+
 
 const stats = [
   { value: '0', label: '封号 / 冻结 / 追缴' },
