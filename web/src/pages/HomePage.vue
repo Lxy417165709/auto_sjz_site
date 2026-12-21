@@ -68,11 +68,11 @@
         <div
           v-for="(stat, index) in stats"
           :key="stat.label"
-          class="py-6 sm:py-8"
-          :class="index > 0 ? 'border-t border-[#dfe6f3] sm:border-l sm:border-t-0 sm:pl-8' : ''"
+          class="py-6 text-center sm:py-8"
+          :class="index > 0 ? 'border-t border-[#dfe6f3] sm:border-l sm:border-t-0' : ''"
         >
           <p class="text-[15px] font-semibold leading-snug tracking-[-0.02em] text-[#07152e] sm:text-[17px]">{{ stat.label }}</p>
-          <div class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <div class="mt-3 flex flex-col items-center justify-center gap-y-2">
             <span class="inline-flex w-fit max-w-full items-center rounded-xl bg-brand-50 px-3 py-2 text-[24px] font-extrabold leading-none tracking-[-0.03em] text-brand-700 ring-1 ring-brand-100 sm:text-[28px]">{{ stat.value }}</span>
             <span v-if="stat.note" class="text-[12px] font-semibold leading-tight text-brand-600">{{ stat.note }}</span>
           </div>
@@ -475,7 +475,7 @@ const coreModules = [
 const stats = [
   { value: '0', label: '封号 / 冻结 / 追缴' },
   { value: '∞', label: '设备接入数量' },
-  { value: '4 类', label: '业务模块', note: '未来持续扩展' },
+  { value: '4 类', label: '业务模块', note: '持续扩展' },
 ]
 
 const advantages = [
