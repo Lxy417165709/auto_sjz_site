@@ -54,9 +54,6 @@
                   <span v-if="item.tag" class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-600">{{ item.tag }}</span>
                 </div>
                 <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
-                <p v-if="item.highlight" class="mt-3 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-[11px] font-medium leading-5 text-[#0d7661]">
-                  {{ item.highlight }}
-                </p>
               </div>
             </div>
           </article>
@@ -78,7 +75,13 @@
           ]"
         >
           <p class="text-[15px] font-semibold leading-snug tracking-[-0.02em] text-[#07152e] sm:text-[17px]">{{ stat.label }}</p>
-          <p class="mt-2.5 inline-flex w-fit items-center rounded-md bg-brand-50 px-2 py-1 text-[13px] font-bold leading-none text-brand-700 sm:text-[14px]">{{ stat.value }}</p>
+          <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span
+              class="inline-flex w-fit max-w-full items-center rounded-md bg-brand-50 px-2 py-1 font-bold leading-tight text-brand-700"
+              :class="stat.compact ? 'text-[11px] sm:text-[12px]' : 'text-[13px] sm:text-[14px]'"
+            >{{ stat.value }}</span>
+            <span v-if="stat.note" class="text-[11px] font-medium leading-tight text-brand-600 sm:text-[12px]">{{ stat.note }}</span>
+          </div>
         </div>
       </div>
     </section>
@@ -591,10 +594,10 @@ const compareRows = [
 ]
 
 const stats = [
-  { value: '4 类', label: '自动化业务模块' },
-  { value: '0 次', label: '个人实测封号 / 冻结 / 追缴' },
-  { value: '∞', label: '理论设备接入数量' },
-  { value: '0 个', label: '令牌续期额外步骤' },
+  { value: '4 类', label: '业务模块', note: '未来持续扩展' },
+  { value: '0', label: '封号 / 冻结 / 追缴' },
+  { value: '∞', label: '设备接入数量' },
+  { value: 'Go+Python+Vue+MySQL', label: '技术架构', compact: true },
 ]
 
 const advantages = [
@@ -602,7 +605,6 @@ const advantages = [
     title: '纯页面操作，低风控',
     tag: '风控优势',
     desc: '随机点击、随机切号，纯页面操作、不读内存，减少脚本特征，降低封号风险。',
-    highlight: '个人实测：3 个月 / 20 个号同 WiFi · 0 封号 · 0 冻结 · 0 追缴',
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 4.7v5.1c0 3.6-2.4 6.2-6 7.7-3.6-1.5-6-4.1-6-7.7V4.7L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m6.8 10.2 2.1 2.1 4.3-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
   {
