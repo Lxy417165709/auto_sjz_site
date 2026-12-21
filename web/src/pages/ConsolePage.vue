@@ -1382,7 +1382,6 @@ const renewDays = ref(30)
 const renewOptions = [
   { days: 7, label: '7 天' },
   { days: 30, label: '30 天' },
-  { days: 90, label: '90 天' },
 ]
 function openRenew(account: Account) {
   renewTarget.value = account
