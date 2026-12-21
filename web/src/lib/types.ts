@@ -59,47 +59,10 @@ export interface FAQItem {
   answer: string
 }
 
-export interface DocStepItem {
-  text: string
-  href?: string
-  linkLabel?: string
-}
-
-export interface DocStep {
-  title: string
-  items: DocStepItem[]
-}
-
-export interface DocFigure {
-  src: string
-  alt: string
-  caption: string
-  width: number
-  height: number
-}
-
-export interface DocSection {
-  heading: string
-  paragraphs: string[]
-  bullets: string[]
-  steps?: DocStep[]
-  figures?: DocFigure[]
-}
-
-export interface Doc {
-  slug: string
-  audience?: 'business' | 'developer'
-  title: string
-  summary: string
-  updated: string
-  sections: DocSection[]
-}
-
 export interface SiteData {
   site: Site
   pricing: Pricing
   faq: FAQItem[]
-  docs: Doc[]
   meta: {
     generatedAt: string
     managerUrl: string

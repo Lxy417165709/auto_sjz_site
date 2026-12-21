@@ -49,7 +49,6 @@ func New(cfg config.Config, store *content.Store, log *slog.Logger) (http.Handle
 	mux.HandleFunc("GET /api/site", s.handleSiteAll)
 	mux.HandleFunc("GET /api/site/pricing", s.handlePricing)
 	mux.HandleFunc("GET /api/site/faq", s.handleFAQ)
-	mux.HandleFunc("GET /api/site/docs", s.handleDocs)
 	mux.HandleFunc("POST /api/lead", s.handleLead)
 	mux.HandleFunc("GET /robots.txt", s.handleRobots)
 	mux.HandleFunc("GET /sitemap.xml", s.handleSitemap)

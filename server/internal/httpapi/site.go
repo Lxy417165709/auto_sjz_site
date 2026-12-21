@@ -13,7 +13,6 @@ type sitePayload struct {
 	Site    content.Site      `json:"site"`
 	Pricing content.Pricing   `json:"pricing"`
 	FAQ     []content.FAQItem `json:"faq"`
-	Docs    []content.Doc     `json:"docs"`
 	Meta    siteMeta          `json:"meta"`
 }
 
@@ -39,12 +38,11 @@ func (s *Server) handleVersion(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handleSiteAll(w http.ResponseWriter, r *http.Request) {
-	site, pricing, faq, docs, loaded := s.store.Snapshot()
+	site, pricing, faq, loaded := s.store.Snapshot()
 	writeJSON(w, http.StatusOK, sitePayload{
 		Site:    site,
 		Pricing: pricing,
 		FAQ:     faq,
-		Docs:    docs,
 		Meta: siteMeta{
 			GeneratedAt: loaded.UTC().Format(time.RFC3339),
 			ManagerURL:  s.cfg.ManagerURL,
@@ -53,18 +51,13 @@ func (s *Server) handleSiteAll(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handlePricing(w http.ResponseWriter, r *http.Request) {
-	_, pricing, _, _, _ := s.store.Snapshot()
+	_, pricing, _, _ := s.store.Snapshot()
 	writeJSON(w, http.StatusOK, pricing)
 }
 
 func (s *Server) handleFAQ(w http.ResponseWriter, r *http.Request) {
-	_, _, faq, _, _ := s.store.Snapshot()
+	_, _, faq, _ := s.store.Snapshot()
 	writeJSON(w, http.StatusOK, faq)
-}
-
-func (s *Server) handleDocs(w http.ResponseWriter, r *http.Request) {
-	_, _, _, docs, _ := s.store.Snapshot()
-	writeJSON(w, http.StatusOK, docs)
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {

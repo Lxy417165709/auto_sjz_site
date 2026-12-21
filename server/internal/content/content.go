@@ -15,7 +15,6 @@ type Store struct {
 	Site    Site
 	Pricing Pricing
 	FAQ     []FAQItem
-	Docs    []Doc
 	mu      sync.RWMutex
 	loaded  time.Time
 }
@@ -86,43 +85,7 @@ type FAQItem struct {
 	Group    string `json:"group"`
 }
 
-type Doc struct {
-	Slug     string    `json:"slug"`
-	Audience string    `json:"audience,omitempty"`
-	Title    string    `json:"title"`
-	Summary  string    `json:"summary"`
-	Updated  string    `json:"updated"`
-	Sections []Section `json:"sections"`
-}
-
-type Section struct {
-	Heading    string   `json:"heading"`
-	Paragraphs []string `json:"paragraphs"`
-	Bullets    []string `json:"bullets"`
-	Steps      []Step   `json:"steps,omitempty"`
-	Figures    []Figure `json:"figures,omitempty"`
-}
-
-type Step struct {
-	Title string     `json:"title"`
-	Items []StepItem `json:"items"`
-}
-
-type StepItem struct {
-	Text      string `json:"text"`
-	Href      string `json:"href,omitempty"`
-	LinkLabel string `json:"linkLabel,omitempty"`
-}
-
-type Figure struct {
-	Src     string `json:"src"`
-	Alt     string `json:"alt"`
-	Caption string `json:"caption"`
-	Width   int    `json:"width"`
-	Height  int    `json:"height"`
-}
-
-// Load 从目录读取四个 JSON 文件；任一文件缺失或格式错误都会直接失败，避免线上出现空白站。
+// Load 从目录读取三个 JSON 文件；任一文件缺失或格式错误都会直接失败，避免线上出现空白站。
 func Load(dir string) (*Store, error) {
 	s := &Store{}
 	if err := readJSON(filepath.Join(dir, "site.json"), &s.Site); err != nil {
@@ -132,9 +95,6 @@ func Load(dir string) (*Store, error) {
 		return nil, err
 	}
 	if err := readJSON(filepath.Join(dir, "faq.json"), &s.FAQ); err != nil {
-		return nil, err
-	}
-	if err := readJSON(filepath.Join(dir, "docs.json"), &s.Docs); err != nil {
 		return nil, err
 	}
 	if s.Site.Name == "" {
@@ -152,14 +112,14 @@ func (s *Store) Reload(dir string) error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.Site, s.Pricing, s.FAQ, s.Docs, s.loaded = fresh.Site, fresh.Pricing, fresh.FAQ, fresh.Docs, fresh.loaded
+	s.Site, s.Pricing, s.FAQ, s.loaded = fresh.Site, fresh.Pricing, fresh.FAQ, fresh.loaded
 	return nil
 }
 
-func (s *Store) Snapshot() (Site, Pricing, []FAQItem, []Doc, time.Time) {
+func (s *Store) Snapshot() (Site, Pricing, []FAQItem, time.Time) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	return s.Site, s.Pricing, s.FAQ, s.Docs, s.loaded
+	return s.Site, s.Pricing, s.FAQ, s.loaded
 }
 
 func readJSON(path string, dst any) error {

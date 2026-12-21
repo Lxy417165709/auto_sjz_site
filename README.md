@@ -1,6 +1,6 @@
 # auto_sjz_site
 
-**AZ** 的介绍官网：**Go + Vue 3 静态站点**，负责产品介绍、按号收费说明、业务文档与联系咨询。业务内容与技术接入分区展示。
+**AZ** 的介绍官网：**Go + Vue 3 静态站点**，负责产品介绍、按号收费说明、常见问题与联系咨询。业务内容与技术接入分区展示。
 
 - 不接管理台登录、数据库与订单；登录与购买统一跳转到管理台。
 - 独立仓库、独立部署，升级官网不影响设备接入与业务执行。
@@ -23,9 +23,9 @@
 │   ├── internal/config/    # 环境变量配置
 │   ├── internal/content/   # 加载站点文案 JSON
 │   ├── internal/httpapi/   # 路由、API、表单、robots/sitemap
-│   └── content/            # 站点文案（site/pricing/faq/docs）
+│   └── content/            # 站点文案（site/pricing/faq）
 ├── web/                    # Vue 前端
-│   ├── src/pages/          # 业务区（首页/能力/计费/流程/演示/文档/FAQ/联系）+ 技术区（技术接入/部署方式）
+│   ├── src/pages/          # 业务区（首页/能力/计费/流程/演示/FAQ/联系）+ 技术区（技术接入/部署方式）
 │   ├── src/components/     # 导航、页脚、CTA、架构图等
 │   ├── src/lib/            # API 客户端、SEO、类型
 │   └── src/router/         # 路由与页面 meta
@@ -44,7 +44,6 @@
 | `/tech` | 技术接入 | 简化系统组成 + 授权边界 + 数据边界 + 监控能力 |
 | `/console` | 管理台演示 | 可交互的业务配置 / 业务状态示意（纯前端演示数据） |
 | `/deploy` | 部署方式 | 固定文案：部署步骤、部署形态、上线前后确认 |
-| `/docs` | 使用文档（仅业务） | `/api/site` 的 docs |
 | `/faq` | FAQ | `/api/site` 的 faq |
 | `/contact` | 联系 / 咨询 | 表单提交 `/api/lead` |
 
@@ -176,7 +175,6 @@ docker pull docker.m.daocloud.io/library/alpine:3.20; docker tag docker.m.daoclo
 | `site.json` | 品牌名、导航、CTA、联系方式、页脚、备案号 |
 | `pricing.json` | 按号收费的规则、包含项、说明；当前单价 3 元/号/月，改 `unitPriceCny` 即可调价 |
 | `faq.json` | FAQ 列表（按 `group` 分组） |
-| `docs.json` | 文档正文（分节 + 段落 + 列表） |
 
 改完 JSON 重启服务即可生效（Go 启动时加载，解析失败会直接启动失败，避免线上空白站）。
 
@@ -191,10 +189,9 @@ docker pull docker.m.daocloud.io/library/alpine:3.20; docker tag docker.m.daoclo
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
 | GET | `/api/health` | 健康检查 |
-| GET | `/api/site` | 一次性返回 site + pricing + faq + docs（前端只请求这一个） |
+| GET | `/api/site` | 一次性返回 site + pricing + faq（前端只请求这一个） |
 | GET | `/api/site/pricing` | 仅计费内容 |
 | GET | `/api/site/faq` | 仅 FAQ |
-| GET | `/api/site/docs` | 仅文档 |
 | POST | `/api/lead` | 试用申请，字段 `name`、`email`、`phone`、`company`、`devices`、`message`；`website` 为 honeypot |
 
 `/api/lead` 单 IP 限流 5 次 / 10 分钟，进程内实现；多副本部署时建议在网关统一限流。
@@ -203,7 +200,7 @@ docker pull docker.m.daocloud.io/library/alpine:3.20; docker tag docker.m.daoclo
 
 - 每个路由有独立 title / description，`router.afterEach` 同步 canonical 与 og 标签。
 - Go 侧提供 `/robots.txt` 与 `/sitemap.xml`，sitemap 由 `site.json` 的导航自动生成。
-- 当前为 SPA，首屏内容依赖 JS；若后续需要更强的收录效果，可在此基础上接预渲染（如 `vite-plugin-prerender`）或把文档页改为服务端直出。
+- 当前为 SPA，首屏内容依赖 JS；若后续需要更强的收录效果，可在此基础上接预渲染（如 `vite-plugin-prerender`）或把内容页改为服务端直出。
 
 ## 与业务系统的边界
 

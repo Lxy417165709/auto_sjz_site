@@ -54,7 +54,6 @@
             </ul>
             <div class="mt-4 flex flex-wrap gap-4 text-[12px] font-medium">
               <router-link to="/console" class="text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
-              <router-link to="/docs" class="text-brand-600 transition hover:text-brand-700">查看令牌说明 →</router-link>
             </div>
           </div>
 
@@ -116,20 +115,13 @@
           </section>
         </div>
 
-        <section class="mt-12 grid gap-4 sm:grid-cols-2">
+        <section class="mt-12 max-w-xl">
           <div class="rounded-2xl border border-[#e7e5e2] bg-[#f7f6f3] p-6">
             <h2 class="text-sm font-semibold text-slate-900">没找到答案？</h2>
             <p class="mt-2 text-[13px] leading-6 text-slate-500">
               请提供设备数量、单台账号数与当前部署形态，以便快速评估。
             </p>
             <router-link to="/contact" class="btn-primary mt-4">联系与试用</router-link>
-          </div>
-          <div class="rounded-2xl border border-slate-200 p-6">
-            <h2 class="text-sm font-semibold text-slate-900">想先看规则细节</h2>
-            <p class="mt-2 text-[13px] leading-6 text-slate-500">
-              令牌与到期规则、续期方式、业务模块配置和日常管理，使用文档里有完整说明。
-            </p>
-            <router-link to="/docs" class="btn-secondary mt-4">打开使用文档</router-link>
           </div>
         </section>
 
@@ -138,8 +130,6 @@
           desc="接入与部署问题由方案人员对接说明。"
           primary-label="提交问题"
           primary-to="/contact"
-          secondary-label=""
-          secondary-to="/docs"
         />
       </template>
     </div>

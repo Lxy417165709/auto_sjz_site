@@ -16,10 +16,10 @@ func (s *Server) handleRobots(w http.ResponseWriter, r *http.Request) {
 
 // handleSitemap 用导航配置生成 sitemap.xml；deploy、contact 不在导航里，固定补上。
 func (s *Server) handleSitemap(w http.ResponseWriter, r *http.Request) {
-	site, _, _, _, loaded := s.store.Snapshot()
+	site, _, _, loaded := s.store.Snapshot()
 	lastmod := loaded.UTC().Format("2006-01-02")
 
-	routes := map[string]bool{"/": true, "/tech": true, "/deploy": true, "/docs": true, "/contact": true, "/console": true}
+	routes := map[string]bool{"/": true, "/tech": true, "/deploy": true, "/contact": true, "/console": true}
 	for _, item := range site.Nav {
 		href := strings.TrimSpace(item.Href)
 		if href == "" || strings.HasPrefix(href, "http") || strings.HasPrefix(href, "#") {

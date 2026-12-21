@@ -36,12 +36,6 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: '部署方式', description: '独立部署客户管理系统：支持单机起步与多节点扩展，管理台、设备与数据都在自己的环境中。' },
   },
   {
-    path: '/docs',
-    name: 'docs',
-    component: () => import('@/pages/DocsPage.vue'),
-    meta: { title: '使用文档', description: '业务快速开始、业务模块、令牌管理、配置同步与监控通知，面向业务配置与日常运营。' },
-  },
-  {
     path: '/faq',
     name: 'faq',
     component: () => import('@/pages/FaqPage.vue'),
