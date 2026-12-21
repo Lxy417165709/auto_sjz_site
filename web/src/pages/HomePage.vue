@@ -702,27 +702,27 @@ const stats = [
 
 const advantages = [
   {
-    title: '纯页面操作，降低脚本特征',
+    title: '纯页面操作，低风控',
     tag: '风控优势',
     desc: '随机点击、随机切号，纯页面操作、不读内存，减少脚本特征，降低封号风险。',
     highlight: '个人实测：3 个月 / 20 个号同 WiFi · 0 封号 · 0 冻结 · 0 追缴',
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 4.7v5.1c0 3.6-2.4 6.2-6 7.7-3.6-1.5-6-4.1-6-7.7V4.7L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m6.8 10.2 2.1 2.1 4.3-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
   {
-    title: '架构支持水平扩展',
+    title: '架构水平扩展',
     tag: '理论上设备无上限',
     desc: '中台与设备分层设计，支持水平扩展，理论上设备接入数量无上限。规模变大，管理方式不变。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="5.5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="11.5" y="4" width="5.5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="7.2" y="11.5" width="5.6" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><path d="M5.8 9v1.3h8.4V9M10 10.3v1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
   },
   {
-    title: '产币闭环，自动出售与采购',
-    tag: '材料采购研发中',
+    title: '产币闭环',
+    tag: '自动出售 · 采购研发中',
     desc: '支持达到设定阈值后自动出售；支持达到阈值后采购制造材料（研发中），减少人工盯守。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v7.6M12.5 8.5c0-1-1.1-1.7-2.5-1.7s-2.5.7-2.5 1.8c0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8s-2.5-.7-2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   },
   {
-    title: '令牌续期不用手机，中台一键完成',
-    tag: '中台令牌续期',
+    title: '中台一键续期',
+    tag: '免手机操作',
     desc: '令牌续期无需手机操作，在中台一键更新令牌；无需额外申请、不用重新扫码，到期只停执行不删号。',
     icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.2h14M7 3v2.5M13 3v2.5M7.3 12.1l1.8 1.8 3.5-3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
