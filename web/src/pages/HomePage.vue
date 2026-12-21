@@ -64,7 +64,7 @@
 
     <!-- Stats -->
     <section class="border-y border-[#dfe6f3] bg-white">
-      <div class="wrap grid grid-cols-2 sm:grid-cols-4">
+      <div class="wrap grid grid-cols-2 sm:grid-cols-3">
         <div
           v-for="(stat, index) in stats"
           :key="stat.label"
@@ -76,10 +76,7 @@
         >
           <p class="text-[15px] font-semibold leading-snug tracking-[-0.02em] text-[#07152e] sm:text-[17px]">{{ stat.label }}</p>
           <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span
-              class="inline-flex w-fit max-w-full items-center rounded-md bg-brand-50 px-2 py-1 font-bold leading-tight text-brand-700"
-              :class="stat.compact ? 'text-[11px] sm:text-[12px]' : 'text-[13px] sm:text-[14px]'"
-            >{{ stat.value }}</span>
+            <span class="inline-flex w-fit max-w-full items-center rounded-md bg-brand-50 px-2 py-1 text-[13px] font-bold leading-tight text-brand-700 sm:text-[14px]">{{ stat.value }}</span>
             <span v-if="stat.note" class="text-[11px] font-medium leading-tight text-brand-600 sm:text-[12px]">{{ stat.note }}</span>
           </div>
         </div>
@@ -597,7 +594,6 @@ const stats = [
   { value: '4 类', label: '业务模块', note: '未来持续扩展' },
   { value: '0', label: '封号 / 冻结 / 追缴' },
   { value: '∞', label: '设备接入数量' },
-  { value: 'Go+Python+Vue+MySQL', label: '技术架构', compact: true },
 ]
 
 const advantages = [
