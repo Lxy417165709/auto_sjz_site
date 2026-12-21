@@ -91,7 +91,7 @@
               <span class="hero-title-fire">一个中台管住</span>
             </h2>
             <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
-              AZ 将设备、账号与业务规则统一接入同一套中台，采用纯页面操作、不读取内存，自动完成信息、生产、出售与仓库统计；支持水平扩展与离线持续运行，并可在中台统一续期。
+              AZ 将设备、账号与业务规则统一接入同一套中台，采用纯页面操作、不读取内存，自动完成生产、出售、信息与仓库统计；支持水平扩展与离线持续运行，并可在中台统一续期。
             </p>
           </div>
           <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开可交互演示 →</router-link>
@@ -155,7 +155,7 @@
           <div class="max-w-2xl">
             <p class="eyebrow">四类业务模块</p>
             <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
-              信息、生产、出售、仓库
+              生产、出售、信息、仓库
             </h2>
             <p class="mt-4 text-[15px] leading-7 text-[#5f6c82]">
               模块按账号启用，规则在中台统一维护并自动同步；模块可按账号按需配置。
@@ -437,7 +437,7 @@ const interfaceShots = [
     points: [
       '账号、模块开关与执行规则集中维护',
       '支持单账号同步与按分组批量同步',
-      '信息、生产、出售、仓库四类模块按需启用',
+      '生产、出售、信息、仓库四类模块按需启用',
     ],
   },
   {
@@ -467,30 +467,30 @@ const interfaceShots = [
 const coreModules = [
   {
     no: '01',
-    name: '信息',
-    desc: '角色与资产状态定时同步，账号信息集中呈现。',
-    points: ['角色名、等级与段位', '哈夫币与总资产', '仓库占比采集'],
-    icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="2.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16c.5-2.8 2.6-4.3 5.5-4.3s5 1.5 5.5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
-  },
-  {
-    no: '02',
     name: '生产',
     desc: '技术中心、工作台、制药台、防具台自动检查与排产。',
     points: ['四部门独立配置', '自动 / 独占运行模式', '制造完成自动进入下一轮'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 15V9l3 2V9l3 2V7l3 2V5h3v10H4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   },
   {
-    no: '03',
+    no: '02',
     name: '出售',
     desc: '按规则自动上架，出售时机、数量与最低门槛可控。',
     points: ['定时与最低收益', '全部或按比例出售', '行情参考辅助设置'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 8.2 5.2 4h9.6L17 8.2V16H3V8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.2h14M7.5 11.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
   },
   {
+    no: '03',
+    name: '信息',
+    desc: '角色与资产状态定时同步，账号信息集中呈现。',
+    points: ['角色名、等级与段位', '哈夫币与总资产'],
+    icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6.5" r="2.8" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 16c.5-2.8 2.6-4.3 5.5-4.3s5 1.5 5.5 4.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  },
+  {
     no: '04',
     name: '仓库',
     desc: '读取设备级仓库容量与占用，及时安排生产与出售。',
-    points: ['仓库已用空间', '容量占用比例', '按设备聚合查看'],
+    points: ['仓库已用空间', '容量占用比例'],
     icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 7.5 10 3l7 4.5V17H3V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.5 17v-5h5v5M3 7.5h14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   },
 ]

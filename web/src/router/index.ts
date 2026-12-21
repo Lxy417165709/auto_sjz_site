@@ -5,7 +5,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/pages/HomePage.vue'),
-    meta: { title: '业务介绍', description: '一套中台统一管理设备与账号，自动完成信息、生产、出售与仓库统计。纯页面操作、支持水平扩展、断连仍可运行，令牌续期全中台操作。' },
+    meta: { title: '业务介绍', description: '一套中台统一管理设备与账号，自动完成生产、出售、信息与仓库统计。纯页面操作、支持水平扩展、断连仍可运行，令牌续期全中台操作。' },
   },
   {
     path: '/start',

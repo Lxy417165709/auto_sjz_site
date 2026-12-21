@@ -193,7 +193,7 @@
     "slug": "modules",
     "audience": "business",
     "title": "业务模块：账号可以自动做什么",
-    "summary": "信息、生产、出售与仓库四类模块，按账号启用并按需配置规则。",
+    "summary": "生产、出售、信息与仓库四类模块，按账号启用并按需配置规则。",
     "updated": "2026-12",
     "sections": [
       {
