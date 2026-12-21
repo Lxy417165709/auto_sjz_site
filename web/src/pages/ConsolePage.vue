@@ -41,12 +41,6 @@
           </div>
 
           <div class="topbar-right">
-            <label class="mask-toggle">
-              <span>脱敏</span>
-              <button type="button" role="switch" :aria-checked="masked" class="switch" :class="{ on: masked }" @click="masked = !masked">
-                <i></i>
-              </button>
-            </label>
             <span class="hidden text-[11px] text-slate-400 sm:inline">刷新于 {{ refreshLabel }}</span>
             <button type="button" class="topbar-refresh" @click="refresh">刷新</button>
           </div>
@@ -118,10 +112,12 @@
                   <button type="button" role="switch" :aria-checked="accountView.enabled" class="switch" :class="{ on: accountView.enabled }" @click="toggleAccount(accountView)">
                     <i></i>
                   </button>
-                  <button type="button" class="el-btn" @click="openAddModule">+ 添加模块</button>
-                  <button type="button" class="el-btn" @click="syncAccount">⇄ 同步配置</button>
-                  <button type="button" class="el-btn" @click="batchSync">⇉ 批量同步</button>
-                  <button type="button" class="el-btn danger-text" @click="askDeleteAccount">删除账号</button>
+                  <button type="button" class="el-btn" @click="switchDevice"><span class="btn-ico">⇄</span> 切换设备</button>
+                  <button type="button" class="el-btn" @click="openAddModule"><span class="btn-ico">+</span> 添加模块</button>
+                  <button type="button" class="el-btn" @click="syncAccount"><span class="btn-ico">⇉</span> 同步模块</button>
+                  <button type="button" class="el-btn icon-danger" title="删除账号" aria-label="删除账号" @click="askDeleteAccount">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.5h10M6.2 4.5V3.2h3.6v1.3M4.4 4.5l.5 8.1h6.2l.5-8.1M6.7 7v3.2M9.3 7v3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
                 </div>
               </div>
 
@@ -173,7 +169,7 @@
                         <div class="pf-top">
                           <div class="pf-cell">
                             <span class="pf-label">角色名</span>
-                            <b class="pf-value">{{ masked ? displayChar(accountView.charName) : accountView.charName }}</b>
+                            <b class="pf-value">{{ accountView.charName }}</b>
                           </div>
                           <div class="pf-cell center">
                             <span class="pf-label">段位</span>
@@ -378,106 +374,202 @@
           <div class="status-banner">
             <div>
               <h2>业务状态</h2>
-              <p>按设备聚合 · 演示数据</p>
+              <p>设备中控 · 卡片布局 · 演示数据</p>
             </div>
             <div class="banner-actions">
               <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
-              <label class="inline-flex items-center gap-2 text-[12px] text-slate-600">
-                <span>按设备分组</span>
-                <button type="button" role="switch" :aria-checked="grouped" class="switch" :class="{ on: grouped }" @click="grouped = !grouped"><i></i></button>
-              </label>
               <button type="button" class="el-btn" @click="showTokens = true">授权令牌 <b class="text-[#2f6bff]">{{ availableTokens }}</b></button>
               <button type="button" class="el-btn el-btn-primary" @click="refresh">刷新</button>
             </div>
           </div>
-          <p class="mb-2 text-[11px] text-slate-400 md:hidden">表格可左右滑动，查看完整字段 →</p>
 
-          <template v-if="grouped">
-            <section v-for="device in groupedDevices" :key="device.id" class="biz-group">
-              <div class="group-head" @click="toggleGroup(device.id)">
-                <span class="group-chevron" :class="{ open: !isGroupCollapsed(device.id) }">▸</span>
-                <span class="device-title">{{ device.key }}</span>
-                <span class="text-[12px] text-slate-500">{{ device.accounts.length }} 个账号</span>
-                <span class="el-tag" :class="heartbeatClass(device)">{{ heartbeatText(device) }}</span>
-                <div class="device-chips">
-                  <span>{{ device.meta.os }} · {{ device.meta.model }}</span>
-                  <span>{{ device.meta.version }}</span>
-                  <span>电量 {{ device.meta.battery }}%{{ device.meta.charging ? ' ⚡' : '' }}</span>
-                  <span>温度 {{ device.meta.temp }}℃</span>
-                  <span>内存 {{ device.meta.memory }}%</span>
-                  <span>磁盘 {{ device.meta.disk }}%</span>
-                </div>
-                <button type="button" class="el-btn ml-auto flex-none" @click.stop="cloudControl(device)">云控</button>
+          <section class="cm-toolbar-card">
+            <div class="cm-toolbar-head">
+              <div class="cm-toolbar-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="3.5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 16.5h6M10 13.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
               </div>
-
-              <div v-if="!isGroupCollapsed(device.id)" class="table-scroll">
-                <table class="biz-table grouped-table">
-                  <colgroup>
-                    <col style="width: 24px" /><col style="width: 58px" /><col style="width: 108px" /><col style="width: 44px" /><col style="width: 70px" /><col style="width: 80px" /><col style="width: 52px" /><col style="width: 64px" /><col style="width: 86px" /><col style="width: 86px" /><col style="width: 84px" /><col style="width: 102px" /><col style="width: 176px" />
-                  </colgroup>
-                  <thead>
-                    <tr>
-                      <th></th><th>账号类型</th><th>账号</th><th>序号</th><th>状态</th><th>角色名</th>
-                      <th><button type="button" class="th-sort" @click="setSort('level')">等级 <i>{{ sortMark('level') }}</i></button></th>
-                      <th>段位</th>
-                      <th><button type="button" class="th-sort" @click="setSort('havoc')">哈弗币(M) <i>{{ sortMark('havoc') }}</i></button></th>
-                      <th><button type="button" class="th-sort" @click="setSort('assets')">总资产(M) <i>{{ sortMark('assets') }}</i></button></th>
-                      <th><button type="button" class="th-sort" @click="setSort('ratio')">仓库占比 <i>{{ sortMark('ratio') }}</i></button></th>
-                      <th>更新时间</th><th>账号时效</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <template v-for="(account, index) in sortedAccounts(device.accounts)" :key="account.id">
-                      <tr class="data-row" :class="{ 'is-off': !account.enabled }" @click="toggleRow(account.id)">
-                        <td><span class="row-chevron" :class="{ open: isRowExpanded(account.id) }">▸</span></td>
-                        <td><span class="el-tag" :class="account.type === 'QQ' ? 'tag-primary' : 'tag-success'">{{ account.type }}</span></td>
-                        <td class="mono">{{ displayAccount(account) }}</td>
-                        <td class="muted">{{ String(index + 1).padStart(2, '0') }}</td>
-                        <td><span class="status-dot" :class="accountStatusClass(account.status)"></span>{{ account.status }}</td>
-                        <td>{{ masked ? displayChar(account.charName) : account.charName }}</td>
-                        <td>Lv.{{ account.level }}</td>
-                        <td>{{ account.rank }}</td>
-                        <td class="num">{{ fmtNum(account.havoc) }}</td>
-                        <td class="num">{{ fmtNum(account.assets) }}</td>
-                        <td>
-                          <span class="ratio-cell">
-                            <span class="mini-progress"><span :style="{ width: account.ratio + '%', background: ratioColor(account.ratio) }"></span></span>
-                            <span :style="{ color: ratioColor(account.ratio) }">{{ account.ratio }}%</span>
-                          </span>
-                        </td>
-                        <td class="muted">{{ account.updated }}</td>
-                        <td>
-                          <span class="el-tag" :class="licenseClass(account.license)">{{ account.license }}</span>
-                          <span class="ml-1 text-[10px] text-slate-400">{{ shortDate(account.expire) }}</span>
-                          <button type="button" class="el-btn-text ml-1" @click.stop="openRenew(account)">续费</button>
-                        </td>
-                      </tr>
-                      <tr v-if="isRowExpanded(account.id)" class="expand-row">
-                        <td colspan="13">
-                          <div class="expand-inner">
-                            <span class="text-[11px] font-semibold text-slate-500">生产物品</span>
-                            <span v-for="(p, pi) in account.produce" :key="pi" class="produce-chip" :class="{ done: p.status === '已完成' }">
-                              {{ p.name }} · {{ p.status }}<template v-if="p.left !== '—'"> · 剩余 {{ p.left }}</template>
-                            </span>
-                            <span class="ml-auto text-[10px] text-slate-400">设备 {{ device.key }} · 数据更新于 {{ account.updated }}</span>
-                          </div>
-                        </td>
-                      </tr>
-                    </template>
-                  </tbody>
-                </table>
+              <div>
+                <div class="cm-toolbar-title">设备中控</div>
+                <div class="cm-toolbar-sub">设备、部门任务与资产一屏掌握，数据实时刷新</div>
               </div>
-            </section>
-
-            <div class="grand-total">
-              <span>全部合计：哈弗币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
-              <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }} · 月费 ¥{{ totalAccounts * 3 }}（3 元/号）</span>
             </div>
-          </template>
+            <div class="cm-filter-row">
+              <label class="cm-search">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7.2" cy="7.2" r="4.5" stroke="currentColor" stroke-width="1.4"/><path d="m10.6 10.6 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                <input v-model.trim="statusKeyword" placeholder="搜索设备名称、设备 ID、账号..." aria-label="搜索设备名称、设备 ID、账号" />
+              </label>
+              <div class="cm-sort-group">
+                <span class="cm-sort-label">排序</span>
+                <div class="cm-sort-options">
+                  <button v-for="opt in statusSortOptions" :key="opt.value" type="button" :class="{ active: statusSort === opt.value }" @click="statusSort = opt.value">{{ opt.label }}</button>
+                </div>
+              </div>
+            </div>
+          </section>
 
-          <template v-else>
-            <section class="biz-group ungrouped">
-              <div class="table-scroll">
+          <section class="cm-summary-card">
+            <div class="cm-summary-left">
+              <div class="cm-summary-title">设备汇总</div>
+              <div class="cm-summary-chips">
+                <div class="cm-summary-group">
+                  <span class="cm-summary-group-label">设备信息</span>
+                  <span class="cm-summary-chip">设备 <b>{{ statusSummary.devices }}</b> 台</span>
+                  <span class="cm-summary-chip is-online">在线 <b>{{ statusSummary.online }}</b> 台</span>
+                </div>
+                <div class="cm-summary-group">
+                  <span class="cm-summary-group-label">账号信息</span>
+                  <span class="cm-summary-chip">账号 <b>{{ statusSummary.accounts }}</b> 个</span>
+                  <span v-if="statusSummary.abnormal" class="cm-summary-chip is-warn">异常 <b>{{ statusSummary.abnormal }}</b> 个</span>
+                </div>
+              </div>
+            </div>
+            <div class="cm-summary-right">
+              <div class="cm-summary-stat is-havoc"><span>哈弗币</span><b>{{ fmtNum(statusSummary.havoc) }}M</b></div>
+              <div class="cm-summary-stat is-assets"><span>总资产</span><b>{{ fmtNum(statusSummary.assets) }}M</b></div>
+            </div>
+          </section>
+
+          <!-- 业务趋势 -->
+          <section class="trend-card">
+            <div class="trend-head">
+              <div>
+                <h3>业务趋势</h3>
+                <p>近 {{ trendDays }} 天每日快照 · 哈弗币与总资产变化</p>
+              </div>
+              <div class="trend-range">
+                <button v-for="opt in trendRangeOptions" :key="opt.value" type="button" :class="{ active: trendRange === opt.value }" @click="trendRange = opt.value">{{ opt.label }}</button>
+              </div>
+            </div>
+            <div class="trend-kpis">
+              <div class="trend-kpi is-blue"><span>哈弗币 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.havocGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.havocAvg) }}M</small></div>
+              <div class="trend-kpi is-teal"><span>总资产 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.assetsGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.assetsAvg) }}M</small></div>
+              <div class="trend-kpi is-amber"><span>仓库平均占比</span><b>{{ trendStats.ratioAvg }}%</b><small>{{ statusSummary.online }}/{{ statusSummary.devices }} 台设备在线</small></div>
+            </div>
+            <div class="trend-chart">
+              <div class="trend-legend"><span><i class="is-blue"></i>哈弗币</span><span><i class="is-teal"></i>总资产</span></div>
+              <svg :viewBox="`0 0 ${trendChart.width} ${trendChart.height}`" role="img" aria-label="近期哈弗币与总资产变化趋势">
+                <defs>
+                  <linearGradient id="trendHavocFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".22"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="trendAssetsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa88a" stop-opacity=".18"/><stop offset="1" stop-color="#1aa88a" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g v-for="tick in trendChart.yTicks" :key="tick.y">
+                  <line :x1="trendChart.left" :x2="trendChart.width - trendChart.right" :y1="tick.y" :y2="tick.y" stroke="#e9eef6" stroke-dasharray="3 4" />
+                  <text :x="trendChart.left - 8" :y="tick.y + 3" text-anchor="end" class="trend-axis-text">{{ tick.label }}</text>
+                </g>
+                <polygon :points="trendChart.havocArea" fill="url(#trendHavocFill)" />
+                <polygon :points="trendChart.assetsArea" fill="url(#trendAssetsFill)" />
+                <polyline :points="trendChart.havocPoints" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline :points="trendChart.assetsPoints" fill="none" stroke="#1aa88a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle :cx="trendChart.lastHavoc[0]" :cy="trendChart.lastHavoc[1]" r="3.5" fill="#fff" stroke="#2f6bff" stroke-width="2" />
+                <circle :cx="trendChart.lastAssets[0]" :cy="trendChart.lastAssets[1]" r="3.5" fill="#fff" stroke="#1aa88a" stroke-width="2" />
+                <text v-for="tick in trendChart.xTicks" :key="tick.label + tick.x" :x="tick.x" :y="trendChart.height - 7" text-anchor="middle" class="trend-axis-text">{{ tick.label }}</text>
+              </svg>
+            </div>
+          </section>
+
+          <section class="cm-list-card">
+            <div class="cm-list-head">
+              <div class="cm-list-head-left">
+                <div class="cm-list-title">我的设备 <span class="cm-list-count">{{ totalAccounts }} 个账号</span></div>
+                <div v-if="consoleView === 'devices'" class="cm-layout-toggle" role="group" aria-label="设备视图布局">
+                  <button type="button" :class="{ active: deviceLayout === 'cards' }" @click="deviceLayout = 'cards'">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="4.5" height="4.5" rx="1" stroke="currentColor" stroke-width="1.3"/></svg>卡片
+                  </button>
+                  <button type="button" :class="{ active: deviceLayout === 'rows' }" @click="deviceLayout = 'rows'">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4.2h10M3 8h10M3 11.8h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>横排
+                  </button>
+                </div>
+              </div>
+              <div class="cm-tabs">
+                <button type="button" :class="{ active: consoleView === 'devices' }" @click="consoleView = 'devices'">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 13h5M8 10.5V13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>设备视图
+                </button>
+                <button type="button" :class="{ active: consoleView === 'accounts' }" @click="openAllAccounts">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.2" r="2.4" stroke="currentColor" stroke-width="1.3"/><path d="M3.3 13c.4-2.3 2.1-3.5 4.7-3.5s4.3 1.2 4.7 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>账号视图
+                </button>
+              </div>
+            </div>
+
+            <template v-if="consoleView === 'devices'">
+              <div v-if="visibleDeviceSummaries.length && deviceLayout === 'cards'" class="cm-grid">
+                <article v-for="item in visibleDeviceSummaries" :key="item.device.id" class="cm-device-card">
+                  <div class="cm-card-head">
+                    <div class="cm-card-head-left">
+                      <span class="cm-device-dot" :class="item.dot"></span>
+                      <span class="cm-device-name">{{ item.device.name }}</span>
+                      <button type="button" class="cm-icon-btn" title="复制设备 ID" aria-label="复制设备 ID" @click="copyDeviceId(item.device)">
+                        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.4" stroke="currentColor" stroke-width="1.2"/><path d="M3 10.2V3.8A1.3 1.3 0 0 1 4.3 2.5h6.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                      </button>
+                    </div>
+                    <span class="cm-status-pill" :class="item.statusTone">{{ item.statusText }}</span>
+                  </div>
+
+                  <div class="cm-card-tags">
+                    <span class="cm-model-chip">{{ item.device.meta.os }} · {{ item.device.meta.model }}</span>
+                    <span class="cm-hw-chip">{{ item.device.meta.version }}</span>
+                    <span class="cm-hw-chip">{{ heartbeatText(item.device) }}</span>
+                  </div>
+
+                  <div class="cm-meta">
+                    <div class="cm-meta-row">
+                      <span>设备 ID</span>
+                      <span class="cm-mono">{{ item.device.key }}</span>
+                      <button type="button" class="cm-link-btn" @click="openDeviceAccounts(item.device.id)">{{ item.accounts }} 个账号 · 查看</button>
+                      <span v-if="item.abnormal" class="cm-warn-tag">异常 {{ item.abnormal }}</span>
+                    </div>
+                  </div>
+
+                  <div class="cm-dept-block">
+                    <div class="cm-block-label">
+                      <span>部门制造任务</span>
+                      <span v-if="item.deptAccount" class="cm-dept-acc">{{ item.deptAccount }} · 进行中最早到期</span>
+                    </div>
+                    <div class="cm-dept-grid">
+                      <div v-for="d in item.deptTasks" :key="d.label" class="cm-dept-item" :class="{ 'is-empty': d.status === '空闲' || d.status === '—' }">
+                        <div class="cm-dept-top"><span>{{ d.label }}</span><span>{{ d.remain }}</span></div>
+                        <div class="cm-dept-product">{{ d.product }}</div>
+                        <em>{{ d.status }}</em>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cm-asset-grid">
+                    <div class="cm-asset-box is-havoc"><span>哈弗币</span><b>{{ fmtNum(item.havoc) }}M</b><small>仓库最高 {{ item.ratioMax }}%</small></div>
+                    <div class="cm-asset-box is-total"><span>总资产</span><b>{{ fmtNum(item.assets) }}M</b><small>{{ item.accounts }} 个账号合计</small></div>
+                  </div>
+
+                  <div class="cm-hw-strip">
+                    <div v-for="m in item.metrics" :key="m.label" class="cm-hw-metric" :class="'is-' + m.level">
+                      <div class="cm-hw-metric-top"><span>{{ m.label }}</span><b>{{ m.value }}</b></div>
+                      <span class="cm-meter"><i :style="{ width: m.pct + '%' }"></i></span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div v-else-if="visibleDeviceSummaries.length" class="cm-rows">
+                <div v-for="item in visibleDeviceSummaries" :key="item.device.id" class="cm-device-row" @click="openDeviceAccounts(item.device.id)">
+                  <span class="cm-device-dot" :class="item.dot"></span>
+                  <div class="cm-row-title"><b>{{ item.device.name }}</b><small>{{ item.accounts }} 个账号 · {{ heartbeatText(item.device) }}</small></div>
+                  <div class="cm-row-chips">
+                    <span>{{ item.device.meta.os }} · {{ item.device.meta.model }}</span>
+                    <span>电量 {{ item.device.meta.battery }}%{{ item.device.meta.charging ? ' ⚡' : '' }}</span>
+                    <span>哈弗币 {{ fmtNum(item.havoc) }}M</span>
+                    <span>总资产 {{ fmtNum(item.assets) }}M</span>
+                  </div>
+                  <span class="cm-status-pill" :class="item.statusTone">{{ item.statusText }}</span>
+                  <button type="button" class="el-btn" @click.stop="cloudControl(item.device)">云控</button>
+                </div>
+              </div>
+              <div v-else class="cm-empty">没有匹配的设备，换个关键词试试</div>
+            </template>
+
+            <template v-else>
+              <div v-if="statusDeviceFilter" class="cm-filter-note">
+                当前仅看 <b>{{ statusDeviceKey }}</b> 的账号
+                <button type="button" class="el-btn-text" @click="statusDeviceFilter = null">查看全部</button>
+              </div>
+              <div class="table-scroll cm-account-table">
                 <table class="biz-table ungrouped-table">
                   <colgroup>
                     <col style="width: 24px" /><col style="width: 100px" /><col style="width: 52px" /><col style="width: 100px" /><col style="width: 42px" /><col style="width: 64px" /><col style="width: 76px" /><col style="width: 50px" /><col style="width: 60px" /><col style="width: 82px" /><col style="width: 82px" /><col style="width: 78px" /><col style="width: 96px" /><col style="width: 168px" />
@@ -494,7 +586,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <template v-for="account in sortedAccounts(allAccounts)" :key="account.id">
+                    <template v-for="account in visibleStatusAccounts" :key="account.id">
                       <tr class="data-row" :class="{ 'is-off': !account.enabled }" @click="toggleRow(account.id)">
                         <td><span class="row-chevron" :class="{ open: isRowExpanded(account.id) }">▸</span></td>
                         <td class="mono">{{ deviceKeyOf(account) }}</td>
@@ -502,7 +594,7 @@
                         <td class="mono">{{ displayAccount(account) }}</td>
                         <td class="muted">{{ String(account.seq).padStart(2, '0') }}</td>
                         <td><span class="status-dot" :class="accountStatusClass(account.status)"></span>{{ account.status }}</td>
-                        <td>{{ masked ? displayChar(account.charName) : account.charName }}</td>
+                        <td>{{ account.charName }}</td>
                         <td>Lv.{{ account.level }}</td>
                         <td>{{ account.rank }}</td>
                         <td class="num">{{ fmtNum(account.havoc) }}</td>
@@ -535,13 +627,13 @@
                   </tbody>
                 </table>
               </div>
-            </section>
+            </template>
+          </section>
 
-            <div class="grand-total">
-              <span>全部合计：哈弗币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
-              <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }} · 月费 ¥{{ totalAccounts * 3 }}（3 元/号）</span>
-            </div>
-          </template>
+          <div class="cm-total-bar">
+            <span>全部合计：哈弗币 <b>{{ fmtNum(totalHavoc) }}</b> M · 总资产 <b>{{ fmtNum(totalAssets) }}</b> M</span>
+            <span class="text-[11px] text-slate-400">{{ totalAccounts }} 个账号 · {{ groupedDevices.length }} 台设备 · 在线 {{ onlineDevices }}/{{ groupedDevices.length }} · 月费 ¥{{ totalAccounts * 3 }}（3 元/号）</span>
+          </div>
         </div>
 
         <div v-if="toastMsg" class="demo-toast">{{ toastMsg }}</div>
@@ -730,7 +822,6 @@ const tabs: { key: TabKey; label: string }[] = [
 ]
 
 const activeTab = ref<TabKey>('config')
-const masked = ref(false)
 const refreshedAt = ref(new Date())
 const toastMsg = ref('')
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -874,6 +965,161 @@ const totalAccounts = computed(() => allAccounts.value.length)
 const totalHavoc = computed(() => allAccounts.value.reduce((sum, a) => sum + a.havoc, 0))
 const totalAssets = computed(() => allAccounts.value.reduce((sum, a) => sum + a.assets, 0))
 
+// ---- 业务状态：中控卡片布局与业务趋势 ----
+type StatusSortKey = 'default' | 'havoc' | 'assets'
+const statusSortOptions: { value: StatusSortKey; label: string }[] = [
+  { value: 'default', label: '默认' },
+  { value: 'havoc', label: '哈弗币' },
+  { value: 'assets', label: '总资产' },
+]
+const statusSort = ref<StatusSortKey>('default')
+const statusKeyword = ref('')
+const consoleView = ref<'devices' | 'accounts'>('devices')
+const deviceLayout = ref<'cards' | 'rows'>('cards')
+const statusDeviceFilter = ref<string | null>(null)
+
+const statusSummary = computed(() => ({
+  devices: groupedDevices.value.length,
+  online: onlineDevices.value,
+  accounts: totalAccounts.value,
+  abnormal: allAccounts.value.filter((a) => a.status === '异常').length,
+  havoc: totalHavoc.value,
+  assets: totalAssets.value,
+}))
+
+const deviceSummaries = computed(() => groupedDevices.value.map((device) => {
+  const accounts = device.accounts
+  const havoc = accounts.reduce((sum, a) => sum + a.havoc, 0)
+  const assets = accounts.reduce((sum, a) => sum + a.assets, 0)
+  const ratioMax = accounts.length ? Math.max(...accounts.map((a) => a.ratio)) : 0
+  const abnormal = accounts.filter((a) => a.status === '异常').length
+  const first = accounts[0]
+  const deptLabels = ['技术', '工作', '制造', '防具']
+  const deptTasks = deptLabels.map((label, index) => {
+    const task = first?.produce[index]
+    const status = task?.status ?? '空闲'
+    return {
+      label,
+      product: task && status !== '空闲' && status !== '已完成' ? task.name : status === '已完成' ? `${task.name} ×12` : '空闲',
+      remain: task && task.left !== '—' && status !== '空闲' ? task.left : '—',
+      status,
+    }
+  })
+  const metricLevel = (value: number, warn: number, danger: number) => value >= danger ? 'danger' : value >= warn ? 'warn' : 'ok'
+  const metrics = [
+    { label: '电量', value: `${device.meta.battery}%${device.meta.charging ? ' ⚡' : ''}`, pct: device.meta.battery, level: device.meta.battery < 25 ? 'danger' : device.meta.battery < 40 ? 'warn' : 'ok' },
+    { label: '温度', value: `${device.meta.temp}℃`, pct: Math.min(100, device.meta.temp * 2), level: device.meta.temp >= 36 ? 'danger' : device.meta.temp >= 33 ? 'warn' : 'ok' },
+    { label: '内存', value: `${device.meta.memory}%`, pct: device.meta.memory, level: metricLevel(device.meta.memory, 68, 80) },
+    { label: '磁盘', value: `${device.meta.disk}%`, pct: device.meta.disk, level: metricLevel(device.meta.disk, 75, 85) },
+  ]
+  const pending = device.approval === 'pending'
+  return {
+    device,
+    accounts: accounts.length,
+    havoc,
+    assets,
+    ratioMax,
+    abnormal,
+    deptTasks,
+    deptAccount: first ? `${first.type}：${displayAccount(first)}` : '',
+    metrics,
+    dot: deviceDot(device),
+    statusText: pending ? '待审核' : device.online ? '在线' : '未上报',
+    statusTone: pending ? 'is-pending' : device.online ? 'is-online' : 'is-off',
+    searchText: [device.key, device.name, device.meta.model, ...accounts.map((a) => displayAccount(a))].join(' ').toLowerCase(),
+  }
+}))
+
+const visibleDeviceSummaries = computed(() => {
+  let list = deviceSummaries.value
+  if (statusKeyword.value) {
+    const kw = statusKeyword.value.toLowerCase()
+    list = list.filter((item) => item.searchText.includes(kw))
+  }
+  if (statusSort.value === 'havoc') list = [...list].sort((a, b) => b.havoc - a.havoc)
+  else if (statusSort.value === 'assets') list = [...list].sort((a, b) => b.assets - a.assets)
+  return list
+})
+
+const statusDeviceKey = computed(() => devices.find((d) => d.id === statusDeviceFilter.value)?.key ?? '')
+const visibleStatusAccounts = computed(() => {
+  let list = allAccounts.value
+  if (statusDeviceFilter.value) list = list.filter((a) => a.deviceId === statusDeviceFilter.value)
+  if (statusKeyword.value) {
+    const kw = statusKeyword.value.toLowerCase()
+    list = list.filter((a) => [displayAccount(a), a.charName, deviceKeyOf(a)].some((v) => v.toLowerCase().includes(kw)))
+  }
+  return sortedAccounts(list)
+})
+
+function openDeviceAccounts(deviceId: string) {
+  statusDeviceFilter.value = deviceId
+  consoleView.value = 'accounts'
+}
+function openAllAccounts() {
+  statusDeviceFilter.value = null
+  consoleView.value = 'accounts'
+}
+function copyDeviceId(device: Device) {
+  try { void navigator.clipboard?.writeText(device.key) } catch {}
+  notify(`已复制设备 ID：${device.key}（演示）`)
+}
+
+const trendRange = ref<'7' | '30'>('7')
+const trendRangeOptions = [{ value: '7' as const, label: '近 7 天' }, { value: '30' as const, label: '近 30 天' }]
+const trendDays = computed(() => Number(trendRange.value))
+const trendSeries = computed(() => {
+  const n = Number(trendRange.value)
+  const labels: string[] = []
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date()
+    d.setDate(d.getDate() - i)
+    labels.push(`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)
+  }
+  const havocStart = Math.max(520, totalHavoc.value - (n === 7 ? 389 : 742))
+  const assetsStart = Math.max(1680, totalAssets.value - (n === 7 ? 1201 : 2136))
+  const havoc = Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1)
+    return havocStart + (totalHavoc.value - havocStart) * t + Math.sin(i * 1.17) * (n === 7 ? 14 : 28)
+  })
+  const assets = Array.from({ length: n }, (_, i) => {
+    const t = i / (n - 1)
+    return assetsStart + (totalAssets.value - assetsStart) * t + Math.cos(i * 0.93) * (n === 7 ? 32 : 68)
+  })
+  return { labels, havoc, assets }
+})
+const trendStats = computed(() => {
+  const { havoc, assets } = trendSeries.value
+  const days = Math.max(1, havoc.length - 1)
+  const havocGrowth = Math.max(0, havoc[havoc.length - 1] - havoc[0])
+  const assetsGrowth = Math.max(0, assets[assets.length - 1] - assets[0])
+  const ratioAvg = totalAccounts.value ? Math.round(allAccounts.value.reduce((sum, a) => sum + a.ratio, 0) / totalAccounts.value) : 0
+  return { havocGrowth, havocAvg: havocGrowth / days, assetsGrowth, assetsAvg: assetsGrowth / days, ratioAvg }
+})
+const trendChart = computed(() => {
+  const { labels, havoc, assets } = trendSeries.value
+  const width = 680, height = 210, left = 46, right = 14, top = 16, bottom = 28
+  const maxRaw = Math.max(...assets, ...havoc, 1000)
+  const max = Math.ceil(maxRaw / 2000) * 2000
+  const x = (i: number) => left + (width - left - right) * i / Math.max(1, labels.length - 1)
+  const y = (v: number) => top + (height - top - bottom) * (1 - v / max)
+  const line = (list: number[]) => list.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const area = (list: number[]) => `${left},${height - bottom} ${line(list)} ${x(list.length - 1).toFixed(1)},${height - bottom}`
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+    const value = max * t
+    return { y: y(value), label: `${Math.round(value / 1000)}k` }
+  })
+  const step = labels.length <= 7 ? 1 : Math.max(1, Math.ceil(labels.length / 6))
+  const xTicks = labels.map((label, i) => ({ label, x: x(i) })).filter((_, i) => i % step === 0 || i === labels.length - 1)
+  return {
+    width, height, left, right, yTicks, xTicks,
+    havocPoints: line(havoc), assetsPoints: line(assets),
+    havocArea: area(havoc), assetsArea: area(assets),
+    lastHavoc: [x(havoc.length - 1), y(havoc[havoc.length - 1])],
+    lastAssets: [x(assets.length - 1), y(assets[assets.length - 1])],
+  }
+})
+
 const selectedDeviceId = ref('d1')
 const selectedAccountId = ref('a1')
 const expandedDevices = ref<string[]>(['d1'])
@@ -909,13 +1155,7 @@ function toggleDeviceEnabled(device: Device) {
   notify(`${device.name} 已${device.enabled ? '开启' : '禁用'}（演示）`)
 }
 
-function displayRaw(value: string) {
-  if (!masked.value) return value
-  if (value.length <= 5) return value
-  return `${value.slice(0, 3)}****${value.slice(-3)}`
-}
-const displayAccount = (account: Account) => displayRaw(account.account)
-const displayChar = (name: string) => (name.length > 1 ? `${name.slice(0, 1)}**` : name)
+const displayAccount = (account: Account) => account.account
 
 function deviceDot(device: Device) {
   if (device.approval === 'pending') return 'pending'
@@ -934,8 +1174,18 @@ function toggleAccount(account: Account) {
   notify(`${displayAccount(account)} 已${account.enabled ? '启用' : '停用'}（演示）`)
 }
 
-function syncAccount() { notify('已从设备最近一次配置同步（演示）') }
-function batchSync() { notify(`已按设备分组批量同步 ${currentDevice.value.accounts.length} 个账号（演示）`) }
+function syncAccount() { notify(`已同步 ${displayAccount(accountView.value)} 的模块配置（演示）`) }
+function switchDevice() {
+  const candidates = devices.filter((d) => d.approval === 'approved' && d.accounts.length)
+  if (!candidates.length) return
+  const index = candidates.findIndex((d) => d.id === currentDevice.value.id)
+  const next = candidates[(index + 1) % candidates.length]
+  const first = next.accounts[0]
+  selectedDeviceId.value = next.id
+  selectedAccountId.value = first.id
+  if (!expandedDevices.value.includes(next.id)) expandedDevices.value.push(next.id)
+  notify(`已切换到 ${next.name} / ${first.type}：${displayAccount(first)}（演示）`)
+}
 
 const showAddAccount = ref(false)
 const addError = ref('')
@@ -1065,13 +1315,6 @@ function removeProduceItem(module: ModuleCfg, index: number) { module.produce.it
 function addSellItem(module: ModuleCfg) { module.sell.items.push({ prop: '新物品', mode: 'market', price: 0, enabled: true }) }
 function removeSellItem(module: ModuleCfg, index: number) { module.sell.items.splice(index, 1) }
 function addBuyItem(module: ModuleCfg) { module.buy.items.push({ prop: '新物品', current: 0, target: 10, maxPrice: 0, schedule: '每2小时', enabled: true }) }
-
-const grouped = ref(true)
-const collapsedGroups = ref<string[]>([])
-const isGroupCollapsed = (id: string) => collapsedGroups.value.includes(id)
-function toggleGroup(id: string) {
-  collapsedGroups.value = isGroupCollapsed(id) ? collapsedGroups.value.filter((x) => x !== id) : [...collapsedGroups.value, id]
-}
 
 const sortKey = ref<'level' | 'havoc' | 'assets' | 'ratio'>('havoc')
 const sortDir = ref<1 | -1>(-1)
@@ -1715,6 +1958,214 @@ function shortDate(value: string) {
   .console-page .demo-brand p:last-child { display: none; }
   .console-page .mc-head { padding: 12px 12px 8px; }
   .console-page .mc-body { padding: 0 12px 12px; }
+}
+
+
+/* ===== 业务状态：manager 最新设备中控卡片 + 业务趋势 ===== */
+.console-page .status-page { display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+.console-page .status-banner { margin-bottom: 0; }
+.console-page .det-ops .el-btn { display: inline-flex; align-items: center; gap: 4px; }
+.console-page .det-ops .icon-danger { width: 32px; padding: 0; justify-content: center; border-color: #fbdcda; background: #fff6f5; color: #f56c6c; }
+.console-page .det-ops .icon-danger:hover { border-color: #f8b4b0; background: #fef0f0; color: #e84545; }
+.console-page .det-ops .icon-danger svg { width: 15px; height: 15px; }
+.console-page .btn-ico { font-size: 12px; line-height: 1; }
+
+.console-page .cm-toolbar-card,
+.console-page .cm-summary-card,
+.console-page .trend-card,
+.console-page .cm-list-card {
+  border: 1px solid var(--demo-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--demo-card-shadow);
+}
+.console-page .cm-toolbar-card { padding: 14px 16px 12px; }
+.console-page .cm-toolbar-head { display: flex; align-items: center; gap: 10px; }
+.console-page .cm-toolbar-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 9px;
+  background: #ecf5ff; color: #2f6bff;
+}
+.console-page .cm-toolbar-icon svg { width: 17px; height: 17px; }
+.console-page .cm-toolbar-title { font-size: 14px; font-weight: 600; color: #1f2937; }
+.console-page .cm-toolbar-sub { margin-top: 2px; font-size: 11px; color: #6b7280; }
+.console-page .cm-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+.console-page .cm-search {
+  display: flex; align-items: center; gap: 7px;
+  flex: 1 1 320px; max-width: 470px; height: 32px; padding: 0 10px;
+  border: 1px solid #dbe3ef; border-radius: 8px; background: #fff; color: #9ca3af;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.console-page .cm-search:focus-within { border-color: #79bbff; box-shadow: 0 0 0 2px rgba(64, 158, 255, .12); }
+.console-page .cm-search svg { width: 14px; height: 14px; flex: none; }
+.console-page .cm-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #1f2937; font-size: 12px; }
+.console-page .cm-search input::placeholder { color: #9ca3af; }
+.console-page .cm-sort-group { display: flex; align-items: center; gap: 8px; }
+.console-page .cm-sort-label { font-size: 11px; color: #6b7280; }
+.console-page .cm-sort-options { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #e3e9f2; border-radius: 8px; background: #f6f8fc; }
+.console-page .cm-sort-options button {
+  height: 26px; padding: 0 10px; border: 0; border-radius: 6px;
+  background: transparent; color: #6b7280; font-size: 11px; font-weight: 500;
+}
+.console-page .cm-sort-options button:hover { color: #1d5fd8; }
+.console-page .cm-sort-options button.active { background: #fff; color: #2f6bff; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); font-weight: 600; }
+
+.console-page .cm-summary-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; }
+.console-page .cm-summary-title { font-size: 12px; font-weight: 600; color: #1f2937; }
+.console-page .cm-summary-chips { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; }
+.console-page .cm-summary-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.console-page .cm-summary-group-label { font-size: 10px; color: #9ca3af; }
+.console-page .cm-summary-chip {
+  display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 9px;
+  border: 1px solid #e4eaf3; border-radius: 7px; background: #f9fbfe;
+  color: #4b5563; font-size: 11px;
+}
+.console-page .cm-summary-chip b { color: #1f2937; font-size: 13px; font-variant-numeric: tabular-nums; }
+.console-page .cm-summary-chip.is-online { border-color: #d8f0dc; background: #f4fbf5; }
+.console-page .cm-summary-chip.is-online b { color: #35a659; }
+.console-page .cm-summary-chip.is-warn { border-color: #f7e0bf; background: #fff8ee; }
+.console-page .cm-summary-chip.is-warn b { color: #d48806; }
+.console-page .cm-summary-right { display: flex; gap: 8px; }
+.console-page .cm-summary-stat {
+  display: flex; flex-direction: column; justify-content: center; min-width: 124px; padding: 8px 12px;
+  border: 1px solid #f4dfb9; border-radius: 9px; background: #fff8e9;
+}
+.console-page .cm-summary-stat span { font-size: 10px; color: #9a6a12; }
+.console-page .cm-summary-stat b { margin-top: 2px; color: #b86e00; font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.console-page .cm-summary-stat.is-assets { border-color: #c8e9dc; background: #ecf9f3; }
+.console-page .cm-summary-stat.is-assets span { color: #187963; }
+.console-page .cm-summary-stat.is-assets b { color: #12866f; }
+
+.console-page .trend-card { padding: 14px 16px 10px; }
+.console-page .trend-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.console-page .trend-head h3 { margin: 0; font-size: 14px; font-weight: 600; color: #1f2937; }
+.console-page .trend-head p { margin: 3px 0 0; font-size: 11px; color: #6b7280; }
+.console-page .trend-range { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #e3e9f2; border-radius: 8px; background: #f6f8fc; }
+.console-page .trend-range button { height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #6b7280; font-size: 11px; font-weight: 500; }
+.console-page .trend-range button.active { background: #fff; color: #2f6bff; font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+.console-page .trend-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.console-page .trend-kpi { padding: 9px 12px; border: 1px solid #e8edf5; border-radius: 9px; background: #f9fbfe; }
+.console-page .trend-kpi span { display: block; font-size: 10px; color: #6b7280; }
+.console-page .trend-kpi b { display: block; margin-top: 3px; font-size: 18px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.console-page .trend-kpi small { display: block; margin-top: 3px; font-size: 10px; color: #9ca3af; }
+.console-page .trend-kpi.is-blue { border-color: #d6e6ff; background: #f3f8ff; }
+.console-page .trend-kpi.is-blue b { color: #2f6bff; }
+.console-page .trend-kpi.is-teal { border-color: #c8e9dc; background: #f1faf6; }
+.console-page .trend-kpi.is-teal b { color: #12866f; }
+.console-page .trend-kpi.is-amber { border-color: #f5e4c3; background: #fff9ee; }
+.console-page .trend-kpi.is-amber b { color: #c27a08; }
+.console-page .trend-chart { position: relative; margin-top: 8px; }
+.console-page .trend-chart svg { display: block; width: 100%; height: auto; max-height: 230px; overflow: visible; }
+.console-page .trend-legend { display: flex; justify-content: flex-end; gap: 14px; padding: 2px 4px 0; font-size: 10px; color: #6b7280; }
+.console-page .trend-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.console-page .trend-legend i { width: 9px; height: 3px; border-radius: 999px; }
+.console-page .trend-legend i.is-blue { background: #2f6bff; }
+.console-page .trend-legend i.is-teal { background: #1aa88a; }
+.console-page .trend-axis-text { fill: #9ca3af; font-size: 10px; }
+
+.console-page .cm-list-card { overflow: hidden; }
+.console-page .cm-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px 10px; }
+.console-page .cm-list-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.console-page .cm-list-title { font-size: 13px; font-weight: 600; color: #1f2937; }
+.console-page .cm-list-count { margin-left: 4px; font-size: 11px; font-weight: 400; color: #9ca3af; }
+.console-page .cm-layout-toggle,
+.console-page .cm-tabs { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #e3e9f2; border-radius: 8px; background: #f6f8fc; }
+.console-page .cm-layout-toggle button,
+.console-page .cm-tabs button {
+  display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent; color: #6b7280; font-size: 11px; font-weight: 500;
+}
+.console-page .cm-layout-toggle svg,
+.console-page .cm-tabs svg { width: 12px; height: 12px; }
+.console-page .cm-layout-toggle button.active { background: #fff; color: #2f6bff; font-weight: 600; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+.console-page .cm-tabs button.active { background: #409eff; color: #fff; font-weight: 600; box-shadow: 0 3px 8px -4px rgba(47, 107, 255, .7); }
+
+.console-page .cm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 16px 16px; }
+.console-page .cm-device-card { display: flex; flex-direction: column; min-width: 0; padding: 12px; border: 1px solid #e8edf5; border-radius: 10px; background: #fff; }
+.console-page .cm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.console-page .cm-card-head-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.console-page .cm-device-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #c8d0dc; }
+.console-page .cm-device-dot.on { background: #409eff; box-shadow: 0 0 0 3px rgba(64, 158, 255, .12); }
+.console-page .cm-device-dot.soon { background: #e6a23c; }
+.console-page .cm-device-dot.off { background: #c8d0dc; }
+.console-page .cm-device-dot.pending { background: #e6a23c; }
+.console-page .cm-device-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; color: #1f2937; }
+.console-page .cm-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 0; border-radius: 5px; background: transparent; color: #9ca3af; }
+.console-page .cm-icon-btn:hover { background: #f1f5fb; color: #2f6bff; }
+.console-page .cm-icon-btn svg { width: 13px; height: 13px; }
+.console-page .cm-status-pill { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1px solid #e4e9f1; border-radius: 999px; background: #f7f9fc; color: #7b8799; font-size: 10px; font-weight: 500; white-space: nowrap; }
+.console-page .cm-status-pill.is-online { border-color: #c6efd1; background: #f0faf3; color: #2fa85b; }
+.console-page .cm-status-pill.is-pending { border-color: #f5e2bd; background: #fff9ef; color: #cc8a12; }
+.console-page .cm-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.console-page .cm-model-chip,
+.console-page .cm-hw-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border: 1px solid #e7ecf4; border-radius: 5px; background: #f7f9fc; color: #64748b; font-size: 10px; white-space: nowrap; }
+.console-page .cm-meta { margin-top: 8px; }
+.console-page .cm-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 6px 8px; border: 1px solid #eef2f8; border-radius: 7px; background: #fafbfe; font-size: 10px; color: #8b97a8; }
+.console-page .cm-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #64748b; }
+.console-page .cm-link-btn { margin-left: auto; border: 0; background: transparent; color: #409eff; font-size: 10px; font-weight: 500; }
+.console-page .cm-link-btn:hover { color: #1d5fd8; text-decoration: underline; }
+.console-page .cm-warn-tag { padding: 1px 6px; border: 1px solid #f5e2bd; border-radius: 4px; background: #fff9ef; color: #cc8a12; font-size: 10px; }
+.console-page .cm-dept-block { margin-top: 9px; padding: 8px 9px; border: 1px solid #eef2f8; border-radius: 8px; background: #fcfdff; }
+.console-page .cm-block-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; color: #7b8799; }
+.console-page .cm-dept-acc { color: #409eff; font-weight: 500; }
+.console-page .cm-dept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.console-page .cm-dept-item { min-width: 0; padding: 5px 7px; border: 1px solid #edf1f7; border-radius: 6px; background: #f7f9fc; }
+.console-page .cm-dept-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; color: #9ca3af; }
+.console-page .cm-dept-top span:last-child { font-variant-numeric: tabular-nums; color: #8b97a8; }
+.console-page .cm-dept-product { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 600; color: #374151; }
+.console-page .cm-dept-item em { display: block; margin-top: 1px; font-size: 9px; font-style: normal; color: #2fa85b; }
+.console-page .cm-dept-item.is-empty .cm-dept-product { color: #a8b1bf; font-weight: 500; }
+.console-page .cm-dept-item.is-empty em { color: #a8b1bf; }
+.console-page .cm-asset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
+.console-page .cm-asset-box { padding: 8px 10px; border: 1px solid #e8edf5; border-radius: 8px; background: #f7f9fc; }
+.console-page .cm-asset-box span { display: block; font-size: 10px; color: #8b97a8; }
+.console-page .cm-asset-box b { display: block; margin-top: 2px; font-size: 16px; line-height: 1.1; font-variant-numeric: tabular-nums; color: #1f2937; }
+.console-page .cm-asset-box small { display: block; margin-top: 2px; font-size: 9px; color: #9ca3af; }
+.console-page .cm-asset-box.is-havoc { border-color: #f4dfb9; background: #fff8e9; }
+.console-page .cm-asset-box.is-havoc b { color: #b86e00; }
+.console-page .cm-asset-box.is-total { border-color: #c8e9dc; background: #ecf9f3; }
+.console-page .cm-asset-box.is-total b { color: #12866f; }
+.console-page .cm-hw-strip { margin-top: 9px; padding: 8px 9px; border: 1px solid #eef2f8; border-radius: 8px; background: #fcfdff; }
+.console-page .cm-hw-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; }
+.console-page .cm-hw-metric-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 10px; color: #8b97a8; }
+.console-page .cm-hw-metric-top b { color: #374151; font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.console-page .cm-hw-metric.is-warn .cm-hw-metric-top b { color: #d48806; }
+.console-page .cm-hw-metric.is-danger .cm-hw-metric-top b { color: #e84545; }
+.console-page .cm-meter { display: block; height: 3px; margin-top: 4px; overflow: hidden; border-radius: 999px; background: #e9eef5; }
+.console-page .cm-meter i { display: block; height: 100%; border-radius: inherit; background: #67c23a; }
+.console-page .cm-hw-metric.is-warn .cm-meter i { background: #e6a23c; }
+.console-page .cm-hw-metric.is-danger .cm-meter i { background: #f56c6c; }
+.console-page .cm-rows { display: flex; flex-direction: column; gap: 6px; padding: 0 16px 16px; }
+.console-page .cm-device-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #e8edf5; border-radius: 9px; background: #fff; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; }
+.console-page .cm-device-row:hover { border-color: #cfe1ff; box-shadow: 0 5px 16px -12px rgba(30, 64, 175, .35); }
+.console-page .cm-row-title { display: flex; flex-direction: column; gap: 1px; }
+.console-page .cm-row-title b { font-size: 12px; color: #1f2937; }
+.console-page .cm-row-title small { font-size: 10px; color: #9ca3af; }
+.console-page .cm-row-chips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+.console-page .cm-row-chips span { padding: 2px 6px; border: 1px solid #e7ecf4; border-radius: 5px; background: #f7f9fc; color: #64748b; font-size: 10px; }
+.console-page .cm-empty { padding: 34px 16px; text-align: center; font-size: 12px; color: #9ca3af; }
+.console-page .cm-account-table { border-top: 1px solid #eef2f8; }
+.console-page .cm-filter-note { display: flex; align-items: center; gap: 6px; padding: 8px 16px; border-top: 1px solid #eef2f8; background: #f8fbff; font-size: 11px; color: #64748b; }
+.console-page .cm-total-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border: 1px solid var(--demo-border); border-radius: 10px; background: #fff; box-shadow: var(--demo-card-shadow); font-size: 12px; color: #4b5563; }
+.console-page .cm-total-bar b { color: #1f2937; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1080px) {
+  .console-page .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .console-page .status-page { padding: 10px; gap: 10px; }
+  .console-page .cm-summary-card { align-items: stretch; }
+  .console-page .cm-summary-right { width: 100%; }
+  .console-page .cm-summary-stat { flex: 1; min-width: 0; }
+  .console-page .trend-kpis { grid-template-columns: 1fr; }
+  .console-page .cm-grid { grid-template-columns: 1fr; padding: 0 10px 10px; }
+  .console-page .cm-list-head { padding: 11px 10px 9px; }
+  .console-page .cm-rows { padding: 0 10px 10px; }
+}
+@media (max-width: 540px) {
+  .console-page .cm-grid { grid-template-columns: 1fr; }
+  .console-page .cm-summary-right { flex-direction: column; }
+  .console-page .cm-list-head-left { width: 100%; justify-content: space-between; }
 }
 
 </style>
