@@ -20,7 +20,7 @@
             </h1>
 
             <p class="mx-auto mt-5 max-w-[560px] text-[14px] leading-7 text-[#5f6c82] sm:text-[15px] lg:mx-0">
-              AZ 把设备、账号与业务规则收进同一套中台，自动完成信息、生产、出售与仓库统计。按号计费、断连仍可运行，续费无需激活码。
+              AZ 把设备、账号与业务规则收进同一套中台，纯页面操作不读内存，自动完成信息、生产、出售与仓库统计；支持水平扩展，断连仍可运行，按号计费低至 ¥0.1 / 天。
             </p>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
@@ -86,6 +86,49 @@
       </div>
     </section>
 
+    <!-- 五大核心优势：放在首页最前面 -->
+    <section class="border-b border-[#dfe6f3] bg-white py-14 sm:py-16">
+      <div class="wrap">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-3xl">
+            <p class="eyebrow">五大核心优势</p>
+            <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[38px]">
+              先看优势：<span class="text-brand-600">更稳、能扩、可闭环</span>
+            </h2>
+            <p class="mt-4 max-w-2xl text-[14px] leading-7 text-[#5f6c82] sm:text-[15px]">
+              从行为风控、架构扩展、产币闭环、续费交互到计费方式，选择 AZ 的五个直接理由。
+            </p>
+          </div>
+          <router-link to="/console" class="shrink-0 text-sm font-medium text-brand-600 transition hover:text-brand-700">打开中台演示 →</router-link>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          <article
+            v-for="(item, index) in advantages"
+            :key="item.title"
+            class="group relative overflow-hidden rounded-[20px] border border-[#dfe6f3] bg-[#fbfcff] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-6"
+            :class="[index < 3 ? 'lg:col-span-2' : 'lg:col-span-3', index === 4 ? 'md:col-span-2' : '']"
+          >
+            <div class="flex items-start gap-3.5">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+                <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-[16px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
+                  <span v-if="item.tag" class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-medium text-brand-600">{{ item.tag }}</span>
+                </div>
+                <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
+                <p v-if="item.highlight" class="mt-3 rounded-lg border border-accent-500/25 bg-accent-500/10 px-3 py-2 text-[11px] font-medium leading-5 text-[#0d7661]">
+                  {{ item.highlight }}
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Stats -->
     <section class="border-y border-[#dfe6f3] bg-white">
       <div class="wrap grid grid-cols-2 sm:grid-cols-4">
@@ -100,39 +143,6 @@
         >
           <p class="text-[27px] font-semibold leading-none tracking-[-0.04em] text-[#07152e] sm:text-[32px]">{{ stat.value }}</p>
           <p class="mt-2 text-[12px] text-[#77839a]">{{ stat.label }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core advantages -->
-    <section class="bg-white py-20 sm:py-24">
-      <div class="wrap">
-        <div class="max-w-3xl">
-          <p class="eyebrow">核心优势</p>
-          <h2 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#07152e] sm:text-[40px]">
-            不是单机脚本，<br class="sm:hidden" /><span class="text-brand-600">是一套稳定中台</span>
-          </h2>
-          <p class="mt-4 max-w-2xl text-[15px] leading-7 text-[#5f6c82]">
-            计费围绕账号，配置集中管理，执行留在设备端。规模变大，管理方式不变。
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-4 md:grid-cols-2">
-          <article
-            v-for="item in advantages"
-            :key="item.title"
-            class="group relative overflow-hidden rounded-[22px] border border-[#dfe6f3] bg-[#fbfcff] p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-[0_24px_50px_-32px_rgba(36,71,214,0.35)] sm:p-7"
-          >
-            <div class="flex items-start gap-4">
-              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
-                <span v-html="item.icon" class="[&>svg]:h-5 [&>svg]:w-5"></span>
-              </div>
-              <div>
-                <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-[#07152e]">{{ item.title }}</h3>
-                <p class="mt-2 text-[13px] leading-6 text-[#5f6c82]">{{ item.desc }}</p>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -673,15 +683,15 @@ const compareRows = [
 const quickFaqs = [
   { q: '续费需要激活码吗？', a: '不需要。续费与授权时长调整都在中台完成，不用重新扫码或逐台处理。' },
   { q: '设备连不上中控还能跑吗？', a: '能。已下发的配置与任务在设备本地继续执行，恢复联网后自动同步配置与状态。' },
-  { q: '封号风险怎么保证？', a: '任何自动化工具都无法承诺零风险；建议先小规模验证，我们负责把配置同步与异常提醒做稳。' },
+  { q: '封号风险怎么保证？', a: '任何自动化工具都无法承诺零风险。AZ 采用随机点击、随机切号，纯页面操作不读内存，减少脚本特征；个人实测 3 个月 20 个号同 WiFi 0 封号、0 冻结、0 追缴，仍建议先小规模验证。' },
   { q: '怎么部署和接入？', a: '支持独立部署与多账号集中管理，可先看中台演示，再按接入流程开通。' },
 ]
 
 const heroPoints = [
-  '¥3 / 号 / 月，设备不计费',
-  '断连不影响已下发任务',
-  '续费无需激活码',
-  '不删号、不登出',
+  '实测 3 个月 20 号：0 封 0 冻结 0 追缴',
+  '支持水平扩展，设备理论上无上限',
+  '达阈值自动出售 / 购材料（研发中）',
+  '中台一键续费 · 低至 ¥0.1 / 天',
 ]
 
 const stats = [
@@ -693,24 +703,35 @@ const stats = [
 
 const advantages = [
   {
-    title: '按号计费，设备不收费',
-    desc: '设备只是执行载体。加设备不加钱，账号按需增减，团队扩规模时成本依然清晰可控。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5v15M14 6.2c0-1.4-1.6-2.4-4-2.4s-4 1-4 2.6c0 3.8 8 2 8 5.9 0 1.6-1.6 2.7-4 2.7s-4-1.1-4-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    title: '纯页面操作，降低脚本特征',
+    tag: '风控优势',
+    desc: '随机点击、随机切号，纯页面操作、不读内存，减少脚本特征，降低封号风险。',
+    highlight: '个人实测：3 个月 / 20 个号同 WiFi · 0 封号 · 0 冻结 · 0 追缴',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 16 4.7v5.1c0 3.6-2.4 6.2-6 7.7-3.6-1.5-6-4.1-6-7.7V4.7L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m6.8 10.2 2.1 2.1 4.3-4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   },
   {
-    title: '配置改一次，全设备同步',
-    desc: '账号、业务规则和模块开关统一在中台维护，自动同步到设备，不用逐台导入脚本或手动改参数。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M4 6.5h11M12 3.5l3 3-3 3M16 13.5H5M8 10.5l-3 3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    title: '架构支持水平扩展',
+    tag: '理论上设备无上限',
+    desc: '中台与设备分层设计，支持水平扩展，理论上设备接入数量无上限。规模变大，管理方式不变。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="5.5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="11.5" y="4" width="5.5" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><rect x="7.2" y="11.5" width="5.6" height="5" rx="1.2" stroke="currentColor" stroke-width="1.4"/><path d="M5.8 9v1.3h8.4V9M10 10.3v1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
   },
   {
-    title: '中控断开，业务照常跑',
-    desc: '已下发到设备的配置与任务在本地持续执行。中控暂时连不上，不影响已开始的业务；恢复后自动同步状态。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M5.2 8.4a4.9 4.9 0 0 1 9.4-1.6 3.6 3.6 0 0 1-.5 7.2H6.3a2.8 2.8 0 0 1-1.1-5.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.6 15.5 4.8-4.8m0 0h-3.2m3.2 0v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    title: '产币闭环，自动出售与采购',
+    tag: '材料购买研发中',
+    desc: '支持达到设定阈值后自动出售；支持达到阈值后购买制造材料（研发中），减少人工盯守。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.2v7.6M12.5 8.5c0-1-1.1-1.7-2.5-1.7s-2.5.7-2.5 1.8c0 2.5 5 1.3 5 3.8 0 1.1-1.1 1.8-2.5 1.8s-2.5-.7-2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
   },
   {
-    title: '续费不用激活码，全程中台操作',
-    desc: '授权到期只停止执行，账号与配置原样保留。中台续费后自动恢复，不用重新扫码或逐台处理。',
-    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8h14M7 12.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M14.2 10.2a2.6 2.6 0 1 1-1.1 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    title: '续费不用手机，中台一键完成',
+    tag: '零激活码',
+    desc: '续费无需手机操作，在中台一键续费；不用激活码、不用重新扫码，到期只停执行不删号。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4.5" width="14" height="11" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.2h14M7 3v2.5M13 3v2.5M7.3 12.1l1.8 1.8 3.5-3.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    title: '按号计费，低至 0.1 元 / 天',
+    tag: '设备不收费',
+    desc: '只按账号数量计费，设备作为执行载体不额外收费；¥3 / 号 / 月，折合低至 ¥0.1 / 天。',
+    icon: '<svg viewBox="0 0 20 20" fill="none"><path d="M3 4.8V10l6.2 6.2a1.4 1.4 0 0 0 2 0l3.8-3.8a1.4 1.4 0 0 0 0-2L8.8 4.2H3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.6" cy="7.8" r="1" fill="currentColor"/></svg>',
   },
 ]
 
