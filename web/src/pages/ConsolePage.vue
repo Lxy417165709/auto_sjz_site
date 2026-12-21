@@ -2,8 +2,8 @@
   <div class="console-page">
     <PageHero
       eyebrow="中台演示"
-      title="业务配置和业务状态，就长这样"
-      desc="配置页按「设备 → 账号 → 模块」组织，状态页按设备聚合账号数据。演示覆盖信息、生产、出售与仓库四类业务模块，账号与数值均为示意数据。"
+      title="业务配置、业务状态和业务趋势，就长这样"
+      desc="配置页按「设备 → 账号 → 模块」组织，状态页按设备聚合账号数据，趋势页展示近 7 / 30 天资产变化。演示覆盖信息、生产、出售与仓库四类业务模块，账号与数值均为示意数据。"
     >
       <div class="flex flex-wrap gap-2">
         <span class="tag">设备 → 账号 → 模块</span>
@@ -369,7 +369,7 @@
         </div>
 
         <!-- 业务状态 -->
-        <div v-else class="status-page">
+        <div v-else-if="activeTab === 'status'" class="status-page">
           <div class="status-banner">
             <div>
               <h2>业务状态</h2>
@@ -425,44 +425,6 @@
             <div class="cm-summary-right">
               <div class="cm-summary-stat is-havoc"><span>哈弗币</span><b>{{ fmtNum(statusSummary.havoc) }}M</b></div>
               <div class="cm-summary-stat is-assets"><span>总资产</span><b>{{ fmtNum(statusSummary.assets) }}M</b></div>
-            </div>
-          </section>
-
-          <!-- 业务趋势 -->
-          <section class="trend-card">
-            <div class="trend-head">
-              <div>
-                <h3>业务趋势</h3>
-                <p>近 {{ trendDays }} 天每日快照 · 哈弗币与总资产变化</p>
-              </div>
-              <div class="trend-range">
-                <button v-for="opt in trendRangeOptions" :key="opt.value" type="button" :class="{ active: trendRange === opt.value }" @click="trendRange = opt.value">{{ opt.label }}</button>
-              </div>
-            </div>
-            <div class="trend-kpis">
-              <div class="trend-kpi is-blue"><span>哈弗币 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.havocGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.havocAvg) }}M</small></div>
-              <div class="trend-kpi is-teal"><span>总资产 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.assetsGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.assetsAvg) }}M</small></div>
-              <div class="trend-kpi is-amber"><span>仓库平均占比</span><b>{{ trendStats.ratioAvg }}%</b><small>{{ statusSummary.online }}/{{ statusSummary.devices }} 台设备在线</small></div>
-            </div>
-            <div class="trend-chart">
-              <div class="trend-legend"><span><i class="is-blue"></i>哈弗币</span><span><i class="is-teal"></i>总资产</span></div>
-              <svg :viewBox="`0 0 ${trendChart.width} ${trendChart.height}`" role="img" aria-label="近期哈弗币与总资产变化趋势">
-                <defs>
-                  <linearGradient id="trendHavocFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".22"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient>
-                  <linearGradient id="trendAssetsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa88a" stop-opacity=".18"/><stop offset="1" stop-color="#1aa88a" stop-opacity="0"/></linearGradient>
-                </defs>
-                <g v-for="tick in trendChart.yTicks" :key="tick.y">
-                  <line :x1="trendChart.left" :x2="trendChart.width - trendChart.right" :y1="tick.y" :y2="tick.y" stroke="#e9eef6" stroke-dasharray="3 4" />
-                  <text :x="trendChart.left - 8" :y="tick.y + 3" text-anchor="end" class="trend-axis-text">{{ tick.label }}</text>
-                </g>
-                <polygon :points="trendChart.havocArea" fill="url(#trendHavocFill)" />
-                <polygon :points="trendChart.assetsArea" fill="url(#trendAssetsFill)" />
-                <polyline :points="trendChart.havocPoints" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <polyline :points="trendChart.assetsPoints" fill="none" stroke="#1aa88a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle :cx="trendChart.lastHavoc[0]" :cy="trendChart.lastHavoc[1]" r="3.5" fill="#fff" stroke="#2f6bff" stroke-width="2" />
-                <circle :cx="trendChart.lastAssets[0]" :cy="trendChart.lastAssets[1]" r="3.5" fill="#fff" stroke="#1aa88a" stroke-width="2" />
-                <text v-for="tick in trendChart.xTicks" :key="tick.label + tick.x" :x="tick.x" :y="trendChart.height - 7" text-anchor="middle" class="trend-axis-text">{{ tick.label }}</text>
-              </svg>
             </div>
           </section>
 
@@ -635,11 +597,59 @@
           </div>
         </div>
 
+        <!-- 业务趋势 -->
+        <div v-else class="status-page trend-page">
+          <div class="status-banner">
+            <div>
+              <h2>业务趋势</h2>
+              <p>近 7 / 30 天每日快照 · 哈弗币与总资产变化</p>
+            </div>
+            <div class="banner-actions">
+              <span class="hidden text-[11px] text-slate-400 md:inline">刷新于 {{ refreshLabel }}</span>
+              <button type="button" class="el-btn el-btn-primary" @click="refresh">刷新</button>
+            </div>
+          </div>
+
+          <!-- 业务趋势 -->
+          <section class="trend-card">
+            <div class="trend-head justify-end">
+              <div class="trend-range">
+                <button v-for="opt in trendRangeOptions" :key="opt.value" type="button" :class="{ active: trendRange === opt.value }" @click="trendRange = opt.value">{{ opt.label }}</button>
+              </div>
+            </div>
+            <div class="trend-kpis">
+              <div class="trend-kpi is-blue"><span>哈弗币 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.havocGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.havocAvg) }}M</small></div>
+              <div class="trend-kpi is-teal"><span>总资产 · 近 {{ trendDays }} 天累计增长</span><b>+{{ fmtNum(trendStats.assetsGrowth) }}M</b><small>日均 +{{ fmtNum(trendStats.assetsAvg) }}M</small></div>
+              <div class="trend-kpi is-amber"><span>仓库平均占比</span><b>{{ trendStats.ratioAvg }}%</b><small>{{ statusSummary.online }}/{{ statusSummary.devices }} 台设备在线</small></div>
+            </div>
+            <div class="trend-chart">
+              <div class="trend-legend"><span><i class="is-blue"></i>哈弗币</span><span><i class="is-teal"></i>总资产</span></div>
+              <svg :viewBox="`0 0 ${trendChart.width} ${trendChart.height}`" role="img" aria-label="近期哈弗币与总资产变化趋势">
+                <defs>
+                  <linearGradient id="trendHavocFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".22"/><stop offset="1" stop-color="#2f6bff" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="trendAssetsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa88a" stop-opacity=".18"/><stop offset="1" stop-color="#1aa88a" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g v-for="tick in trendChart.yTicks" :key="tick.y">
+                  <line :x1="trendChart.left" :x2="trendChart.width - trendChart.right" :y1="tick.y" :y2="tick.y" stroke="#e9eef6" stroke-dasharray="3 4" />
+                  <text :x="trendChart.left - 8" :y="tick.y + 3" text-anchor="end" class="trend-axis-text">{{ tick.label }}</text>
+                </g>
+                <polygon :points="trendChart.havocArea" fill="url(#trendHavocFill)" />
+                <polygon :points="trendChart.assetsArea" fill="url(#trendAssetsFill)" />
+                <polyline :points="trendChart.havocPoints" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <polyline :points="trendChart.assetsPoints" fill="none" stroke="#1aa88a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle :cx="trendChart.lastHavoc[0]" :cy="trendChart.lastHavoc[1]" r="3.5" fill="#fff" stroke="#2f6bff" stroke-width="2" />
+                <circle :cx="trendChart.lastAssets[0]" :cy="trendChart.lastAssets[1]" r="3.5" fill="#fff" stroke="#1aa88a" stroke-width="2" />
+                <text v-for="tick in trendChart.xTicks" :key="tick.label + tick.x" :x="tick.x" :y="trendChart.height - 7" text-anchor="middle" class="trend-axis-text">{{ tick.label }}</text>
+              </svg>
+            </div>
+          </section>
+        </div>
+
         <div v-if="toastMsg" class="demo-toast">{{ toastMsg }}</div>
       </div>
 
       <p class="mt-4 text-[12px] leading-6 text-slate-400">
-        界面按 AZ 管理台的业务配置与业务状态两屏还原，账号、角色与数值均为演示数据；点击操作只在本页生效，不会写入真实管理台。
+        界面按 AZ 管理台的业务配置、业务状态与业务趋势三屏还原，账号、角色与数值均为演示数据；点击操作只在本页生效，不会写入真实管理台。
       </p>
     </div>
 
@@ -764,7 +774,7 @@
 import { computed, reactive, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 
-type TabKey = 'config' | 'status'
+type TabKey = 'config' | 'status' | 'trend'
 type Trigger = 'follow' | 'auto' | 'exclusive'
 type ModuleKey = 'profile' | 'afk' | 'produce' | 'sell' | 'buy' | 'stock' | 'exchange' | 'warehouse'
 type AccountStatus = '运行中' | '挂机中' | '空闲' | '异常' | '已停用'
@@ -818,6 +828,7 @@ interface Device {
 const tabs: { key: TabKey; label: string }[] = [
   { key: 'config', label: '业务配置' },
   { key: 'status', label: '业务状态' },
+  { key: 'trend', label: '业务趋势' },
 ]
 
 const activeTab = ref<TabKey>('config')
@@ -2060,6 +2071,8 @@ function shortDate(value: string) {
 .console-page .trend-legend i.is-blue { background: #2f6bff; }
 .console-page .trend-legend i.is-teal { background: #1aa88a; }
 .console-page .trend-axis-text { fill: #9ca3af; font-size: 10px; }
+.console-page .trend-page .trend-card { padding: 20px 22px 16px; }
+.console-page .trend-page .trend-chart svg { max-height: 380px; }
 
 .console-page .cm-list-card { overflow: hidden; }
 .console-page .cm-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 16px 10px; }
