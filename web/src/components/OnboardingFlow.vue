@@ -4,7 +4,6 @@
       <div>
         <p class="flow-eyebrow">中台接入 · 详细流程</p>
         <h2 class="flow-title">中台接入：从扫码到运行，六步完成</h2>
-        <p class="flow-sub">从管理台生成二维码，到设备端扫码、网页端放行、配置账号与模块、绑定账号令牌，最后设备同步配置并运行脚本。</p>
       </div>
       <div class="flow-legend" aria-label="图例">
         <span class="legend-chip is-web"><i></i>网页端操作</span>
@@ -532,13 +531,6 @@ const qrCells = (() => {
   font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.18;
-}
-.flow-sub {
-  margin-top: 8px;
-  max-width: 640px;
-  color: #5f6c82;
-  font-size: 13px;
-  line-height: 1.75;
 }
 .flow-legend {
   display: flex;
