@@ -43,6 +43,24 @@
     </section>
 
 
+    <!-- Stats -->
+    <section class="border-y border-[#dfe6f3] bg-white">
+      <div class="wrap grid grid-cols-2 sm:grid-cols-4">
+        <div
+          v-for="(stat, index) in stats"
+          :key="stat.label"
+          class="py-6 sm:py-7"
+          :class="[
+            index > 0 ? 'sm:border-l sm:border-[#dfe6f3] sm:pl-8' : '',
+            index % 2 === 1 ? 'border-l border-[#dfe6f3] pl-5 sm:pl-8' : '',
+          ]"
+        >
+          <p class="text-[15px] font-semibold leading-snug tracking-[-0.02em] text-[#07152e] sm:text-[17px]">{{ stat.label }}</p>
+          <p class="mt-2.5 inline-flex w-fit items-center rounded-md bg-brand-50 px-2 py-1 text-[13px] font-bold leading-none text-brand-700 sm:text-[14px]">{{ stat.value }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero -->
     <section class="hero-bg relative overflow-hidden">
       <div class="hero-grid" aria-hidden="true"></div>
@@ -125,24 +143,6 @@
               <span class="text-[10px] text-[#8490a5]">一次修改 · 全设备生效</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="border-y border-[#dfe6f3] bg-white">
-      <div class="wrap grid grid-cols-2 sm:grid-cols-4">
-        <div
-          v-for="(stat, index) in stats"
-          :key="stat.label"
-          class="py-7 sm:py-8"
-          :class="[
-            index > 0 ? 'sm:border-l sm:border-[#dfe6f3] sm:pl-8' : '',
-            index % 2 === 1 ? 'border-l border-[#dfe6f3] pl-5 sm:pl-8' : '',
-          ]"
-        >
-          <p class="text-[27px] font-semibold leading-none tracking-[-0.04em] text-[#07152e] sm:text-[32px]">{{ stat.value }}</p>
-          <p class="mt-2 text-[12px] text-[#77839a]">{{ stat.label }}</p>
         </div>
       </div>
     </section>
