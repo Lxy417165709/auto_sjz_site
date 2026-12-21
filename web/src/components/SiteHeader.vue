@@ -1,14 +1,14 @@
 <template>
   <header class="site-topbar sticky top-0 z-40 border-b border-[#e5eaf2]">
     <div class="wrap relative flex h-16 items-center justify-between gap-4">
-      <div class="brand-ad">
+      <router-link to="/" class="brand-ad" aria-label="返回业务介绍">
         <BrandMark />
         <div class="hidden min-w-0 flex-col leading-tight sm:flex">
           <span class="brand-ad-title">三角洲自动化</span>
           <span class="brand-ad-slogan">用户至上 · 收益至上 · 交互至上</span>
         </div>
         <span class="brand-ad-pill hidden xl:inline-flex">AZ 中台官网</span>
-      </div>
+      </router-link>
 
       <nav class="hidden items-center gap-0.5 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2" aria-label="业务导航">
         <router-link
@@ -139,6 +139,7 @@ void loadSite()
 }
 .brand-ad {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 9px;
   min-width: 0;

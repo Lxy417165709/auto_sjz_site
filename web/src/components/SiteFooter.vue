@@ -2,7 +2,9 @@
   <footer class="mt-24 border-t border-[#dfe6f3] bg-[#f3f7ff] text-[#55647c]">
     <div class="wrap grid gap-10 py-14 lg:grid-cols-[1.4fr_2fr]">
       <div>
-        <BrandMark />
+        <router-link to="/" class="inline-flex" aria-label="返回业务介绍">
+          <BrandMark />
+        </router-link>
         <p class="mt-4 max-w-sm text-sm leading-6 text-[#66748c]">
           {{ site?.tagline || '三角洲业务自动化管理平台' }}
         </p>
