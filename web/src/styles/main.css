@@ -8,11 +8,15 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   body {
     overflow-x: hidden;
     max-width: 100%;
+    -webkit-user-select: none;
+    user-select: none;
     @apply bg-[#f3f6fb] text-[#1f2937];
     background-image:
       radial-gradient(1000px 540px at 8% -8%, rgba(99, 102, 241, .10), transparent 62%),
@@ -26,6 +30,13 @@
   #app {
     width: 100%;
     overflow-x: clip;
+  }
+
+  input,
+  textarea,
+  [contenteditable='true'] {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   ::selection {
