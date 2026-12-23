@@ -102,11 +102,11 @@
             <h3 class="panel-title">脚本平台配置</h3>
             <p class="panel-desc">下载脚本平台，完成保活与权限设置，再输入小程序码运行程序。</p>
           </div>
-          <span class="panel-count">6 步</span>
+          <span class="panel-count">7 步</span>
         </div>
 
         <div class="panel-visual">
-          <svg viewBox="0 0 460 214" role="img" aria-label="脚本平台配置：下载脚本平台、悬浮窗口与无障碍、图色权限、保活设置、输入小程序码运行程序">
+          <svg viewBox="0 0 460 214" role="img" aria-label="脚本平台配置：下载脚本平台、悬浮窗口与自启动、省电策略改为无限制、无障碍权限、图色权限、输入小程序码运行程序">
             <defs>
               <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#efefff" />
@@ -136,7 +136,7 @@
 
               <rect x="38" y="86" width="90" height="19" rx="6" fill="#ffffff" stroke="#dbe2f5" />
               <circle cx="47" cy="95.5" r="4" fill="#e7f8f1" /><path d="M45.2 95.6l1.4 1.4 2.4-2.8" fill="none" stroke="#1fa97a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="56" y="98.5" font-size="7.6" font-weight="600" fill="#3a4c70">保活设置</text>
+              <text x="56" y="98.5" font-size="7.6" font-weight="600" fill="#3a4c70">自启动/省电</text>
               <rect x="38" y="109" width="90" height="19" rx="6" fill="#ffffff" stroke="#dbe2f5" />
               <circle cx="47" cy="118.5" r="4" fill="#e7f8f1" /><path d="M45.2 118.6l1.4 1.4 2.4-2.8" fill="none" stroke="#1fa97a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
               <text x="56" y="121.5" font-size="7.6" font-weight="600" fill="#3a4c70">无障碍权限</text>
@@ -165,8 +165,8 @@
               <rect x="164" y="86" width="274" height="48" rx="13" fill="#ffffff" stroke="#d4dbf2" />
               <circle cx="190" cy="110" r="16" fill="#e8f8f1" />
               <path d="M183 110l4.5 4.5 8-9" fill="none" stroke="#1fa97a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <text x="216" y="107" font-size="11" font-weight="700" fill="#22385c">保活设置与权限开启</text>
-              <text x="216" y="121" font-size="8.5" fill="#8493aa">保活 · 无障碍 · 图色</text>
+              <text x="216" y="107" font-size="11" font-weight="700" fill="#22385c">自启动与权限开启</text>
+              <text x="216" y="121" font-size="8.5" fill="#8493aa">自启动 · 省电策略 · 无障碍 · 图色</text>
               <rect x="360" y="99" width="60" height="22" rx="11" fill="#e3f7ef" />
               <text x="390" y="114" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0d8d68">已开启</text>
 
@@ -210,7 +210,8 @@ const phoneSteps = ['关闭防护模式', '三角洲放到桌面']
 const platformSteps = [
   '下载脚本平台',
   '开启悬浮窗口权限',
-  '保活设置',
+  '开启自启动',
+  '省电策略改为无限制',
   '开启无障碍权限',
   '开启图色权限',
   '输入小程序码运行程序',
